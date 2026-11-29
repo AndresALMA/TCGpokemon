@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup pieza — Plataforma de mascota</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --glow-rival: #4fb4ff;
+    --glow-player: #ffd27a;
+    --bg-deep: #03050b;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    gap: 220px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #eef6ff;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  /* ===== shared atmospheric backdrop (same family as battlefield-center-v1) ===== */
+  .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  .backdrop .stars {
+    position: absolute; inset: -10%;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 28% 64%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 44% 12%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 62% 80%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 76% 30%, rgba(255,255,255,0.85), transparent),
+      radial-gradient(1px 1px at 88% 58%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 8% 76%, rgba(255,255,255,0.7), transparent);
+    animation: twinkle 6s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  .backdrop .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 55%, transparent 30%, rgba(0,2,8,0.6) 78%, rgba(0,2,8,0.95) 100%);
+  }
+
+  .note {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px; padding: 6px 18px; font-size: 12px; z-index: 999;
+    color: #cbd5e1; backdrop-filter: blur(6px);
+  }
+
+  /* ===================== PEDESTAL ===================== */
+  .dock { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+
+  .dock.rival { --glow: var(--glow-rival); }
+  .dock.player { --glow: var(--glow-player); }
+
+  /* vertical holo-column of light behind the mascot */
+  .holo-column {
+    position: absolute; bottom: 78px; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 220px;
+    background: linear-gradient(to top, var(--glow) 0%, transparent 85%);
+    opacity: 0.18;
+    filter: blur(6px);
+    clip-path: polygon(20% 100%, 80% 100%, 100% 0%, 0% 0%);
+    animation: column-pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes column-pulse { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.26; } }
+
+  .model-stage {
+    position: relative; width: 200px; height: 200px; z-index: 2;
+  }
+  .model-stage model-viewer {
+    width: 100%; height: 100%;
+    --poster-color: transparent;
+    filter: drop-shadow(0 14px 10px rgba(0,0,0,0.55));
+  }
+
+  /* contact shadow under the mascot, on top of the dais */
+  .contact-shadow {
+    position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 26px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.55), transparent 75%);
+    z-index: 2;
+  }
+
+  /* ===== raised dais: layered metal disc + glow ring, drawn in pseudo-perspective ===== */
+  .dais {
+    position: relative; width: 240px; height: 96px; z-index: 1;
+  }
+  .dais .disc {
+    position: absolute; left: 0; right: 0; border-radius: 50%;
+  }
+  .dais .disc.base {
+    bottom: 0; height: 70px;
+    background: linear-gradient(180deg, #2a3346 0%, #11151f 60%, #060810 100%);
+    box-shadow: 0 18px 26px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.08);
+  }
+  .dais .disc.rim {
+    bottom: 46px; height: 46px;
+    background: linear-gradient(180deg, #cfd9ea, #5c6b85 55%, #2a3346 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+  }
+  .dais .disc.top {
+    bottom: 58px; height: 32px;
+    background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.12), transparent 70%),
+                linear-gradient(180deg, #161d2c, #0a0e16);
+  }
+  .dais .glow-ring {
+    position: absolute; bottom: 58px; left: 8%; right: 8%; height: 30px; border-radius: 50%;
+    border: 1.5px solid var(--glow);
+    box-shadow: 0 0 16px var(--glow), inset 0 0 12px var(--glow);
+    opacity: 0.85;
+  }
+  .dais .glow-ring.outer {
+    bottom: 6px; left: -4%; right: -4%; height: 70px; opacity: 0.35; border-width: 1px;
+  }
+
+  .nameplate {
+    margin-top: 10px; text-align: center; z-index: 2;
+  }
+  .nameplate .name { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .nameplate .role { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #93a3bd; }
+  .emote-bubble {
+    position: absolute; top: 4px; right: -8px; z-index: 3;
+    background: #11192b; border: 1px solid rgba(120,170,255,0.3);
+    border-radius: 999px; padding: 4px 7px; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="backdrop">
+  <div class="stars"></div>
+  <div class="vignette"></div>
+</div>
+<div class="note">Pieza — Plataforma de mascota con pedestal</div>
+
+<div class="dock rival">
+  <div class="emote-bubble">👍</div>
+  <div class="holo-column"></div>
+  <div class="model-stage">
+    <model-viewer src="../public/assets/ptcgl/pets/charizard.glb" camera-controls="false" auto-rotate disable-zoom></model-viewer>
+  </div>
+  <div class="contact-shadow"></div>
+  <div class="dais">
+    <div class="glow-ring outer"></div>
+    <div class="disc base"></div>
+    <div class="disc rim"></div>
+    <div class="glow-ring"></div>
+    <div class="disc top"></div>
+  </div>
+  <div class="nameplate">
+    <div class="name">Riptide</div>
+    <div class="role">Mascota rival</div>
+  </div>
+</div>
+
+<div class="dock player">
+  <div class="emote-bubble">😄</div>
+  <div class="holo-column"></div>
+  <div class="model-stage">
+    <model-viewer src="../public/assets/ptcgl/pets/snorlax.glb" camera-controls="false" auto-rotate disable-zoom></model-viewer>
+  </div>
+  <div class="contact-shadow"></div>
+  <div class="dais">
+    <div class="glow-ring outer"></div>
+    <div class="disc base"></div>
+    <div class="disc rim"></div>
+    <div class="glow-ring"></div>
+    <div class="disc top"></div>
+  </div>
+  <div class="nameplate">
+    <div class="name">Sparky</div>
+    <div class="role">Tu mascota</div>
+  </div>
+</div>
+</body>
+</html>

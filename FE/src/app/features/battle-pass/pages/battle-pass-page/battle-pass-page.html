@@ -1,0 +1,191 @@
+<main class="battle-pass-screen">
+  <section class="battle-pass-hero" aria-label="Pase de combate">
+    <div class="battle-pass-timer" role="timer" aria-live="polite">
+      <span>ACABA EN:</span>
+      <strong>{{ bp.timeLeft().text }}</strong>
+    </div>
+  </section>
+
+  @if (bp.error()) {
+    <div class="battle-pass-error" role="alert">
+      <span>{{ bp.error() }}</span>
+      <button type="button" (click)="retry()">REINTENTAR</button>
+    </div>
+  }
+
+  <section class="battle-pass-command-bar" aria-label="Progreso y misiones">
+    <div class="pass-progress-panel">
+      <div class="pass-level-emblem" aria-label="Nivel actual">
+        <span>{{ bp.currentLevel() }}</span>
+      </div>
+
+      <div class="pass-progress-body">
+        <div class="pass-progress-copy">
+          <strong>{{ bp.currentXp() }}/{{ bp.xpPerLevel() }}</strong>
+          <span>{{ bp.totalClaimed() }} recompensas reclamadas</span>
+        </div>
+        <div class="pass-progress-rail">
+          <span class="pass-progress-fill" [style.width.%]="bp.xpProgress()"></span>
+        </div>
+      </div>
+
+      <div class="pass-next-level" aria-label="Siguiente nivel">
+        {{ bp.currentLevel() + 1 }}
+      </div>
+    </div>
+
+    <div class="mission-strip">
+      @for (quest of bp.quests(); track trackById($index, quest)) {
+        <article class="mission-card" [class.is-complete]="quest.completed">
+          <header class="mission-card-header">
+            <strong>MISION</strong>
+            <span aria-hidden="true">&#8635;</span>
+          </header>
+
+          <div class="mission-card-body">
+            <p>{{ missionDescription(quest) }}</p>
+            <div class="mission-rewards">
+              <span class="mission-reward mission-reward-xp">
+                <i aria-hidden="true">&#10022;</i>
+                x{{ quest.xpReward }}
+              </span>
+              <span class="mission-action-tag">{{ quest.actionType }}</span>
+            </div>
+            <div class="mission-progress">
+              <span
+                class="mission-progress-fill"
+                [style.width.%]="(quest.current / quest.target) * 100"
+              ></span>
+              <strong>{{ quest.current }}/{{ quest.target }}</strong>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="battle-rewards" aria-label="Recompensas del pase">
+    <div class="rewards-track-wrap">
+      <div class="rewards-track">
+        @for (reward of bp.rewards(); track trackByLevel($index, reward)) {
+          @let state = rewardState(reward.level);
+
+          <div
+            class="reward-column"
+            [class.is-current]="state === 'current'"
+            [class.is-locked]="state === 'locked'"
+            [class.is-claimed]="state === 'claimed'"
+          >
+            <button
+              type="button"
+              class="reward-slot"
+              [class.is-claiming]="bp.isClaiming(reward.level)"
+              [disabled]="state === 'locked' || state === 'claimed' || bp.claimingLevel() !== null"
+              (click)="claim(reward.level)"
+              [attr.aria-label]="reward.label + ', nivel ' + reward.level"
+            >
+              @if (reward.premium) {
+                <span class="reward-premium-mark" title="Recompensa premium">&#10022;</span>
+              }
+
+              <span class="reward-art">
+                @switch (reward.type) {
+                  @case ('CREDITS') {
+                    <span class="reward-credit-art" aria-hidden="true">
+                      <img
+                        src="/ptcgl/menu_principal/sprites/CurrencyIcon_hc.png"
+                        alt=""
+                        class="reward-credit-icon"
+                      />
+                    </span>
+                  }
+                  @case ('CARD') {
+                    <img
+                      class="reward-card-art"
+                      [src]="reward.imageUrl || '/img/ptcgl/ptcgl/recursos_base/cardBack.png'"
+                      [alt]="reward.label"
+                    />
+                  }
+                  @case ('DECK_BOX') {
+                    <img
+                      class="reward-cosmetic-art"
+                      [src]="reward.imageUrl || '/img/ptcgl/ptcgl/recursos_base/cardBack.png'"
+                      [alt]="reward.label"
+                    />
+                  }
+                  @case ('SLEEVE') {
+                    <img class="reward-cosmetic-art" [src]="reward.imageUrl || ''" [alt]="reward.label" />
+                  }
+                  @case ('COIN') {
+                    <img class="reward-coin-art" [src]="reward.imageUrl || ''" [alt]="reward.label" />
+                  }
+                  @case ('COMPLETE') {
+                    <img class="reward-complete-art" [src]="reward.imageUrl || ''" alt="Premio Maestro" />
+                  }
+                  @default {
+                    <span class="reward-pack">
+                      <img
+                        [src]="packImage(reward.level)"
+                        alt="Sobre de cartas Pokemon"
+                        (error)="usePackImageFallback($event)"
+                      />
+                    </span>
+                  }
+                }
+              </span>
+
+              <strong class="reward-name">{{ reward.label }}</strong>
+
+              @if (state === 'claimed') {
+                <span class="reward-state reward-state-claimed">&#10003;</span>
+              } @else if (state === 'locked') {
+                <span class="reward-state reward-state-locked">&#128274;</span>
+              } @else if (bp.isClaiming(reward.level)) {
+                <span class="reward-state reward-state-loading" aria-label="Reclamando"></span>
+              }
+            </button>
+
+            <div class="reward-level-line" aria-hidden="true">
+              <span class="reward-level-node">{{ reward.level }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (bp.loading() && !bp.state()) {
+    <div class="battle-pass-loading" role="status">
+      <span></span>
+      <strong>CARGANDO PASE DE COMBATE</strong>
+    </div>
+  }
+</main>
+
+@if (bp.lastClaimedCards().length === 1 && !packModalOpen()) {
+  <section class="single-card-reveal" role="dialog" aria-modal="true" aria-labelledby="single-card-title">
+    <div class="single-card-panel">
+      <span class="single-card-kicker">RECOMPENSA DESBLOQUEADA</span>
+      <h2 id="single-card-title">CARTA OBTENIDA</h2>
+      <img
+        [src]="bp.lastClaimedCards()[0].imageUrl || '/img/ptcgl/ptcgl/recursos_base/cardBack.png'"
+        [alt]="bp.lastClaimedCards()[0].name"
+      />
+      <strong>{{ bp.lastClaimedCards()[0].name }}</strong>
+      <span>{{ bp.lastClaimedCards()[0].rarity || 'Carta coleccionable' }}</span>
+      <button type="button" (click)="bp.dismissClaimResult()">CONTINUAR</button>
+    </div>
+  </section>
+}
+
+<app-pack-opening-modal
+  [isOpen]="packModalOpen()"
+  [packImage]="activePackImage()"
+  [cards]="packOpeningCards()"
+  [loading]="bp.claimingLevel() !== null"
+  [confirmed]="packClaimConfirmed()"
+  [error]="bp.error()"
+  (openRequest)="confirmPackClaim()"
+  (complete)="closePackModal()"
+  (close)="closePackModal()"
+/>

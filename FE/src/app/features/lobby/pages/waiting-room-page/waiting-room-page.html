@@ -1,0 +1,267 @@
+<div class="wr-screen">
+
+  <!-- ═══ COUNTDOWN overlay ═══ -->
+  @if (countdown() !== null) {
+    <div class="wr-countdown-overlay">
+      <div class="wr-found-badge">¡RIVAL ENCONTRADO!</div>
+      <app-match-found
+        [myName]="session.currentPlayer()?.username ?? ''"
+        [myAvatar]="myAvatar()"
+        [myPetPath]="myPetPath()"
+        [opponentName]="opponentName() ?? 'Oponente'"
+        [opponentAvatar]="opponentAvatar()"
+        [opponentPetPath]="opponentPetPath()"
+        [countdown]="countdown()"
+      />
+      <p class="wr-countdown-sub">La partida comienza en…</p>
+    </div>
+  }
+
+  <!-- ═══ WAITING content ═══ -->
+  @if (countdown() === null) {
+    <div class="wr-card">
+
+      <!-- Header -->
+      <div class="wr-header">
+        @if (mode() === 'private') {
+          <span class="wr-mode-badge private">🔑 Sala Privada</span>
+        } @else {
+          <span class="wr-mode-badge auto">🎮 Buscar Rival</span>
+        }
+      </div>
+
+      <!-- Spinner + status -->
+      <div class="wr-waiting">
+        <div class="wr-spinner"></div>
+        <p class="wr-waiting-text">Buscando rival…</p>
+        <p class="wr-wait-timer">{{ formatWait(waitSeconds()) }} esperando</p>
+      </div>
+
+      <!-- VS display -->
+      <div class="wr-vs-row">
+        <div class="wr-avatar-wrap">
+          <div class="wr-avatar">🧑</div>
+          <span class="wr-avatar-name">{{ session.currentPlayer()?.username }}</span>
+        </div>
+        <span class="wr-vs-text">VS</span>
+        <div class="wr-avatar-wrap">
+          <div class="wr-avatar wr-avatar-empty">?</div>
+          <span class="wr-avatar-name wr-muted">Esperando…</span>
+        </div>
+      </div>
+
+      <!-- Room code section (private only) -->
+      @if (mode() === 'private' && roomCode()) {
+        <div class="wr-code-section">
+          <p class="wr-code-label">Compartí este código con tu amigo:</p>
+          <div class="wr-code">{{ roomCode() }}</div>
+          <div class="wr-code-actions">
+            <button class="wr-btn-copy" (click)="copyCode()">📋 Copiar código</button>
+            <button class="wr-btn-copy" (click)="copyLink()">🔗 Copiar link</button>
+          </div>
+        </div>
+      }
+
+      <!-- Error -->
+      @if (error()) {
+        <p class="wr-error">{{ error() }}</p>
+      }
+
+      <!-- Cancel -->
+      <button
+        class="wr-btn-cancel"
+        (click)="cancel()"
+        [disabled]="cancelling()"
+      >
+        @if (cancelling()) { Cancelando… } @else { Cancelar búsqueda }
+      </button>
+
+    </div>
+  }
+
+</div>
+
+<style>
+  .wr-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0b0f;
+    padding: 24px;
+  }
+
+  /* ── Card ── */
+  .wr-card {
+    background: #161920;
+    border: 1px solid #1e2230;
+    border-radius: 16px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  /* ── Header ── */
+  .wr-header { width: 100%; display: flex; justify-content: center; }
+  .wr-mode-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .wr-mode-badge.auto {
+    background: rgba(129,140,248,.15);
+    color: #818cf8;
+    border: 1px solid rgba(129,140,248,.3);
+  }
+  .wr-mode-badge.private {
+    background: rgba(34,211,160,.1);
+    color: #22d3a0;
+    border: 1px solid rgba(34,211,160,.3);
+  }
+
+  /* ── Spinner ── */
+  .wr-waiting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .wr-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(129,140,248,.2);
+    border-top-color: #818cf8;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wr-waiting-text { font-size: 14px; font-weight: 700; color: #e2e8f0; }
+  .wr-wait-timer { font-size: 11px; color: #64748b; }
+
+  /* ── VS ── */
+  .wr-vs-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+  .wr-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .wr-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid #818cf8;
+    background: rgba(129,140,248,.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .wr-avatar.wr-avatar-empty {
+    border: 2px dashed #1e2230;
+    background: transparent;
+    color: #64748b;
+  }
+  .wr-avatar.wr-avatar-opponent { border-color: #c084fc; }
+  .wr-avatar-name { font-size: 11px; color: #94a3b8; font-weight: 600; }
+  .wr-muted { color: #64748b !important; }
+  .wr-vs-text { font-size: 12px; font-weight: 900; color: #64748b; letter-spacing: 0.1em; }
+
+  /* ── Room code ── */
+  .wr-code-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(129,140,248,.04);
+    border: 1px solid rgba(129,140,248,.15);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .wr-code-label { font-size: 11px; color: #64748b; text-align: center; }
+  .wr-code {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    color: #818cf8;
+    font-family: monospace;
+    background: rgba(129,140,248,.1);
+    border: 1px dashed rgba(129,140,248,.4);
+    border-radius: 8px;
+    padding: 8px 20px;
+  }
+  .wr-code-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .wr-btn-copy {
+    font-size: 11px;
+    font-weight: 600;
+    color: #818cf8;
+    background: rgba(129,140,248,.08);
+    border: 1px solid rgba(129,140,248,.2);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .wr-btn-copy:hover { background: rgba(129,140,248,.16); }
+
+  /* ── Buttons ── */
+  .wr-btn-cancel {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(248,113,113,.1);
+    border: 1px solid rgba(248,113,113,.25);
+    color: #f87171;
+    transition: background 0.15s;
+  }
+  .wr-btn-cancel:hover:not(:disabled) { background: rgba(248,113,113,.2); }
+  .wr-btn-cancel:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── Error ── */
+  .wr-error { font-size: 12px; color: #f87171; text-align: center; }
+
+  /* ── Countdown overlay ── */
+  .wr-countdown-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    /* Without an explicit width, this flex column shrinks to its content
+       (the badge/subtitle text), and app-match-found's `width: 100%` collapses
+       to that tiny size instead of filling the VS stage it was designed for. */
+    width: min(720px, 92vw);
+  }
+  .wr-found-badge {
+    font-size: 14px;
+    font-weight: 800;
+    color: #22d3a0;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .wr-countdown {
+    font-size: 96px;
+    font-weight: 900;
+    color: #818cf8;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(129,140,248,.6);
+    animation: pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .wr-countdown-sub { font-size: 13px; color: #64748b; }
+</style>

@@ -1,0 +1,303 @@
+﻿<div class="pokedex-screen">
+
+  @if (usingFallback()) {
+    <div class="pokedex-offline-banner" role="status">
+      <i class="fi fi-rr-cloud-disconnected"></i>
+      Catalogo sin conexion: mostrando datos locales porque el servidor no respondio.
+    </div>
+  }
+
+  <header class="pokedex-hero">
+    <div class="pokedex-hero-copy">
+      <span class="pokedex-eyebrow">Coleccion personal</span>
+      <h1>pokedex</h1>
+      <p>{{ selectedSetSummary().name }}</p>
+    </div>
+
+    <div class="pokedex-hero-stats">
+      <div class="pokedex-stat">
+        <span>Total obtenido</span>
+        <strong>{{ overallOwned() }}/{{ cards().length }}</strong>
+      </div>
+      <div class="pokedex-stat pokedex-stat--accent">
+        <span>Set actual</span>
+        <strong>{{ selectedSetSummary().percentage }}%</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="pokedex-set-rail" aria-label="Colecciones disponibles">
+    <button
+      type="button"
+      class="pokedex-set-card pokedex-set-card--all"
+      [class.is-active]="selectedSet() === 'all'"
+      [style.--set-accent]="'#facc15'"
+      [attr.aria-pressed]="selectedSet() === 'all'"
+      (click)="setSet('all')"
+    >
+      <span class="pokedex-set-logo">POKEDEX</span>
+      <span class="pokedex-set-name">Todas las colecciones</span>
+      <span class="pokedex-set-count">{{ overallOwned() }}/{{ cards().length }}</span>
+      <span class="pokedex-progress-track">
+        <span class="pokedex-progress-fill" [style.width.%]="cards().length ? (overallOwned() / cards().length) * 100 : 0"></span>
+      </span>
+    </button>
+
+    @for (set of setSummaries(); track set.id) {
+      <button
+        type="button"
+        class="pokedex-set-card"
+        [class.is-active]="selectedSet() === set.id"
+        [style.--set-accent]="set.accent"
+        [attr.aria-pressed]="selectedSet() === set.id"
+        (click)="setSet(set.id)"
+      >
+        @if (set.image) {
+          <img [src]="set.image" [alt]="set.name" class="pokedex-set-art">
+        }
+        <span class="pokedex-set-logo">{{ set.name | uppercase }}</span>
+        <span class="pokedex-set-name">{{ set.name }}</span>
+        <span class="pokedex-set-count">{{ set.owned }}/{{ set.total }}</span>
+        <span class="pokedex-progress-track">
+          <span class="pokedex-progress-fill" [style.width.%]="set.percentage"></span>
+        </span>
+      </button>
+    }
+  </section>
+
+  <section class="pokedex-toolbar" [class.is-open]="filtersOpen()">
+    <div class="pokedex-summary" aria-label="Resumen del set">
+      <button type="button" class="pokedex-count-pill" [class.is-active]="collectionFilter() === 'all'" (click)="setCollectionFilter('all')">
+        <strong>{{ totalAll() }}</strong>
+        <span>Todas</span>
+      </button>
+      <button type="button" class="pokedex-count-pill" [class.is-active]="collectionFilter() === 'owned'" (click)="setCollectionFilter('owned')">
+        <strong>{{ totalOwned() }}</strong>
+        <span>Obtenidas</span>
+      </button>
+      <button type="button" class="pokedex-count-pill" [class.is-active]="collectionFilter() === 'unowned'" (click)="setCollectionFilter('unowned')">
+        <strong>{{ totalUnowned() }}</strong>
+        <span>Sin obtener</span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="pokedex-filter-toggle"
+      [class.is-active]="filtersOpen()"
+      [attr.aria-expanded]="filtersOpen()"
+      aria-controls="pokedex-filters"
+      (click)="toggleFilters()"
+    >
+      <i class="fi fi-rr-settings-sliders"></i>
+      <span>Filtros</span>
+    </button>
+
+    <div class="pokedex-search">
+      <i class="fi fi-rr-search"></i>
+      <input
+        type="text"
+        placeholder="Buscar carta..."
+        [value]="nameFilter()"
+        (input)="setNameFilter($any($event.target).value)"
+        aria-label="Buscar por nombre"
+      >
+    </div>
+
+    <div id="pokedex-filters" class="pokedex-filters">
+      <select [value]="selectedSupertype()" (change)="setSupertype($any($event.target).value)" aria-label="Supertipo">
+        <option value="all">Supertipo</option>
+        @for (st of uniqueSupertypes(); track st) {
+          <option [value]="st">{{ st }}</option>
+        }
+      </select>
+
+      <select [value]="selectedType()" (change)="setType($any($event.target).value)" aria-label="Tipo">
+        <option value="all">Tipo</option>
+        @for (t of availableTypes(); track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+
+      <select [value]="selectedSubtype()" (change)="setSubtype($any($event.target).value)" aria-label="Subtipo">
+        <option value="all">Subtipo</option>
+        @for (sb of availableSubtypes(); track sb) {
+          <option [value]="sb">{{ sb }}</option>
+        }
+      </select>
+
+      <select [value]="selectedRarity()" (change)="setRarity($any($event.target).value)" aria-label="Rareza">
+        <option value="all">Rareza</option>
+        @for (rarity of availableRarities(); track rarity) {
+          <option [value]="rarity">{{ rarity }}</option>
+        }
+      </select>
+
+      <select [value]="sortMode()" (change)="setSortMode($any($event.target).value)" aria-label="Ordenar por">
+        <option value="number">Numero</option>
+        <option value="name">Nombre</option>
+        <option value="rarity">Rareza</option>
+        <option value="type">Tipo</option>
+      </select>
+
+      <button type="button" class="pokedex-sort-dir" (click)="toggleSort()" [attr.aria-label]="sortAscending() ? 'Orden ascendente' : 'Orden descendente'">
+        <i class="fi fi-rr-arrow-up" [class.is-desc]="!sortAscending()"></i>
+      </button>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="pokedex-clear" (click)="clearFilters()">
+          <i class="fi fi-rr-cross"></i>
+          Limpiar
+        </button>
+      }
+    </div>
+  </section>
+
+  <main class="pokedex-content">
+    @if (loading()) {
+      <div class="pokedex-state">
+        <div class="pokedex-spinner"></div>
+        <p>Cargando cartas...</p>
+      </div>
+    } @else if (error()) {
+      <div class="pokedex-state pokedex-state--error">
+        <i class="fi fi-rr-cross-circle"></i>
+        <p>{{ error() }}</p>
+      </div>
+    } @else {
+      <div class="pokedex-results-heading">
+        <div>
+          <span class="pokedex-results-kicker">Archivo seleccionado</span>
+          <h2>{{ selectedSetSummary().name }}</h2>
+        </div>
+        <p aria-live="polite">
+          <strong>{{ filteredCards().length }}</strong>
+          {{ filteredCards().length === 1 ? 'carta encontrada' : 'cartas encontradas' }}
+        </p>
+      </div>
+
+      <div class="pokedex-grid" [class.is-filtered]="hasActiveFilters()">
+        @for (card of visibleCards(); track card.id) {
+          <button
+            type="button"
+            class="pokedex-card"
+            cardTilt
+            [class.pokedex-card--owned]="getOwnedCount(card.id) > 0"
+            [class.pokedex-card--locked]="getOwnedCount(card.id) === 0"
+            [class.pokedex-card--new]="isNew(card.id)"
+            [class.is-selected]="selectedCard()?.id === card.id"
+            [style.--card-accent]="getTypeColor(card)"
+            [attr.aria-label]="getOwnedCount(card.id) > 0 ? 'Ver detalle de ' + card.name : 'Carta sin obtener, slot ' + cardNumber(card)"
+            [attr.title]="getOwnedCount(card.id) > 0 ? card.name : 'Carta sin obtener'"
+            (click)="openCard(card)"
+          >
+            @if (isNew(card.id)) {
+              <span class="pokedex-new-badge">NUEVA</span>
+            }
+
+            <span class="pokedex-card-number">{{ cardNumber(card) }}</span>
+
+            <span class="pokedex-card-art">
+              @if (getOwnedCount(card.id) > 0) {
+                <img [src]="card.images.small" [alt]="card.name" loading="lazy" draggable="false">
+
+                @if (getOwnedCount(card.id) > 1) {
+                  <span class="pokedex-card-count">{{ getOwnedCount(card.id) }}</span>
+                }
+              } @else {
+                <span class="pokedex-empty-slot-mark" aria-hidden="true"></span>
+              }
+            </span>
+
+            <span class="pokedex-card-info">
+              <span class="pokedex-card-copy">
+                <strong>{{ getOwnedCount(card.id) > 0 ? card.name : 'Carta desconocida' }}</strong>
+                <small>{{ getOwnedCount(card.id) > 0 ? (card.rarity || card.supertype) : 'Todavia no obtenida' }}</small>
+                @if (card.certificationStatus && card.certificationStatus !== 'CERTIFIED') {
+                  <small class="pokedex-cert-label">
+                    @if (card.certificationStatus === 'IN_REVIEW') {
+                      In certification review
+                    } @else if (card.certificationStatus === 'BLOCKED') {
+                      Catalog only - blocked from play
+                    }
+                  </small>
+                }
+              </span>
+              @if (getOwnedCount(card.id) > 0 && card.types?.[0]) {
+                <span class="pokedex-type-dot" [style.background]="getTypeColor(card)" [attr.aria-label]="card.types?.[0]"></span>
+              }
+            </span>
+          </button>
+        } @empty {
+          <div class="pokedex-empty">
+            <i class="fi fi-rr-search"></i>
+            <p>No hay cartas que coincidan</p>
+          </div>
+        }
+      </div>
+
+      @if (visibleCount() < filteredCards().length) {
+        <div class="pokedex-load-more">
+          <button type="button" (click)="loadMore()">
+            <i class="fi fi-rr-refresh"></i>
+            Cargar mas ({{ filteredCards().length - visibleCount() }} restantes)
+          </button>
+        </div>
+      }
+    }
+  </main>
+
+  @if (selectedCard(); as card) {
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Detalle de carta"
+      class="pokedex-modal-overlay"
+      (click)="closeCard()">
+
+      <div class="pokedex-modal-stage"
+        (click)="$event.stopPropagation()"
+        (mousemove)="onCardMouseMove($event)"
+        (mouseleave)="onCardMouseLeave()">
+
+        <div class="pokedex-flip-scene" [class.is-flipped]="isFlipped()" [ngStyle]="cardTiltStyle()">
+          <div class="pokedex-flip-card pokedex-flip-front" [class.grayscale]="getOwnedCount(card.id) === 0">
+            <img [src]="card.images.large" [alt]="card.name" class="pokedex-modal-img" draggable="false">
+          </div>
+          <div class="pokedex-flip-card pokedex-flip-back">
+            <div class="pokedex-card-back">
+              <img src="/img/ptcgl/ptcgl/recursos_base/cardBack.png" alt="Dorso de carta" class="pokedex-card-back-img" draggable="false">
+              @if (selectedCardSetLogo(); as logo) {
+                <img [src]="logo" [alt]="selectedCard()?.set?.name ?? ''" class="pokedex-card-back-set-logo" draggable="false">
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="pokedex-modal-actions">
+          <button type="button" (click)="toggleFlip()">
+            <i class="fi fi-rr-refresh"></i>
+            {{ isFlipped() ? 'Ver frente' : 'Ver dorso' }}
+          </button>
+        </div>
+
+        <div class="pokedex-modal-info">
+          <div>
+            <span>#{{ cardNumber(card) }} Â· {{ card.set.name }}</span>
+            <strong>{{ card.name }}</strong>
+            <small>{{ card.rarity || card.supertype }}</small>
+          </div>
+          <span class="pokedex-modal-owned">
+            <i class="fi fi-rr-layers"></i>
+            {{ getOwnedCount(card.id) }} {{ getOwnedCount(card.id) === 1 ? 'copia' : 'copias' }}
+          </span>
+        </div>
+
+        <button type="button" (click)="closeCard()" aria-label="Cerrar" class="pokedex-modal-close">
+          <i class="fi fi-rr-cross"></i>
+        </button>
+      </div>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "xy2-99",
+      "setId": "xy2",
+      "name": "Mismatch fixture",
+      "status": "BLOCKED",
+      "source": {
+        "sourcePrintingId": "xy2-99",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy2-99",
+        "imageUrl": "https://images.pokemontcg.io/xy2/99_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Fixture text",
+        "authorityUrls": []
+      },
+      "mechanics": [],
+      "evidence": {
+        "textVerified": false,
+        "rulingVerified": false,
+        "currentRulesVerified": false,
+        "contractTests": [],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

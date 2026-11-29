@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.mf-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 60vh, 520px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0a0b0f;
+}
+
+.mf-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 28px;
+}
+
+.mf-half--me {
+  left: 0;
+  background: linear-gradient(135deg, #ef4444 0%, #7f1d1d 100%);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.mf-half--opponent {
+  right: 0;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.mf-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%) skewX(-8deg);
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+}
+
+.mf-vs-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #0a0b0f;
+  border: 3px solid #fbbf24;
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  z-index: 5;
+}
+
+.mf-pet {
+  position: absolute;
+  top: 10%;
+  width: 70%;
+  height: 55%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.mf-avatar {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mf-avatar-fallback {
+  font-size: 72px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.mf-name-banner {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  padding: 6px 28px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #0a0b0f;
+  background: #f8fafc;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.mf-countdown {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 900;
+  color: #fbbf24;
+  text-shadow: 0 0 24px rgba(251, 191, 36, 0.7);
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-pet {
+    display: none;
+  }
+}

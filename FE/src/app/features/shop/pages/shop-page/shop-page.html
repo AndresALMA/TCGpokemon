@@ -1,0 +1,238 @@
+<section class="shop-screen common-section-bg" aria-label="Tienda">
+  <nav class="shop-tabs" aria-label="Secciones de tienda">
+    @for (tab of tabs; track tab) {
+      <button
+        type="button"
+        class="shop-tab"
+        [class.is-active]="tab === activeTab()"
+        [attr.aria-current]="tab === activeTab() ? 'page' : null"
+        (click)="selectTab(tab)"
+      >
+        {{ tab }}
+      </button>
+    }
+  </nav>
+
+  @if (activeTab() === 'LOTES') {
+    <main class="shop-content">
+      <section class="shop-panel shop-panel--packs" aria-labelledby="packs-title">
+        <header class="shop-panel-header shop-panel-header--packs">
+          <div>
+            <span class="shop-panel-kicker">APERTURA INTERACTIVA</span>
+            <h1 id="packs-title">SOBRES DE 6 CARTAS</h1>
+          </div>
+          <span class="shop-pack-balance">{{ shop.credits() }} CRÉDITOS</span>
+        </header>
+
+        <div class="shop-panel-body shop-panel-body--packs">
+          <div class="pack-product-grid">
+            @for (pack of shop.packs; track pack.id) {
+              <button
+                class="pack-product"
+                type="button"
+                [disabled]="catalogLoading()"
+                (click)="openPack(pack)"
+                [attr.aria-label]="'Abrir ' + pack.name + ' por ' + pack.cost + ' créditos'"
+              >
+                <span class="pack-product-art">
+                  <img [src]="pack.packImage" [alt]="pack.name" />
+                </span>
+                <span class="pack-product-copy">
+                  <strong>{{ pack.name }}</strong>
+                  <small>6 CARTAS</small>
+                </span>
+                <span class="pack-product-price">
+                  <img [src]="currencyIcon('crystal')" alt="" />
+                  {{ pack.cost }}
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+
+    </main>
+  } @else if (activeTab() === 'MASCOTAS') {
+    <main class="shop-content">
+      <section class="shop-panel" aria-labelledby="pets-title">
+        <header class="shop-panel-header shop-pets-header">
+          <h1 id="pets-title">Mascotas 3D</h1>
+          <span class="shop-pack-balance">{{ petCredits() }} CRÉDITOS</span>
+        </header>
+
+        @if (petMessage(); as msg) {
+          <p class="shop-pet-message" [class.is-ok]="msg.ok" [class.is-error]="!msg.ok">
+            {{ msg.text }}
+          </p>
+        }
+
+        <div class="shop-panel-body">
+          @if (petLoading()) {
+            <p>Cargando mascotas…</p>
+          } @else if (petCatalog().length === 0) {
+            <p>No hay mascotas disponibles.</p>
+          } @else {
+            <div class="shop-pets-grid">
+              @for (pet of petCatalog(); track pet.id) {
+                <article class="shop-pet-card" [class.is-owned]="ownsPet(pet)">
+                  <button
+                    type="button"
+                    class="shop-pet-thumb shop-pet-thumb--{{ pet.rarity.toLowerCase() }}"
+                    (click)="openPetPreview(pet)"
+                    [title]="pet.glbAssetPath ? 'Ver en 3D (rotar)' : 'Ver'"
+                  >
+                    @if (pet.thumbnailUrl) {
+                      <img [src]="pet.thumbnailUrl" [alt]="pet.pokemonName" loading="lazy" />
+                    } @else {
+                      <span class="shop-pet-thumb-fallback">{{ pet.pokemonName }}</span>
+                    }
+                    @if (pet.glbAssetPath) {
+                      <span class="shop-pet-3d-badge">3D</span>
+                    }
+                  </button>
+                  <h3 class="shop-pet-name">{{ pet.pokemonName }}</h3>
+                  <span class="shop-pet-rarity shop-pet-rarity--{{ pet.rarity.toLowerCase() }}">
+                    {{ petRarityLabel(pet.rarity) }}
+                  </span>
+                  <span class="shop-pet-price">{{ pet.price }} créditos</span>
+                  @if (ownsPet(pet)) {
+                    <button type="button" class="shop-pet-buy" disabled>Adquirida ✓</button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="shop-pet-buy"
+                      [disabled]="!canBuyPet(pet)"
+                      (click)="buyPet(pet)"
+                    >
+                      @if (purchasingPetId() === pet.id) {
+                        Comprando…
+                      } @else if (petCredits() < pet.price) {
+                        Sin créditos
+                      } @else {
+                        Comprar
+                      }
+                    </button>
+                  }
+                </article>
+              }
+            </div>
+          }
+        </div>
+      </section>
+
+      <aside class="shop-pet-preview" [class.is-open]="showMobilePreview()" aria-label="Vista previa de mascota">
+        <div class="shop-pet-preview-body">
+          <button type="button" class="shop-pet-preview-close" (click)="closeMobilePreview()" aria-label="Cerrar vista previa">
+            <i class="fi fi-rr-cross text-[18px] leading-none"></i>
+          </button>
+          @if (previewPet(); as pet) {
+            <div class="pet-preview-stage">
+              @if (pet.glbAssetPath) {
+                <app-pet-viewer
+                  [glbPath]="pet.glbAssetPath"
+                  size="lg"
+                  [cameraControls]="true"
+                  [autoRotate]="false"
+                  [hasAnimations]="isAnimatedPetPath(pet.glbAssetPath)"
+                />
+                <span class="pet-preview-hint">Arrastrá para rotar · rueda para zoom</span>
+              } @else if (pet.thumbnailUrl) {
+                <img class="pet-preview-art" [src]="pet.thumbnailUrl" [alt]="pet.pokemonName" />
+                <span class="pet-preview-hint">Esta mascota no tiene modelo 3D todavía</span>
+              }
+            </div>
+
+            <h3 class="pet-preview-name">{{ pet.pokemonName }}</h3>
+            <span class="shop-pet-rarity shop-pet-rarity--{{ pet.rarity.toLowerCase() }}">
+              {{ petRarityLabel(pet.rarity) }}
+            </span>
+            <span class="pet-preview-price">{{ pet.price }} créditos</span>
+
+            @if (ownsPet(pet)) {
+              <button type="button" class="shop-pet-buy" disabled>Adquirida ✓</button>
+            } @else {
+              <button
+                type="button"
+                class="shop-pet-buy"
+                [disabled]="!canBuyPet(pet)"
+                (click)="buyPet(pet)"
+              >
+                @if (purchasingPetId() === pet.id) {
+                  Comprando…
+                } @else if (petCredits() < pet.price) {
+                  Sin créditos
+                } @else {
+                  Comprar
+                }
+              </button>
+            }
+          } @else {
+            <p class="pet-preview-empty">Tocá una mascota para verla en 3D.</p>
+          }
+        </div>
+      </aside>
+    </main>
+  } @else if (activeTab() === 'CANJEAR') {
+    <main class="shop-content">
+      <section class="shop-panel shop-panel--redeem" aria-labelledby="redeem-title">
+        <header class="shop-panel-header">
+          <h1 id="redeem-title">Canjear código</h1>
+        </header>
+
+        <div class="shop-panel-body">
+          <p class="shop-redeem-hint">
+            Ingresá el código de tu figura física para recibir su mascota 3D.
+          </p>
+
+          <form class="shop-redeem-form" (submit)="$event.preventDefault(); redeemCode()">
+            <input
+              type="text"
+              class="shop-redeem-input"
+              placeholder="POKE-XXXX-XXXX"
+              [value]="redeemCodeInput()"
+              (input)="onRedeemInputChange($any($event.target).value)"
+              [disabled]="redeeming()"
+              autocomplete="off"
+            />
+            <button
+              type="submit"
+              class="shop-redeem-submit"
+              [disabled]="redeeming() || !redeemCodeInput().trim()"
+            >
+              {{ redeeming() ? 'Canjeando…' : 'Canjear' }}
+            </button>
+          </form>
+
+          @if (redeemMessage(); as msg) {
+            <p class="shop-pet-message" [class.is-ok]="msg.ok" [class.is-error]="!msg.ok">
+              {{ msg.text }}
+            </p>
+          }
+        </div>
+      </section>
+    </main>
+  } @else {
+    <main class="shop-content">
+      <section class="shop-panel shop-panel--placeholder" aria-labelledby="placeholder-title">
+        <header class="shop-panel-header">
+          <h1 id="placeholder-title">{{ activeTab() }}</h1>
+        </header>
+        <div class="shop-panel-body">
+          <p>Próximamente.</p>
+        </div>
+      </section>
+    </main>
+  }
+</section>
+
+<app-pack-opening-modal
+  [isOpen]="packModalOpen()"
+  [packImage]="selectedPack()?.packImage || '/img/sobre-corona-astral-transparent.png'"
+  [cards]="openingCards()"
+  [loading]="false"
+  [confirmed]="purchaseConfirmed()"
+  [error]="openingError()"
+  (openRequest)="confirmPackPurchase()"
+  (complete)="closePackOpening()"
+  (close)="closePackOpening()"
+/>

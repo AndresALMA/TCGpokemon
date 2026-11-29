@@ -1,0 +1,521 @@
+<div
+  data-testid="ptcgl-board"
+  class="pb-stage"
+  [style.--diamond]="'url(' + assets.diamondPattern + ')'"
+  [attr.data-board-theme]="boardTheme()"
+>
+  <div class="pb-game-layer board-ui-layer">
+  <!-- Arena: patrón de rombos oscuro a pantalla completa -->
+  <div class="pb-bg-pattern"></div>
+  <div class="pb-bg-shade"></div>
+
+  <!-- Cintas curvas de la arena -->
+  <div class="pb-ribbon pb-ribbon--left"></div>
+  <div class="pb-ribbon pb-ribbon--right"></div>
+
+  <!-- ===== Mano del rival: dorsos en fila superior ===== -->
+  <div class="pb-opponent-hand">
+    @for (i of range(opponentView()?.handCount ?? 0); track i) {
+      <span class="pb-opponent-hand-card">
+        <img class="pb-back pb-back--topprize pb-back--gold" [src]="assets.cardBack" alt="" />
+      </span>
+    }
+  </div>
+
+  <!-- ===== Campo central: trapecio en perspectiva, con tema por tipo ===== -->
+  <div class="pb-perspective">
+    <div class="pb-mat" [class]="'pb-mat pb-mat--' + boardTheme()">
+      <div class="pb-mat-hex" [style.background-image]="'url(' + assets.hexTiling + ')'"></div>
+      <div class="pb-mat-cracks"></div>
+      <div class="pb-mat-structure"></div>
+      <div class="pb-mat-shade"></div>
+      <div class="pb-mat-oval"></div>
+      <div class="pb-rail pb-rail--top-left"></div>
+      <div class="pb-rail pb-rail--top-right"></div>
+      <div class="pb-rail pb-rail--bottom-left"></div>
+      <div class="pb-rail pb-rail--bottom-right"></div>
+      @if (state().stadium; as stadium) {
+        <div class="pb-stadium" [title]="stadium.name">
+          <img class="pb-stadium-img" [src]="stadium.imageUrl" [alt]="stadium.name" />
+          <span class="pb-stadium-name">{{ stadium.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- ===== Bancas ===== -->
+  <div class="pb-bench pb-bench--opp opponent-bench-slots">
+    <div class="pb-bench-pattern"></div>
+    <div class="pb-bench-cards pb-bench-cards--opp">
+      @for (p of opponentBenchSlots(); track $index; let i = $index) {
+        <div
+          class="pb-board-slot pb-bench-card pb-bench-slot pb-bench-slot--opp opponent-bench-slot"
+          cardTilt
+          [class.pb-bench-card--empty]="!p"
+          [style.--i]="i"
+          (mouseenter)="onCardHoverStart(p?.card?.imageUrl ?? null)"
+          (mouseleave)="onCardHoverEnd()"
+        >
+          @if (p) {
+            <img [src]="p.card.imageUrl" [alt]="p.card.name" draggable="false" />
+            @if (p.damageCounters > 0) {
+              <span class="pb-mini-hp">{{ remainingHp(p) }}/{{ p.hp }}</span>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="pb-bench pb-bench--player player-bench-slots">
+    <div class="pb-bench-pattern"></div>
+    <div class="pb-bench-cards pb-bench-cards--player">
+      @for (p of myBenchSlots(); track $index; let i = $index) {
+        <div
+          class="pb-board-slot pb-bench-card pb-bench-slot pb-bench-slot--player player-bench-slot"
+          cardTilt
+          [class.pb-bench-card--empty]="!p"
+          [class.is-highlighted]="isHighlighted(i.toString())"
+          [class.is-retreat-target]="retreatPendingBenchIndex() === i"
+          [style.--i]="i"
+          (click)="selectBench.emit(i)"
+          (dragover)="onDragOver($event)"
+          (drop)="onDropOnBench($event, i)"
+          (mouseenter)="onCardHoverStart(p?.card?.imageUrl ?? null)"
+          (mouseleave)="onCardHoverEnd()"
+        >
+          @if (p) {
+            <img [src]="p.card.imageUrl" [alt]="p.card.name" draggable="false" />
+            @if (attachedEnergyTypes(p); as energies) {
+              @if (energies.length > 0) {
+                <span class="pb-energy-orbs">
+                  @for (t of energies; track $index) {
+                    <span class="pb-cost-orb {{ costOrbClass(t) }}" [title]="t"></span>
+                  }
+                </span>
+              }
+            }
+            @if (p.damageCounters > 0) {
+              <span class="pb-mini-hp">{{ remainingHp(p) }}/{{ p.hp }}</span>
+            }
+            @if (hasStatus(p)) {
+              <span class="pb-status-badge" [title]="statusLabel(p)">{{ statusLabel(p) }}</span>
+            }
+          } @else {
+            <span class="pb-empty-mark">+</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- ===== Cartas activas ===== -->
+  <div class="pb-board-slot pb-active pb-active--opp opponent-active-slot" cardTilt [class.pb-hit-shake]="opponentHit() !== null"
+       (mouseenter)="onCardHoverStart(opponentView()?.active?.card?.imageUrl ?? null)"
+       (mouseleave)="onCardHoverEnd()">
+    @if (opponentView()?.active; as opp) {
+      <img [src]="opp.card.imageUrl" [alt]="opp.card.name" [class]="statusRotationClass(opponentView()?.active)" draggable="false" />
+      @if (opponentHit() !== null) {
+        <span class="pb-damage-popup" data-testid="damage-popup-opp">-{{ opponentHit() }}</span>
+      }
+      <div class="pb-active-info">
+        <span class="pb-active-name">{{ opp.card.name }}</span>
+        <span class="pb-active-hp">{{ remainingHp(opp) }}/{{ opp.hp }}</span>
+        @if (attachedEnergyTypes(opp); as energies) {
+          @if (energies.length > 0) {
+            <span class="pb-energy-orbs pb-energy-orbs--active">
+              @for (t of energies; track $index) {
+                <span class="pb-cost-orb {{ costOrbClass(t) }}" [title]="t"></span>
+              }
+            </span>
+          }
+        }
+        @if (weaknessLabel(opponentView()?.active)) {
+          <span class="pb-weakness-chip" title="Weakness">W: {{ weaknessLabel(opponentView()?.active) }}</span>
+        }
+        @if (resistanceLabel(opponentView()?.active)) {
+          <span class="pb-resistance-chip" title="Resistance">R: {{ resistanceLabel(opponentView()?.active) }}</span>
+        }
+        @if (opp.card.retreatCost.length) {
+          <span class="pb-retreat-cost" title="Costo de retiro" data-testid="retreat-cost-opp">
+            @for (t of opp.card.retreatCost; track $index) {
+              <span class="pb-cost-orb pb-cost-orb--retreat {{ costOrbClass(t) }}"></span>
+            }
+          </span>
+        }
+      </div>
+      @if (hasStatus(opp)) {
+        <span class="pb-status-badge pb-status-badge--active" [title]="statusLabel(opp)">{{ statusLabel(opp) }}</span>
+      }
+    } @else {
+      <div class="pb-active-empty"><span>+</span></div>
+    }
+  </div>
+
+  <div
+    class="pb-board-slot pb-active pb-active--player player-active-slot"
+    cardTilt
+    [class.is-highlighted]="isHighlighted('active')"
+    [class.is-attackable]="isMyTurn() && myAttacks().length > 0 && !activeExpanded()"
+    [class.pb-hit-shake]="ownHit() !== null"
+    (click)="onActiveClick()"
+    (dragover)="onDragOver($event)"
+    (drop)="onDropOnActive($event)"
+    (mouseenter)="onCardHoverStart(myView()?.active?.card?.imageUrl ?? null)"
+    (mouseleave)="onCardHoverEnd()"
+  >
+    @if (myView()?.active; as own) {
+      <img [src]="own.card.imageUrl" [alt]="own.card.name" [class]="statusRotationClass(myView()?.active)" draggable="false" />
+      @if (ownHit() !== null) {
+        <span class="pb-damage-popup" data-testid="damage-popup-own">-{{ ownHit() }}</span>
+      }
+      <div class="pb-active-info">
+        <span class="pb-active-name">{{ own.card.name }}</span>
+        <span class="pb-active-hp">{{ remainingHp(own) }}/{{ own.hp }}</span>
+        @if (attachedEnergyTypes(own); as energies) {
+          @if (energies.length > 0) {
+            <span class="pb-energy-orbs pb-energy-orbs--active">
+              @for (t of energies; track $index) {
+                <span class="pb-cost-orb {{ costOrbClass(t) }}" [title]="t"></span>
+              }
+            </span>
+          }
+        }
+        @if (weaknessLabel(myView()?.active)) {
+          <span class="pb-weakness-chip" title="Weakness">W: {{ weaknessLabel(myView()?.active) }}</span>
+        }
+        @if (resistanceLabel(myView()?.active)) {
+          <span class="pb-resistance-chip" title="Resistance">R: {{ resistanceLabel(myView()?.active) }}</span>
+        }
+        @if (own.card.retreatCost.length) {
+          <span class="pb-retreat-cost" title="Costo de retiro" data-testid="retreat-cost-player">
+            @for (t of own.card.retreatCost; track $index) {
+              <span class="pb-cost-orb pb-cost-orb--retreat {{ costOrbClass(t) }}"></span>
+            }
+          </span>
+        }
+      </div>
+      @if (hasStatus(own)) {
+        <span class="pb-status-badge pb-status-badge--active" [title]="statusLabel(own)">{{ statusLabel(own) }}</span>
+      }
+    } @else {
+      <div class="pb-active-empty"><span>+</span></div>
+    }
+  </div>
+
+  <!-- ===== Mascotas 3D: rival a la izquierda, propia a la derecha ===== -->
+  @if (opponentPetPath(); as petPath) {
+    <div class="pb-pet pb-pet--opp">
+      <app-pet-viewer
+        [glbPath]="petPath"
+        size="lg"
+        [autoRotate]="false"
+        orientation="0deg 0deg 35deg"
+        [hasAnimations]="opponentCanEmote()"
+        [animationState]="opponentEmote()"
+        style="display:block;width:100%;height:100%"
+      />
+    </div>
+  }
+  @if (ownPetPath(); as petPath) {
+    <div class="pb-pet pb-pet--own" [class.pb-pet--clickable]="canEmote()">
+      <app-pet-viewer
+        [glbPath]="petPath"
+        size="lg"
+        [autoRotate]="false"
+        orientation="0deg 0deg -35deg"
+        [animating]="petAnimating()"
+        [hasAnimations]="canEmote()"
+        [animationState]="petEmote()"
+        style="display:block;width:100%;height:100%"
+      />
+      @if (canEmote()) {
+        <button type="button" class="pb-pet-emote-btn" (click)="toggleEmoteMenu()" title="Emotes">
+          😄
+        </button>
+        @if (emoteMenuOpen()) {
+          <div class="pb-pet-emote-menu">
+            <button type="button" (click)="playEmote('greet')">👋 Saludar</button>
+            <button type="button" (click)="playEmote('victory')">💃 Bailar</button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <!-- ===== Esquinas: nombre del rival ===== -->
+  <span class="pb-playername">{{ opponentView()?.playerName ?? 'Rival' }}</span>
+
+  <!-- ===== Premios del rival ===== -->
+  <div class="pb-board-slot pb-frame pb-frame--red pb-prizes pb-prizes--opp opponent-prize-zone">
+    <div class="pb-fan">
+      @for (i of range(opponentView()?.prizeCount ?? 0); track i) {
+        <img class="pb-back pb-back--prize pb-back--gold" [src]="assets.cardBack" alt="" [style.--i]="i" />
+      }
+    </div>
+    <span class="pb-tab pb-tab--red">{{ opponentView()?.prizeCount ?? 0 }}</span>
+  </div>
+
+  <!-- ===== Zona rival: mazo + descarte + Lost Zone ===== -->
+  <div class="pb-corner pb-corner--opp">
+    <div class="pb-zone-dock pb-zone-dock--red">
+      <div class="pb-board-slot pb-deckunit opponent-deck-slot">
+        <div class="pb-deckstack">
+          <div class="deck-depth-top"></div>
+          <div class="deck-depth-mid"></div>
+          <img class="pb-back pb-back--deck pb-back--gold" [src]="assets.cardBack" alt="Mazo del rival" />
+        </div>
+        <span class="pb-tab pb-tab--red pb-tab--deck">{{ opponentView()?.deckCount ?? 0 }}</span>
+      </div>
+      <div class="pb-board-slot pb-slot pb-slot--red opponent-discard-slot">
+        @if (opponentDiscardTop(); as card) {
+          <img class="pb-slot-card tcg-card-image" cardTilt [src]="card.imageUrl" [alt]="card.name" draggable="false" />
+        } @else {
+          <span class="pb-slot-empty-label">DESCARTE</span>
+        }
+      </div>
+    </div>
+    @if (opponentLostZoneCount() > 0) {
+      <div class="pb-board-slot pb-lost-zone opponent-lost-zone-slot" title="Lost Zone del rival">
+        <img class="pb-back pb-back--lost" [src]="assets.cardBack" alt="Lost Zone del rival" draggable="false" />
+        <span class="pb-lost-zone-label">LOST ZONE</span>
+        <span class="pb-tab pb-tab--red">{{ opponentLostZoneCount() }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- ===== Premios propios ===== -->
+  <div class="pb-board-slot pb-frame pb-frame--blue pb-prizes pb-prizes--player player-prize-zone">
+    <div class="pb-fan">
+      @for (i of range(myView()?.prizeCount ?? 0); track i) {
+        <img class="pb-back pb-back--prize pb-back--teal" [src]="assets.cardBack" alt="" [style.--i]="i" />
+      }
+    </div>
+    <span class="pb-tab pb-tab--blue">{{ myView()?.prizeCount ?? 0 }}</span>
+  </div>
+
+  <!-- ===== Zona propia: mazo + descarte + Lost Zone ===== -->
+  <div class="pb-corner pb-corner--player">
+    <div class="pb-zone-dock pb-zone-dock--blue">
+      <div class="pb-board-slot pb-deckunit player-deck-slot">
+        <div class="pb-deckstack">
+          <div class="deck-depth-mid"></div>
+          <div class="deck-depth-top"></div>
+          <img class="pb-back pb-back--deck pb-back--teal" [src]="assets.cardBack" alt="Mazo propio" />
+        </div>
+        <span class="pb-tab pb-tab--blue pb-tab--deck">{{ myView()?.deckCount ?? 0 }}</span>
+      </div>
+      <div class="pb-board-slot pb-slot pb-slot--blue player-discard-slot">
+        @if (myDiscardTop(); as card) {
+          <img class="pb-slot-card tcg-card-image" cardTilt [src]="card.imageUrl" [alt]="card.name" draggable="false" />
+        } @else {
+          <span class="pb-slot-empty-label">DESCARTE</span>
+        }
+      </div>
+    </div>
+    @if (myLostZoneCount() > 0) {
+      <div class="pb-board-slot pb-lost-zone player-lost-zone-slot" title="Lost Zone propia">
+        <img class="pb-back pb-back--lost" [src]="assets.cardBack" alt="Lost Zone propia" draggable="false" />
+        <span class="pb-lost-zone-label">LOST ZONE</span>
+        <span class="pb-tab pb-tab--blue">{{ myLostZoneCount() }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- ===== Mano propia ===== -->
+  <div class="pb-board-slot pb-hand player-hand-zone">
+    @for (card of (myView()?.hand ?? []); track card.id; let i = $index) {
+      <button
+        type="button"
+        class="pb-hand-card"
+        cardTilt
+        [class.is-selected]="selectedCardId() === card.id"
+        [class.pb-hand-card--dimmed]="!!handCardDimReason(card)"
+        [title]="handCardDimReason(card) ?? ''"
+        [style.--i]="i"
+        (click)="selectCard.emit(card.id)"
+        draggable="false"
+        (dragstart)="onHandDragStart($event, card.id)"
+        (mouseenter)="onCardHoverStart(card.imageUrl ?? null)"
+        (mouseleave)="onCardHoverEnd()"
+      >
+        @if (card.imageUrl) {
+          <img [src]="card.imageUrl" [alt]="card.name" draggable="false" />
+        } @else {
+          <div class="pb-hand-card-fallback">{{ card.name }}</div>
+        }
+      </button>
+    }
+  </div>
+
+  <!-- ===== HUD lateral derecho ===== -->
+  <aside class="pb-hud">
+    <div class="pb-hud-panel">
+      <span class="pb-hud-time">T{{ state().turn }}</span>
+      <span class="pb-hud-badge pb-hud-badge--red">{{ opponentView()?.prizeCount ?? 0 }}</span>
+      <span class="pb-hud-badge pb-hud-badge--blue">{{ myView()?.prizeCount ?? 0 }}</span>
+      <span class="pb-hud-time">{{ state().turnPhase ?? '—' }}</span>
+    </div>
+    <button
+      type="button"
+      class="pb-endturn"
+      [disabled]="!isMyTurn() || pendingAction()"
+      (click)="endTurn.emit()"
+    >TERMINAR<br />TURNO</button>
+    @if (selectedCardId(); as selectedId) {
+      <button
+        type="button"
+        class="pb-preview-btn"
+        (click)="previewCard.emit(selectedId)"
+      >VER<br />DETALLES</button>
+    }
+  </aside>
+
+  <!-- ===== Indicador de turno ===== -->
+  <div class="pb-turn-indicator" [class.is-my-turn]="isMyTurn()">
+    @if (isMyTurn()) {
+      Tu turno · {{ state().turnPhase }}
+    } @else {
+      Turno de {{ opponentView()?.playerName ?? 'oponente' }}
+    }
+  </div>
+
+  <!-- ===== Mensaje de acción ===== -->
+  @if (actionMessage()) {
+    <div class="pb-action-message">{{ actionMessage() }}</div>
+  }
+
+  <!-- ===== Ataque desde la carta: overlay del activo ampliado ===== -->
+  @if (activeExpanded() && myView()?.active; as own) {
+    <div class="pb-cardview" (click)="closeActive()">
+      <div class="pb-cardview-inner" (click)="$event.stopPropagation()">
+        <button type="button" class="pb-cardview-close" (click)="closeActive()" aria-label="Cerrar">✕</button>
+
+        <div class="pb-cardview-art">
+          @if (own.card.imageUrl) {
+            <img [src]="own.card.imageUrl" [alt]="own.card.name" draggable="false" />
+          } @else {
+            <div class="pb-cardview-art-fallback">{{ own.card.name }}</div>
+          }
+          @if (attachedEnergyTypes(own); as energies) {
+            <div class="pb-cardview-energy">
+              @if (energies.length > 0) {
+                @for (t of energies; track $index) {
+                  <span class="pb-cost-orb {{ costOrbClass(t) }}" [title]="t"></span>
+                }
+              } @else {
+                <span class="pb-cardview-noenergy">Sin energía adjunta</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="pb-cardview-actions">
+          @if (activeIsConfused()) {
+            <div class="pb-confusion-warning">😵 Confusión — se lanzará una moneda al atacar</div>
+          }
+          @if (isFirstTurnAttackBlocked()) {
+            <div class="pb-first-turn-notice">El primer jugador no puede atacar en su 1er turno</div>
+          }
+          @if (myAttacks().length === 0) {
+            <div class="pb-first-turn-notice">Este Pokémon no tiene ataques</div>
+          }
+          @for (atk of myAttacks(); track atk.name; let ai = $index) {
+            <button
+              type="button"
+              class="pb-attack-btn"
+              [class.pb-attack-btn--blocked]="attackReason(ai) !== null"
+              [disabled]="(state().turnPhase !== 'MAIN' && state().turnPhase !== 'ATTACK') || attackReason(ai) !== null || pendingAction()"
+              [title]="attackReason(ai) ?? atk.text"
+              (click)="onAttackFromCard(ai)"
+            >
+              <span class="pb-attack-cost">
+                @for (type of atk.cost; track $index) {
+                  <span class="pb-cost-orb {{ costOrbClass(type) }}" [title]="type"></span>
+                }
+              </span>
+              <span class="pb-attack-name">{{ atk.name }}</span>
+              @if (atk.damage) {
+                <strong class="pb-attack-damage">{{ atk.damage }}</strong>
+              }
+              @if (attackReason(ai); as reason) {
+                <span class="pb-attack-blocked-reason">
+                  {{ reason }}
+                  @if (missingCostUnits(atk); as missing) {
+                    @if (missing.length > 0) {
+                      <span class="pb-missing-orbs">
+                        @for (m of missing; track $index) {
+                          <span class="pb-cost-orb pb-cost-orb--missing {{ costOrbClass(m) }}" [title]="m"></span>
+                        }
+                      </span>
+                    }
+                  }
+                </span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ===== Habilidades ===== -->
+  @if (isMyTurn() && state().turnPhase === 'MAIN' && myAbilities().length > 0) {
+    <div class="pb-ability-panel">
+      @for (ab of myAbilities(); track ab.name + ab.sourceBenchIndex) {
+        <button
+          type="button"
+          class="pb-ability-btn"
+          [title]="ab.text"
+          (click)="onUseAbility(ab.sourceBenchIndex, ab.name)"
+        >{{ ab.pokemonName }}: {{ ab.name }}</button>
+      }
+    </div>
+  }
+
+  <!-- ===== Retirada ===== -->
+  @if (retreatPendingBenchIndex() !== null) {
+    <div class="pb-retreat-panel">
+      <span>Banca #{{ retreatPendingBenchIndex()! + 1 }}</span>
+      <button type="button" class="pb-retreat-confirm" (click)="confirmRetreat.emit()">Confirmar</button>
+      <button type="button" class="pb-retreat-cancel" (click)="cancelRetreat.emit()">Cancelar</button>
+    </div>
+  } @else if (canRetreat()) {
+    <div class="pb-retreat-hint">Retiro: seleccioná un Pokémon de banca.</div>
+  } @else if (isMyTurn() && retreatBlockReason(); as blockReason) {
+    <div class="pb-retreat-hint">{{ blockReason }}</div>
+  }
+
+
+  <!-- ===== Overlay: estado WAITING ===== -->
+  @if (state().status === 'WAITING') {
+    <div class="pb-overlay">
+      <div class="pb-overlay-card">
+        <span class="pb-spinner"></span>
+        <h2>Esperando oponente</h2>
+        <code>{{ state().gameId }}</code>
+      </div>
+    </div>
+  }
+
+  <!-- ===== Overlay: gameOver ===== -->
+  @if (state().gameOver) {
+    <div class="pb-overlay">
+      <div class="pb-overlay-card">
+        <strong class="pb-overlay-result">
+          {{ state().winnerId === myView()?.playerId ? '¡GANASTE!' : 'PERDISTE' }}
+        </strong>
+        <h2>Juego terminado</h2>
+        <button type="button" class="pb-overlay-action" (click)="goToLobby.emit()">Volver al lobby</button>
+      </div>
+    </div>
+  }
+
+  <!-- ===== Card hover preview panel (left side) ===== -->
+  @if (hoveredCardUrl()) {
+    <div class="pb-card-preview" role="img" aria-label="Vista previa de carta">
+      <img [src]="hoveredCardUrl()!" alt="Vista previa" />
+    </div>
+  }
+  </div>
+</div>

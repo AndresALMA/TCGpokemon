@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "xy1-1",
+      "setId": "xy1",
+      "name": "Certified fixture",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "xy1-1",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy1-1",
+        "imageUrl": "https://images.pokemontcg.io/xy1/1_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Fixture text",
+        "authorityUrls": []
+      },
+      "mechanics": [
+        "DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "CertifiedFixtureContractTest"
+        ],
+        "integrationTests": [
+          "CertifiedFixtureIntegrationTest"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "xy1-2",
+      "setId": "xy1",
+      "name": "Blocked fixture",
+      "status": "BLOCKED",
+      "source": {
+        "sourcePrintingId": "xy1-2",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy1-2",
+        "imageUrl": "https://images.pokemontcg.io/xy1/2_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Fixture text",
+        "authorityUrls": []
+      },
+      "mechanics": [],
+      "evidence": {
+        "textVerified": false,
+        "rulingVerified": false,
+        "currentRulesVerified": false,
+        "contractTests": [],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

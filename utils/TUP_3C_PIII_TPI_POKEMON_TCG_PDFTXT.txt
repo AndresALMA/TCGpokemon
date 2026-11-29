@@ -1,0 +1,109 @@
+Programación III – Trabajo Práctico Integrador: Pokémon TCG
+Introducción  
+El Pokémon Trading Card Game (TCG) es uno de los juegos de cartas coleccionables más populares del mundo, en el que dos jugadores se enfrentan con mazos de 60 cartas construidos estratégicamente. Cada jugador dispone de Pokémon para combatir, Energías para potenciarlos y cartas de Entrenador para obtener ventajas tácticas. El objetivo es vencer a los Pokémon del oponente para acumular cartas de Premio, o agotar el mazo contrario, o dejar al rival sin Pokémon en juego.
+En este contexto, como parte de la materia Programación III, se presenta el desafío de desarrollar una versión digital funcional del Pokémon TCG, implementando tanto el front-end como el back-end del juego. Este proyecto pondrá a prueba los conocimientos adquiridos en programación, requiriendo una comprensión profunda de las reglas oficiales del juego (basadas en el XY1 Rulebook), habilidades en diseño de interfaces, manejo de datos en tiempo real y lógica de negocio compleja.
+Los estudiantes deberán aplicar conceptos clave de desarrollo de software, tales como arquitectura cliente-servidor, comunicación a través de APIs REST, gestión del estado del juego en tiempo real y sincronización de eventos entre jugadores. Adicionalmente, integrarán la API pública pokemontcg.io (v2) para obtener los datos oficiales de las cartas, implementando un sistema de caché local para garantizar la disponibilidad y el rendimiento.
+Este desafío ofrece una oportunidad única para integrar conocimientos teóricos con su aplicación práctica en un proyecto realista y motivador, fomentando la creatividad, el trabajo en equipo y las buenas prácticas de la industria del software.
+
+Objetivos  
+El objetivo principal de este trabajo integrador es aplicar los conocimientos adquiridos durante las clases de Programación III para desarrollar el juego Pokémon TCG completamente funcional en Java con Spring Boot (Back-End) y Angular (Front-End). Esto implica diseñar e implementar una aplicación que permita a dos jugadores competir entre sí en partidas en tiempo real, siguiendo todas las reglas oficiales del juego según el reglamento XY1 (Rulebook oficial de Pokémon TCG), e integrando las cartas reales a través de la API pública pokemontcg.io.
+El juego desarrollado debe incluir características avanzadas que demuestren la comprensión y aplicación de los conceptos de programación aprendidos, como la implementación de patrones de diseño, la gestión eficiente del estado del juego, la modularidad y la reutilización de código, la manipulación de estructuras de datos complejas, y la implementación de comunicación en tiempo real. También deben aplicarse los conocimientos adquiridos sobre gestión del código fuente, su versionado y manipulación mediante Git y GitHub con el workflow GitFlow.
+El desarrollo requerirá la aplicación de conocimientos de programación orientada a objetos en Java 21, manejo de estructuras de datos, diseño de APIs REST, gestión de bases de datos relacionales (PostgreSQL o MySQL), y el uso de herramientas como Spring Boot, Maven, JUnit, Mockito, Angular 21+, RxJS, entre otros.
+Este proyecto no solo permitirá a los estudiantes aplicar los conceptos y técnicas aprendidas en el aula, sino que también los desafiará a enfrentarse a situaciones reales de desarrollo de software, como la planificación, diseño, implementación, pruebas y entrega de una aplicación de software completa y funcional.
+Adicionalmente, los alumnos deberán construir la interfaz de juego como un tablero interactivo con sistema de drag & drop, donde se visualicen en tiempo real todos los elementos del juego: Pokémon en campo (Activo y Banca), energías unidas, contadores de daño, condiciones especiales, mano del jugador, cartas de Premio restantes y el log de acciones.
+
+Requerimientos Funcionales
+
+RF-01) Reglas del juego: preparación de la partida, estructura del turno, sistema de ataque, proceso de knockout, condiciones especiales, condiciones de victoria y derrota.
+
+RF-02) Tipos de cartas: Pokémon (Básico, Fase 1, Fase 2, EX, Megaevolución opcional), Energías (Básicas y Especiales), Entrenadores (Objeto, AS Táctico, Partidario, Estadio, Herramienta).
+
+RF-03) Gestión del juego: ciclo de vida completo de la partida, estados (WAITING, SETUP, ACTIVE, FINISHED), log de eventos, persistencia automática, caché local de cartas. Opcional: chat y ranking.
+
+RF-04) Construcción de mazos: Deck Builder con API pokemontcg.io (set XY1 obligatorio), validación oficial (60 cartas, máximo 4 copias, 1 AS Táctico, al menos 1 Básico), persistencia en BD, interfaz visual con contador y validaciones.
+
+RF-05) Guardado y persistencia del estado: tablero, manos, mazos, descarte, premios, contadores de daño, condiciones especiales y log inmutable.
+
+RF-06) Comunicación en tiempo real: obligatorio WebSockets, sincronización de estado, notificaciones de eventos, reconexiones robustas, backend como única fuente de verdad.
+
+RF-07) Interfaz de usuario: lobby, tablero interactivo dividido en zonas, drag & drop, visualización en tiempo real de HP, energías, condiciones, premios, mano del oponente, panel de acciones, log visible, notificaciones visuales. Opcional: animaciones.
+
+Requerimientos No Funcionales
+
+RNF-01) Rendimiento y optimización: acciones <200ms, búsqueda de cartas <500ms, frontend responsivo.
+
+RNF-02) Calidad del código y buenas prácticas: convenciones Java 21, principios SOLID, Game Engine aislado, Maven, buenas prácticas Angular 21+.
+
+RNF-03) Pruebas unitarias y cobertura de código: JUnit, Mockito, cobertura ≥80%, componentes críticos ≥90%, tests de integración y E2E básicos.
+
+RNF-04) Diseño de software y patrones de diseño: State, Strategy, Chain of Responsibility, Observer, Repository, Facade. Game Engine independiente del transporte.
+
+RNF-05) Seguridad: evitar librerías vulnerables, validaciones en backend, ocultar mano y orden de mazo, validaciones de entradas, opcional JWT.
+
+RNF-06) Usabilidad y experiencia de usuario: interfaz intuitiva, mensajes de error claros, feedback visual inmediato, transiciones fluidas.
+
+Tecnologías Obligatorias
+
+Backend: Java 21+ con Spring Boot 3.x
+
+Frontend: Angular 21+
+
+Base de Datos: PostgreSQL o MySQL
+
+API externa: pokemontcg.io (v2) con caché local
+
+Comunicación en tiempo real: WebSockets
+
+Forma de trabajo  
+Grupos de 6 a 7 personas, fomentando el trabajo en equipo y la colaboración. Cada grupo será responsable de organizarse y autogestionarse para cumplir con todas las etapas del proyecto.
+
+Entregables obligatorios
+
+Código fuente completo del proyecto (backend y frontend).
+
+Documentación técnica del sistema: arquitectura, diseño, patrones aplicados, APIs implementadas, base de datos y diagrama de clases.
+
+Manual de usuario con instrucciones claras para instalar, configurar y ejecutar la aplicación.
+
+Evidencia de pruebas realizadas: unitarias, integración y E2E.
+
+Informe final del proyecto con conclusiones, dificultades encontradas y aprendizajes obtenidos.
+
+Presentación oral y demostración funcional del sistema.
+
+Forma y fechas de entrega
+
+El proyecto debe entregarse en el repositorio GitHub del grupo, siguiendo el workflow GitFlow.
+
+La fecha límite de entrega será definida por la cátedra y comunicada oportunamente.
+
+La presentación oral y demostración se realizarán en clase en la fecha indicada.
+
+Evaluación y calificación  
+La evaluación se basará en:
+
+Cumplimiento de los requerimientos funcionales y no funcionales (40%)
+
+Calidad del código y aplicación de buenas prácticas (20%)
+
+Correcta implementación de patrones de diseño y arquitectura (10%)
+
+Funcionamiento completo y estable de la aplicación (10%)
+
+Calidad de la documentación y entregables (10%)
+
+Trabajo en equipo y organización del grupo (5%)
+
+Presentación oral y demostración práctica (5%)
+
+Apéndice — Material de referencia
+
+Reglamento oficial del juego Pokémon TCG.
+
+API de cartas: pokemontcg.io (v2).
+
+Cliente digital oficial de referencia.
+
+Documentación oficial de las tecnologías utilizadas.
+
+Control de versiones con Git y GitHub.

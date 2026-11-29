@@ -1,0 +1,114 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+.idea/
+# Agent Teams Lite registry
+.atl/
+.worktrees/
+
+### Visual Studio ###
+.vs/
+*.vsidx
+*.wsuo
+*.slnx.sqlite
+
+### Graphify output ###
+graphify-out/
+
+### Local server logs ###
+*.log
+
+### package-lock (root) ###
+/package-lock.json
+/BE/package-lock.json
+/FE/package-lock.json
+
+### Node (root-level) ###
+/node_modules/
+/package.json
+
+### Logs ###
+*.log
+
+### Dev scripts (local paths hardcoded) ###
+run-be.ps1
+run-fe.ps1
+
+### AI tooling ###
+.agents/
+.claude/*
+!.claude/agents/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/tcg-deploy/
+!.claude/skills/tcg-deploy/SKILL.md
+.mcp.json
+.superpowers/
+skills-lock.json
+CLAUDE_COMMANDS.md
+.antigravitycli/91a07d71-1e73-451f-9458-a831ac782294.json
+
+### Heavy local assets (PTCGL extractions - never commit, 650+ MB) ###
+FE/public/assets/
+FE/public/assets/ptcgl.zip
+FE/referencias/
+FE/public/mewtwo-mew.jpg
+
+# Playwright artifacts
+FE/playwright-report/
+FE/test-results/
+
+# Root assets folder
+/assets/
+
+# Live diagnostic artifacts
+FE/tests/live/*.png
+
+### Env secrets ###
+.env
+*.env
+
+# Large local asset bundle — must not be versioned (>100MB)
+assets.zip
+
+# Pet GLB sources (Mascotas 3D, raw heavy exports, never commit)
+FE/assets-source/
+
+# FE/public/pet-models/ is intentionally NOT ignored — optimized GLBs (~6MB) versioned here
+
+# Generated redeem-code batches (Fase 3, contains live single-use codes — never commit)
+scripts/output/
+
+# Local merge validation script (not for version control)
+merge-safe.sh

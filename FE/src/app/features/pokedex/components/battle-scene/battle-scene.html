@@ -1,0 +1,58 @@
+<div class="battle-scene">
+  <button class="battle-back-btn" (click)="goBack()">← Volver</button>
+
+  @if (loading()) {
+    <div class="battle-status">Cargando escenario de batalla…</div>
+  } @else if (error()) {
+    <div class="battle-status battle-error">{{ error() }}</div>
+  } @else {
+    <div class="battle-arena">
+      <!-- Left — Pokemon 1 -->
+      <div class="battle-side left">
+        <div class="battle-card" cardTilt>
+          <img [src]="pokemon1()?.imageUrl" [alt]="pokemon1()?.name" draggable="false" />
+        </div>
+        <div class="battle-info">
+          <h2 class="battle-name">{{ pokemon1()?.name }}</h2>
+          <div class="battle-hp">
+            <div class="hp-bar-bg">
+              <div class="hp-bar-fill"></div>
+            </div>
+            <span class="hp-text">{{ pokemon1()?.hp }} HP</span>
+          </div>
+          <div class="battle-types">
+            @for (t of pokemon1()?.types; track t) {
+              <span class="type-tag">{{ t }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- VS -->
+      <div class="vs-section">
+        <div class="vs-circle">VS</div>
+      </div>
+
+      <!-- Right — Pokemon 2 -->
+      <div class="battle-side right">
+        <div class="battle-card" cardTilt>
+          <img [src]="pokemon2()?.imageUrl" [alt]="pokemon2()?.name" draggable="false" />
+        </div>
+        <div class="battle-info">
+          <h2 class="battle-name">{{ pokemon2()?.name }}</h2>
+          <div class="battle-hp">
+            <div class="hp-bar-bg">
+              <div class="hp-bar-fill"></div>
+            </div>
+            <span class="hp-text">{{ pokemon2()?.hp }} HP</span>
+          </div>
+          <div class="battle-types">
+            @for (t of pokemon2()?.types; track t) {
+              <span class="type-tag">{{ t }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

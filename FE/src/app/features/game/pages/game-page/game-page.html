@@ -1,0 +1,512 @@
+<div class="game-screen battle-screen">
+  <div class="battle-atmosphere"></div>
+
+  @if (ws.connectionState() === 'RECONNECTING') {
+    <div class="game-modal-overlay" style="pointer-events: none;">
+      <div class="game-modal">
+        <span class="game-spinner"></span>
+        <p>Reconectando</p>
+      </div>
+    </div>
+  }
+
+  @if (selectedPreviewCard(); as card) {
+    <div
+      class="game-modal-overlay game-card-preview-overlay"
+      role="dialog"
+      aria-modal="true"
+      (click)="closeCardPreview()"
+    >
+      <div class="game-modal card-preview-modal" (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="selected-card-close close-preview"
+          (click)="closeCardPreview()"
+          aria-label="Cerrar vista"
+        >
+          <i class="fi fi-rr-cross text-[12px] leading-none"></i>
+        </button>
+
+        <div class="card-preview-content">
+          @if (card.imageUrl) {
+            <img [src]="card.imageUrl" [alt]="card.name" class="preview-card-art" cardTilt draggable="false">
+          } @else {
+            <div class="preview-card-art-fallback">{{ card.name }}</div>
+          }
+          <h2>{{ card.name }}</h2>
+          <p class="preview-meta">{{ card.supertype }} @if (card.setCode) { - {{ card.setCode.toUpperCase() }} }</p>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (setupDecision(); as pd) {
+    @if (pd.type !== 'CHOOSE_FIRST_PLAYER') {
+      <app-setup-wizard
+        [pendingDecision]="pd"
+        [viewerId]="session.currentPlayer()!.id.toString()"
+        [myView]="myView()"
+        [opponentName]="opponentView()?.playerName ?? 'tu rival'"
+        (resolve)="resolveSelection($event)"
+      />
+    }
+  }
+
+  @if (meIsChoosingFirst() && !coinFlipAnimating()) {
+    <div class="game-modal-overlay" role="dialog" aria-modal="true" aria-label="Elegir orden de juego">
+      <div class="game-modal setup-coin-modal">
+        <span class="setup-kicker">INICIO DE PARTIDA</span>
+        <div class="setup-coin-result">⚡ ¡Ganaste el sorteo!</div>
+        <h2 class="setup-modal-title">¿Quién va primero?</h2>
+        <p class="setup-modal-sub">Elegís vos — ganaste la moneda inicial</p>
+        <div class="setup-choice-row">
+          <button type="button" class="setup-choice-card setup-choice-first"
+                  (click)="resolveSelection('GO_FIRST')">
+            <span class="setup-choice-icon">⚡</span>
+            <span class="setup-choice-label">Yo primero</span>
+            <span class="setup-choice-desc">Jugás antes, pero no podés atacar en tu primer turno</span>
+          </button>
+          <button type="button" class="setup-choice-card setup-choice-second"
+                  (click)="resolveSelection('GO_SECOND')">
+            <span class="setup-choice-icon">🛡️</span>
+            <span class="setup-choice-label">Yo segundo</span>
+            <span class="setup-choice-desc">Robás carta extra y podés atacar en tu primer turno</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (meIsChoosingFirst() && coinFlipAnimating()) {
+    <div class="game-modal-overlay" role="status" aria-live="polite">
+      <div class="game-modal setup-coin-modal">
+        <div class="setup-coin-anim">
+          <div class="setup-coin">
+            <div class="setup-coin-face setup-coin-heads">⚡</div>
+            <div class="setup-coin-face setup-coin-tails">🌙</div>
+          </div>
+        </div>
+        <p class="setup-waiting-text">Lanzando moneda...</p>
+      </div>
+    </div>
+  }
+
+  @if (myPendingDecision(); as pd) {
+    <div
+      class="game-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Decisión de partida"
+    >
+      @switch (pd.type) {
+
+        @case ('CHOOSE_INITIAL_ACTIVE') {
+          <div class="game-modal setup-pick-modal">
+            <span class="setup-kicker">SETUP · POKÉMON ACTIVO</span>
+            <h2 class="setup-modal-title">Elegí tu Pokémon Activo</h2>
+            <p class="setup-modal-sub">Seleccioná 1 Pokémon Básico de tu mano</p>
+            <div class="setup-card-grid">
+              @for (cardId of pd.options ?? []; track cardId) {
+                @if (setupCards().get(cardId); as card) {
+                  <button type="button" class="setup-pick-card"
+                          cardTilt
+                          [attr.title]="card.name"
+                          (click)="resolveSelection(cardId)">
+                    @if (card.imageUrl) {
+                      <img [src]="card.imageUrl" [alt]="card.name" loading="eager" draggable="false" />
+                    } @else {
+                      <div class="setup-pick-card-fallback">
+                        <span>{{ card.name }}</span>
+                      </div>
+                    }
+                  </button>
+                }
+              }
+            </div>
+            <p class="setup-modal-hint">Toca una carta para elegirla — se confirma de inmediato</p>
+          </div>
+        }
+
+        @case ('CHOOSE_INITIAL_BENCH') {
+          <div class="game-modal setup-pick-modal">
+            @if (benchAutoClosePending()) {
+              <span class="setup-kicker">SETUP · BANCA</span>
+              <div class="setup-bench-full-badge">✓ ¡Banca completa!</div>
+              <p class="setup-modal-sub">Confirmando tu selección automáticamente...</p>
+              <div class="setup-bench-slots">
+                @for (pip of (myView()?.bench ?? []); track $index) {
+                  <div class="setup-bench-slot setup-bench-slot--filled">
+                    @if (pip.card.imageUrl) {
+                      <img [src]="pip.card.imageUrl" [alt]="pip.card.name" cardTilt draggable="false" />
+                    } @else {
+                      <span class="setup-slot-name">{{ pip.card.name }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <span class="setup-kicker">SETUP · BANCA</span>
+              <h2 class="setup-modal-title">Armá tu Banca</h2>
+              <p class="setup-modal-sub">Elegí Pokémon Básicos · Máximo 5 · Se cierra automáticamente al llenarla</p>
+
+              <div class="setup-bench-slots">
+                @for (pip of (myView()?.bench ?? []); track $index) {
+                  <div class="setup-bench-slot setup-bench-slot--filled">
+                    @if (pip.card.imageUrl) {
+                      <img [src]="pip.card.imageUrl" [alt]="pip.card.name" cardTilt draggable="false" />
+                    } @else {
+                      <span class="setup-slot-name">{{ pip.card.name }}</span>
+                    }
+                  </div>
+                }
+                @for (_ of dummyRange(5 - (myView()?.bench?.length ?? 0)); track $index) {
+                  <div class="setup-bench-slot">+</div>
+                }
+              </div>
+              <p class="setup-bench-count">Banca: {{ myView()?.bench?.length ?? 0 }} / 5</p>
+
+              <div class="setup-card-grid">
+                @for (cardId of pd.options ?? []; track cardId) {
+                  @if (cardId !== 'DONE') {
+                    @if (setupCards().get(cardId); as card) {
+                      <button type="button" class="setup-pick-card"
+                              cardTilt
+                              [attr.title]="card.name"
+                              (click)="resolveSelection(cardId)">
+                        @if (card.imageUrl) {
+                          <img [src]="card.imageUrl" [alt]="card.name" loading="eager" draggable="false" />
+                        } @else {
+                          <div class="setup-pick-card-fallback">
+                            <span>{{ card.name }}</span>
+                          </div>
+                        }
+                      </button>
+                    }
+                  }
+                }
+              </div>
+
+              <button type="button" class="setup-done-btn"
+                      (click)="resolveSelection('DONE')">
+                ✓ Listo — confirmar banca
+              </button>
+            }
+          </div>
+        }
+
+        @case ('CHOOSE_MULLIGAN_DRAWS') {
+          <div class="game-modal setup-mulligan-modal">
+            <span class="setup-kicker">SETUP · MULLIGAN</span>
+            @if (mulliganDrawOptions().length > 1) {
+              <h2 class="setup-modal-title">El rival hizo {{ mulliganDrawOptions().length - 1 }} mulligan{{ mulliganDrawOptions().length - 1 > 1 ? 's' : '' }}</h2>
+            }
+            <p class="setup-modal-sub">Podés robar cartas extra de tu mazo (opcional)</p>
+            <div class="setup-mulligan-info">🃏 El rival no tenía Pokémon Básico en su mano inicial</div>
+            <p class="setup-mulligan-question">¿Cuántas cartas extra querés robar?</p>
+            <div class="setup-draw-options">
+              @for (opt of mulliganDrawOptions(); track opt.value) {
+                <button type="button" class="setup-draw-btn"
+                        [class.setup-draw-btn--zero]="opt.value === 'DRAW_0'"
+                        (click)="resolveSelection(opt.value)">
+                  {{ opt.label }}
+                </button>
+              }
+            </div>
+            <p class="setup-modal-hint">Elegir 0 no te penaliza — es completamente opcional</p>
+          </div>
+        }
+
+        @case ('CHOOSE_ACTIVE_PROMOTION') {
+          <div class="game-modal setup-pick-modal setup-promotion-modal">
+            <span class="setup-kicker setup-kicker--ko">POKÉMON ELIMINADO</span>
+            <h2 class="setup-modal-title">Elegí un reemplazo</h2>
+            <p class="setup-modal-sub">Tu Pokémon Activo fue eliminado — elegí uno de tu Banca para continuar</p>
+            <div class="setup-card-grid">
+              @for (entry of promotionOptions(); track entry.optionId) {
+                <button
+                  type="button"
+                  class="setup-pick-card setup-promotion-card"
+                  cardTilt
+                  [attr.title]="entry.pokemon.card.name"
+                  (click)="resolveSelection(entry.optionId)"
+                >
+                  @if (entry.pokemon.card.imageUrl) {
+                    <img [src]="entry.pokemon.card.imageUrl" [alt]="entry.pokemon.card.name" loading="eager" draggable="false" />
+                  } @else {
+                    <div class="setup-pick-card-fallback">
+                      <span>{{ entry.pokemon.card.name }}</span>
+                    </div>
+                  }
+                  <div class="promotion-hp-bar">
+                    <div
+                      class="promotion-hp-fill"
+                      [style.width.%]="entry.pokemon.hp ? (100 - (entry.pokemon.damageCounters * 10 / entry.pokemon.hp * 100)) : 100"
+                    ></div>
+                  </div>
+                  <span class="promotion-hp-label">
+                    {{ entry.pokemon.hp ? (entry.pokemon.hp - entry.pokemon.damageCounters * 10) : '?' }}/{{ entry.pokemon.hp ?? '?' }} HP
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @default {
+          <app-decision-modal
+            [decision]="pd"
+            [cardMap]="decisionCards()"
+            (resolved)="resolveSelection($event)"
+            (resolvedMany)="resolveMultiSelection($event)"
+          />
+        }
+
+      }
+    </div>
+  }
+
+  @if (opponentIsChoosingFirst()) {
+    <div class="game-modal-overlay" role="status" aria-live="polite">
+      <div class="game-modal setup-coin-modal">
+        @if (coinFlipAnimating()) {
+          <div class="setup-coin-anim">
+            <div class="setup-coin">
+              <div class="setup-coin-face setup-coin-heads">⚡</div>
+              <div class="setup-coin-face setup-coin-tails">🌙</div>
+            </div>
+          </div>
+          <p class="setup-waiting-text">Lanzando moneda...</p>
+        } @else {
+          <span class="setup-kicker">INICIO DE PARTIDA</span>
+          <div class="setup-coin-result">🌙 El rival ganó el sorteo</div>
+          <p class="setup-modal-sub">El rival está eligiendo quién va primero...</p>
+          <span class="game-spinner"></span>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="battle-top-hud battle-top-hud--minimal">
+    <div class="hud-cluster hud-cluster--left">
+      <button
+        (click)="state()?.gameOver ? goToLobby() : confirmingConcede.set(true)"
+        class="hud-icon-button"
+        title="Abandonar partida"
+      >
+        <i class="fi fi-rr-arrow-left text-[11px] leading-none"></i>
+      </button>
+      <span
+        class="hud-conn-dot"
+        [class.is-live]="ws.connectionState() === 'CONNECTED'"
+        [title]="ws.connectionState()"
+      ></span>
+      <button
+        (click)="debugMenuOpen.set(!debugMenuOpen())"
+        class="hud-icon-button hud-icon-button--ghost"
+        [class.is-active]="debugMenuOpen()"
+        title="Más opciones"
+      >
+        <i class="fi fi-rr-menu-dots text-[11px] leading-none"></i>
+      </button>
+      @if (debugMenuOpen()) {
+        <button (click)="loadState()" class="hud-icon-button hud-icon-button--ghost" title="Recargar estado">
+          <i class="fi fi-rr-rotate-right text-[11px] leading-none"></i>
+        </button>
+        <button (click)="showRawState.set(!showRawState())" class="hud-icon-button hud-icon-button--ghost" title="Ver JSON">
+          JSON
+        </button>
+      }
+    </div>
+
+    @if (state()?.status === 'ACTIVE' && !state()?.gameOver) {
+      <button
+        type="button"
+        class="hud-icon-button hud-concede-btn"
+        title="Rendirse"
+        (click)="confirmingConcede.set(true)"
+      >
+        <i class="fi fi-rr-flag text-[11px] leading-none"></i>
+      </button>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="game-alert game-alert-error">
+      <span>{{ error() }}</span>
+      <button (click)="error.set('')">
+        <i class="fi fi-rr-cross text-[10px] leading-none"></i>
+      </button>
+    </div>
+  }
+
+  @if (betweenTurnsActive()) {
+    <div class="game-alert game-alert-between-turns" role="status" data-testid="between-turns-banner">
+      <span>Procesando condiciones de estado entre turnos...</span>
+    </div>
+  }
+
+  @if (actionMessage()) {
+    <div class="game-alert game-alert-action">
+      <span>{{ actionMessage() }}</span>
+      <button (click)="clearSelection()">Cancelar</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="game-loading">
+      <span class="game-spinner"></span>
+      <p>Cargando partida</p>
+    </div>
+  }
+
+  @if (!loading() && state(); as s) {
+    @if (s.gameOver) {
+      <div class="game-modal-overlay">
+        <div class="game-modal game-result-modal">
+          <strong>{{ didIWin() ? 'VICTORIA' : 'DERROTA' }}</strong>
+          <h2>{{ didIWin() ? '¡Ganaste!' : 'Perdiste' }}</h2>
+          <p>Ganador: {{ winnerName() ?? 'desconocido' }}</p>
+          @if (gameOverReasonLabel(); as reasonLabel) {
+            <p>{{ reasonLabel }}</p>
+          }
+          <div class="game-result-actions">
+            <button (click)="goToLobby()" class="game-primary-action">Volver al lobby</button>
+            <button (click)="goToLobby()" class="game-secondary-action">Nueva partida</button>
+            <button (click)="goToDeckBuilder()" class="game-secondary-action">Editar mazos</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (s.status === 'WAITING') {
+      <div class="game-modal-overlay">
+        <div class="game-modal waiting-room">
+          <span class="game-spinner"></span>
+          <h2>Esperando oponente</h2>
+          <code>{{ gameId() }}</code>
+          <p>Comparte este ID para entrar a la sala.</p>
+          <button (click)="loadState()" class="game-secondary-action">Verificar</button>
+        </div>
+      </div>
+    }
+
+    @if (s.status === 'SETUP' && !myPendingDecision()) {
+      <div class="game-modal-overlay">
+        <div class="game-modal">
+          <span class="game-spinner"></span>
+          <h2>Preparando partida</h2>
+          <p>Esperando al rival...</p>
+        </div>
+      </div>
+    }
+
+    @if (s.status === 'ACTIVE' && !s.gameOver) {
+      <app-turn-banner
+        [currentPlayerId]="s.currentPlayerId ?? ''"
+        [viewerId]="session.currentPlayer()!.id.toString()"
+        [turn]="s.turn"
+        [turnPhase]="s.turnPhase ?? 'WAIT'"
+        [player1Id]="s.player1?.playerId ?? 'p1'"
+        [player1Name]="s.player1?.playerName ?? 'Jugador 1'"
+        [player2Name]="s.player2?.playerName ?? 'Jugador 2'"
+      />
+
+      <main class="battle-stage">
+        <app-ptcgl-board
+          [state]="s"
+          [myView]="myView()"
+          [opponentView]="opponentView()"
+          [isMyTurn]="isMyTurn()"
+          [selectedCardId]="selectedCardId()"
+          [highlightedTargets]="highlightedTargets()"
+          [retreatPendingBenchIndex]="retreatPendingBenchIndex()"
+          [actionMessage]="actionMessage()"
+          [canRetreat]="canRetreat()"
+          [retreatBlockReason]="retreatBlockReason()"
+          [attackBlockReasons]="attackBlockReasons()"
+          [ownPetPath]="ownPetPath()"
+          [opponentPetPath]="opponentPetPath()"
+          [opponentEmote]="opponentEmote()"
+          [petAnimating]="petAnimating()"
+          [pendingAction]="pendingAction()"
+          (selectCard)="selectHandCardById($event)"
+          (selectActive)="selectOwnActive()"
+          (selectBench)="selectOwnBench($event)"
+          (dropActive)="dropCardOnActive($event)"
+          (dropBench)="dropCardOnBench($event)"
+          (attack)="attack($event)"
+          (endTurn)="endTurn()"
+          (confirmRetreat)="confirmRetreat()"
+          (cancelRetreat)="cancelRetreat()"
+          (useAbility)="useAbility($event.sourceBenchIndex, $event.abilityName)"
+          (goToLobby)="goToLobby()"
+          (previewCard)="previewHandCard($event)"
+          (emote)="sendPetEmote($event)"
+        />
+      </main>
+
+      <button
+        type="button"
+        class="feed-toggle"
+        [class.is-open]="feedOpen()"
+        (click)="toggleFeed()"
+        [title]="feedOpen() ? 'Ocultar registro y chat' : 'Mostrar registro y chat'"
+      >
+        @if (feedOpen()) {
+          <i class="fi fi-rr-cross text-[12px] leading-none"></i>
+        } @else {
+          <i class="fi fi-rr-comment-alt text-[14px] leading-none"></i>
+          <span class="feed-toggle-label">Log / Chat</span>
+        }
+        @if (!feedOpen() && unreadChat() > 0) {
+          <span class="feed-toggle-badge" aria-live="polite"
+            [attr.aria-label]="unreadChat() + ' mensajes nuevos'">
+            {{ unreadChat() > 9 ? '9+' : unreadChat() }}
+          </span>
+        }
+      </button>
+
+      @if (!feedOpen() && unreadChat() > 0) {
+        <div class="feed-chat-popup" role="status" (click)="toggleFeed()">
+          <i class="fi fi-rr-comment-alt text-[12px] leading-none"></i>
+          <span>Nuevo mensaje en el chat</span>
+        </div>
+      }
+
+      @if (feedOpen()) {
+        <aside class="battle-feed-hud">
+          <app-action-log />
+
+          <app-chat
+            [gameId]="gameId()"
+            [viewerId]="session.currentPlayer()!.id.toString()"
+            [username]="session.currentPlayer()!.username"
+          />
+        </aside>
+      }
+    }
+
+    @if (showRawState()) {
+      <div class="raw-state-overlay">
+        <pre>{{ s | json }}</pre>
+      </div>
+    }
+  }
+
+  @if (confirmingConcede()) {
+    <div class="concede-overlay" role="dialog" aria-modal="true" aria-label="Confirmar rendición">
+      <div class="concede-modal">
+        <h2 class="concede-title">¿Rendirse?</h2>
+        <p class="concede-body">Estás a punto de abandonar la partida. Esta acción no se puede deshacer.</p>
+        <div class="concede-actions">
+          <button type="button" class="concede-btn concede-btn--confirm" (click)="concede()">
+            Sí, rendirme
+          </button>
+          <button type="button" class="concede-btn concede-btn--cancel" (click)="confirmingConcede.set(false)">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

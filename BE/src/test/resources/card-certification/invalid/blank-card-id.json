@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "",
+      "setId": "xy1",
+      "name": "Blank id fixture",
+      "status": "BLOCKED",
+      "source": {
+        "sourcePrintingId": "xy1-9",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy1-9",
+        "imageUrl": "https://images.pokemontcg.io/xy1/9_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Fixture text",
+        "authorityUrls": []
+      },
+      "mechanics": [],
+      "evidence": {
+        "textVerified": false,
+        "rulingVerified": false,
+        "currentRulesVerified": false,
+        "contractTests": [],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

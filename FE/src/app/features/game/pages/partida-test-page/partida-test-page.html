@@ -1,0 +1,342 @@
+<div
+  class="pt-stage"
+  [attr.data-theme]="theme()"
+  [style.--tilt-x.deg]="tiltX()"
+  [style.--tilt-y.deg]="tiltY()"
+>
+  <!-- ===================== ATMOSPHERIC BACKDROP / ARENA ENVIRONMENT ===================== -->
+  <div class="pt-backdrop">
+    <div class="pt-floor"></div>
+    <div class="pt-rim-arc pt-rim-arc--left"></div>
+    <div class="pt-rim-arc pt-rim-arc--right"></div>
+    <div class="pt-stars"></div>
+    <div class="pt-blob pt-blob--a"></div>
+    <div class="pt-blob pt-blob--b"></div>
+    <div class="pt-vignette"></div>
+  </div>
+
+  <!-- ===================== DEV PANEL (solo testing, discreto) ===================== -->
+  <button class="pt-dev-toggle" type="button" title="Tema de campo (testing)" (click)="toggleDevPanel()">⚙</button>
+  @if (devPanelOpen()) {
+    <div class="pt-devbar">
+      <span>Tema de campo</span>
+      <select (change)="setTheme($any($event.target).value)">
+        @for (t of themes; track t.value) {
+          <option [value]="t.value" [selected]="t.value === theme()">{{ t.label }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  <!-- ===================== ARENA ===================== -->
+  <div class="pt-app">
+    <div class="pt-arena">
+      <!-- Fila rival: banner + premios -->
+      <div class="pt-player-row pt-anim" style="--delay: 0ms">
+        <div class="pt-trainer-banner pt-trainer-banner--rival">
+          <span class="pt-tb-name">Rival</span>
+          <span class="pt-tb-sub">Entrenador · <span class="pt-currency">⛁ 1.250</span></span>
+        </div>
+        <div class="pt-module pt-module--opp pt-prize-module pt-prize-module--rival">
+          <span class="pt-module-label">Premios</span>
+          <div class="pt-prize-row pt-prize-row--rival">
+            @for (i of [0, 1, 2, 3, 4, 5]; track i) {
+              <img class="pt-prize-card" [src]="assets.cardBack" alt="" [style.--i]="i" />
+            }
+          </div>
+          <span class="pt-badge pt-badge--opp">6</span>
+        </div>
+      </div>
+
+      <!-- ===== Arena shell: marco metálico en capas, ancho completo ===== -->
+      <div class="pt-battlefield-row pt-anim" style="--delay: 80ms">
+        <div class="pt-battlefield-stage">
+          <div class="pt-arena-shell">
+            <div class="pt-board-shadow"></div>
+            <div class="pt-board-frame pt-board-frame--outer">
+              <div class="pt-board-panel-seams"></div>
+              <div class="pt-frame-sheen"></div>
+              <div class="pt-board-edge-light pt-board-edge-light--rival"></div>
+              <div class="pt-board-edge-light pt-board-edge-light--player"></div>
+              <div class="pt-frame-node pt-frame-node--top"></div>
+              <div class="pt-frame-node pt-frame-node--bottom"></div>
+
+              <!-- ===== Bisel: ranura recesada entre el shell metálico y el marco interno ===== -->
+              <div class="pt-arena-bevel">
+                <div class="pt-board-frame pt-board-frame--inner">
+                  <div class="pt-board-edge-glow pt-board-edge-glow--rival"></div>
+                  <div class="pt-board-edge-glow pt-board-edge-glow--player"></div>
+                  <div class="pt-frame-seam"></div>
+
+                  <div class="pt-battlefield-surface">
+                    <div
+                      class="pt-hex-overlay"
+                      [style.background-image]="'url(' + assets.hexTiling + ')'"
+                    ></div>
+                    <div class="pt-battlefield-grain"></div>
+                    <div class="pt-battlefield-overlay"></div>
+
+                    <div class="pt-field-particles">
+                    <span class="pt-particle" style="--n: 0"></span>
+                    <span class="pt-particle" style="--n: 1"></span>
+                    <span class="pt-particle" style="--n: 2"></span>
+                    <span class="pt-particle" style="--n: 3"></span>
+                    <span class="pt-particle" style="--n: 4"></span>
+                    <span class="pt-particle" style="--n: 5"></span>
+                  </div>
+
+                  <svg class="pt-lightning" viewBox="0 0 920 420" preserveAspectRatio="none">
+                    <defs>
+                      <filter id="pt-bf-glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="2.4" result="b" />
+                        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                      </filter>
+                    </defs>
+                    <path class="pt-bolt pt-bolt--a" d="M 30 50 L 140 95 L 115 130 L 230 180 L 195 205 L 330 240" />
+                    <path class="pt-bolt pt-bolt--a" d="M 25 380 L 130 335 L 105 300 L 220 250 L 190 225 L 320 190" />
+                    <path class="pt-bolt pt-bolt--a" d="M 80 215 L 190 205 L 220 230 L 290 205" />
+                    <path class="pt-bolt pt-bolt--b" d="M 890 55 L 780 100 L 805 135 L 690 185 L 725 210 L 590 245" />
+                    <path class="pt-bolt pt-bolt--b" d="M 895 375 L 790 330 L 815 295 L 700 245 L 730 220 L 600 185" />
+                    <path class="pt-bolt pt-bolt--b" d="M 840 215 L 730 205 L 700 230 L 630 205" />
+                  </svg>
+
+                  <!-- ===== Zona superior: riel integrado — mazo | banca rival (5 slots) | descarte ===== -->
+                  <div class="pt-zone-bar pt-zone-bar--top">
+                    <div class="pt-deck-housing">
+                      <div class="pt-stack-visual">
+                        <div class="pt-layer"></div><div class="pt-layer"></div><div class="pt-layer"></div>
+                        <span class="pt-badge pt-badge--opp pt-badge--corner">32</span>
+                      </div>
+                    </div>
+                    <div class="pt-zone-divider"></div>
+                    <div class="pt-bench-rail pt-bench-rail--top">
+                      <span class="pt-bench-rail-label">Banca rival</span>
+                      <div class="pt-bench-row pt-bench-row--top">
+                        @for (filled of opponentBench; track $index) {
+                          <div class="pt-bench-slot" [class.pt-bench-slot--filled]="filled">
+                            @if (!filled) { <span class="pt-bench-slot-glyph"></span> }
+                          </div>
+                        }
+                      </div>
+                    </div>
+                    <div class="pt-zone-divider"></div>
+                    <div class="pt-deck-housing">
+                      <div class="pt-stack-visual pt-stack-visual--single">
+                        <div class="pt-layer"></div>
+                        <span class="pt-badge pt-badge--opp pt-badge--corner">7</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ===== Centro: dial + activos apilados (rival arriba, jugador abajo) ===== -->
+                  <div class="pt-active-stack">
+                    <div class="pt-active-platform pt-active-platform--rival">
+                      <span class="pt-active-label pt-active-label--rival">▾ Activo rival</span>
+                      <div class="pt-active-slot pt-active-slot--rival" cardTilt>
+                        <img [src]="rivalActive" alt="Activo del rival" />
+                      </div>
+                    </div>
+
+                    <div class="pt-center-dial"></div>
+
+                    <div class="pt-active-platform pt-active-platform--player">
+                      <div class="pt-active-slot pt-active-slot--player" cardTilt>
+                        <img [src]="playerActive" alt="Tu activo" />
+                      </div>
+                      <span class="pt-active-label pt-active-label--player">▴ Tu activo</span>
+                    </div>
+                  </div>
+
+                  <!-- ===== Zona inferior: riel integrado — mazo | banca jugador (5 slots) | descarte ===== -->
+                  <div class="pt-zone-bar pt-zone-bar--bottom">
+                    <div class="pt-deck-housing">
+                      <div class="pt-stack-visual">
+                        <div class="pt-layer"></div><div class="pt-layer"></div><div class="pt-layer"></div>
+                        <span class="pt-badge pt-badge--player pt-badge--corner">31</span>
+                      </div>
+                    </div>
+                    <div class="pt-zone-divider"></div>
+                    <div class="pt-bench-rail pt-bench-rail--bottom">
+                      <div class="pt-bench-row pt-bench-row--bottom">
+                        @for (filled of playerBench; track $index) {
+                          <div class="pt-bench-slot" [class.pt-bench-slot--filled]="filled">
+                            @if (!filled) { <span class="pt-bench-slot-glyph"></span> }
+                          </div>
+                        }
+                      </div>
+                      <span class="pt-bench-rail-label">Tu banca</span>
+                    </div>
+                    <div class="pt-zone-divider"></div>
+                    <div class="pt-deck-housing">
+                      <div class="pt-stack-visual pt-stack-visual--single">
+                        <div class="pt-layer"></div>
+                        <span class="pt-badge pt-badge--player pt-badge--corner">6</span>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila jugador: premios + banner -->
+      <div class="pt-player-row pt-anim" style="--delay: 140ms">
+        <div class="pt-module pt-module--player pt-prize-module pt-prize-module--player">
+          <span class="pt-module-label">Premios</span>
+          <div class="pt-prize-row pt-prize-row--player">
+            @for (i of [0, 1, 2, 3, 4, 5]; track i) {
+              <img class="pt-prize-card" [src]="assets.cardBack" alt="" [style.--i]="i" />
+            }
+          </div>
+          <span class="pt-badge pt-badge--player">6</span>
+        </div>
+        <div class="pt-trainer-banner pt-trainer-banner--player">
+          <span class="pt-tb-name">Vos</span>
+          <span class="pt-tb-sub">Retador · <span class="pt-currency">⛁ 1.375</span></span>
+        </div>
+      </div>
+
+      <!-- ===== Mano: hand dock ===== -->
+      <div class="pt-hand-dock pt-anim" style="--delay: 200ms">
+        <div class="pt-hand-dock-trim"></div>
+        <div class="pt-hand-row">
+          @for (card of playerHand; track card; let i = $index) {
+            <span class="pt-hand-slot" [style.--i]="i"></span>
+          }
+          @for (card of playerHand; track card; let i = $index) {
+            <button type="button" class="pt-hand-card" cardTilt [style.--i]="i">
+              <img [src]="card" alt="Carta en mano" draggable="false" />
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- ===== Plataformas de mascota: diagonales, fuera del área jugable ===== -->
+      <div class="pt-mascot-dock pt-mascot-dock--rival">
+        <span class="pt-emote-bubble">👍</span>
+        <div class="pt-holo-column"></div>
+        <div class="pt-tech-ring pt-tech-ring--a"></div>
+        <div class="pt-tech-ring pt-tech-ring--b"></div>
+        <div class="pt-model-stage">
+          <app-pet-viewer
+            glbPath="/pet-models/charizard.glb"
+            size="lg"
+            [autoRotate]="true"
+            orientation="0deg 0deg 20deg"
+          />
+        </div>
+        <div class="pt-contact-shadow"></div>
+        <div class="pt-dais">
+          <div class="pt-glow-ring pt-glow-ring--outer"></div>
+          <div class="pt-disc pt-disc--base"></div>
+          <div class="pt-disc pt-disc--rim"></div>
+          <div class="pt-glow-ring"></div>
+          <div class="pt-disc pt-disc--top"></div>
+        </div>
+        <span class="pt-nameplate pt-nameplate--opp">RIVAL</span>
+      </div>
+
+      <div class="pt-mascot-dock pt-mascot-dock--player">
+        <span class="pt-emote-bubble">😄</span>
+        <div class="pt-holo-column"></div>
+        <div class="pt-tech-ring pt-tech-ring--a"></div>
+        <div class="pt-tech-ring pt-tech-ring--b"></div>
+        <div class="pt-model-stage">
+          <app-pet-viewer
+            glbPath="/pet-models/snorlax.glb"
+            size="lg"
+            [autoRotate]="true"
+            orientation="0deg 0deg -20deg"
+          />
+        </div>
+        <div class="pt-contact-shadow"></div>
+        <div class="pt-dais">
+          <div class="pt-glow-ring pt-glow-ring--outer"></div>
+          <div class="pt-disc pt-disc--base"></div>
+          <div class="pt-disc pt-disc--rim"></div>
+          <div class="pt-glow-ring"></div>
+          <div class="pt-disc pt-disc--top"></div>
+        </div>
+        <span class="pt-nameplate pt-nameplate--player">VOS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RIGHT GAMEPLAY HUD: siempre visible ===================== -->
+  <aside class="pt-gameplay-hud">
+    <span class="pt-turn-chip">Turn 3 · Your move</span>
+    <div class="pt-timer-stack" aria-label="Turn timers">
+      <div class="pt-timer-row pt-timer-row--rival">
+        <span>Rival</span>
+        <strong>23:45</strong>
+      </div>
+      <div class="pt-timer-row pt-timer-row--player">
+        <span>You</span>
+        <strong>24:31</strong>
+      </div>
+    </div>
+    <button class="pt-hud-endturn" type="button">END TURN</button>
+    <button
+      class="pt-drawer-toggle"
+      type="button"
+      [attr.aria-expanded]="utilityDrawerOpen()"
+      aria-controls="pt-utility-drawer"
+      (click)="toggleUtilityDrawer()"
+    >
+      <span>{{ utilityDrawerOpen() ? 'Close' : 'Open' }}</span>
+      <strong>Menu</strong>
+    </button>
+  </aside>
+
+  <!-- ===================== RIGHT UTILITY DRAWER: chat, log y atajos ===================== -->
+  <aside
+    id="pt-utility-drawer"
+    class="pt-utility-drawer"
+    [class.pt-utility-drawer--open]="utilityDrawerOpen()"
+  >
+    <div class="pt-drawer-head">
+      <div>
+        <span>Utility Deck</span>
+        <strong>Chat · Log · Rules</strong>
+      </div>
+      <button type="button" aria-label="Close utility drawer" (click)="toggleUtilityDrawer()">×</button>
+    </div>
+
+    <div class="pt-hud-chat">
+      <button type="button" class="pt-hud-chat-header" (click)="toggleChat()">
+        <span>Toggle Chat</span>
+        <span class="pt-hud-chat-expand">⤢</span>
+      </button>
+      @if (chatOpen()) {
+        <div class="pt-hud-chat-body">No hay mensajes todavía.</div>
+      } @else {
+        <div class="pt-hud-chat-collapsed">Chat colapsado · expandí para ver mensajes</div>
+      }
+    </div>
+
+    <div class="pt-hud-card pt-hud-log">
+      <div class="pt-hud-log-header">
+        <span class="pt-hud-card-title">Game Log</span>
+        <span class="pt-hud-log-turn">Turno 3</span>
+      </div>
+      <div class="pt-hud-log-body">
+        @for (entry of log; track entry.time + entry.text) {
+          <div class="pt-log-entry">{{ entry.text }} <span class="pt-log-time">{{ entry.time }}</span></div>
+        }
+      </div>
+    </div>
+
+    <div class="pt-hud-card pt-hud-shortcuts">
+      <span class="pt-hud-card-title">Menu Shortcuts</span>
+      <div class="pt-hud-shortcuts-grid">
+        <button type="button" class="pt-shortcut-btn"><span>⚙</span>Settings</button>
+        <button type="button" class="pt-shortcut-btn pt-shortcut-btn--danger"><span>🏳</span>Surrender</button>
+        <button type="button" class="pt-shortcut-btn pt-shortcut-btn--danger"><span>✕</span>Concede</button>
+        <button type="button" class="pt-shortcut-btn"><span>📖</span>Rules</button>
+      </div>
+    </div>
+  </aside>
+</div>

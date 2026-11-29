@@ -1,0 +1,770 @@
+@if (showDeckEditor()) {
+<div class="deck-edit-screen common-section-bg">
+  <app-flying-card-layer />
+
+  <header class="deck-edit-topbar">
+    <button type="button" class="deck-back-button deck-edit-back" (click)="goBackToDeckGallery()" aria-label="Volver">
+      <i class="fi fi-rr-arrow-left"></i>
+    </button>
+
+    <div class="deck-edit-title">
+      <span>COLECCION DE CARTAS</span>
+      <strong>POKEMON</strong>
+    </div>
+
+    <div class="deck-edit-toolbar">
+      <button
+        type="button"
+        class="deck-edit-tool"
+        [class.has-filters]="activeCollectionFilterCount() > 0"
+        (click)="toggleFilterPanel()"
+        [attr.aria-expanded]="showFilterPanel()"
+        aria-label="Filtros">
+        <i class="fi fi-rr-settings-sliders text-[22px] leading-none"></i>
+        @if (activeCollectionFilterCount() > 0) {
+          <em>{{ activeCollectionFilterCount() }}</em>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="deck-edit-tool"
+        (click)="fillRandomDeck()"
+        aria-label="Generar mazo aleatorio"
+        title="Mazo aleatorio (60 cartas)">
+        <i class="fi fi-rr-dice-alt text-[22px] leading-none"></i>
+      </button>
+
+      <div class="deck-edit-sort" [class.is-open]="sortMenuOpen()">
+        <button
+          type="button"
+          class="deck-edit-sort-trigger"
+          (click)="toggleSortMenu()"
+          [attr.aria-expanded]="sortMenuOpen()"
+          aria-haspopup="listbox"
+          aria-label="Ordenar cartas">
+          <i class="fi fi-rr-sort-alpha-down text-[20px] leading-none"></i>
+          <span class="deck-edit-sort-value">{{ sortModeLabel(editorSortMode()) }}</span>
+          <i class="fi fi-rr-angle-small-down deck-edit-sort-caret" aria-hidden="true"></i>
+        </button>
+
+        @if (sortMenuOpen()) {
+          <ul class="deck-edit-sort-menu" role="listbox" aria-label="Ordenar cartas">
+            @for (option of sortModeOptions; track option.value) {
+              <li role="option" [attr.aria-selected]="editorSortMode() === option.value">
+                <button
+                  type="button"
+                  class="deck-edit-sort-option"
+                  [class.is-active]="editorSortMode() === option.value"
+                  (click)="selectSortMode(option.value)">
+                  {{ option.label }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+
+    <label class="deck-edit-search">
+      <i class="fi fi-rr-search text-[26px] leading-none"></i>
+      <input
+        type="search"
+        placeholder="Buscar en la coleccion"
+        [ngModel]="filterName()"
+        (ngModelChange)="setFilterName($event)"
+        aria-label="Buscar en la coleccion">
+    </label>
+  </header>
+
+  @if (error()) {
+    <div class="deck-alert deck-edit-alert" aria-live="polite" aria-atomic="true">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="error.set('')" aria-label="Cerrar error">
+        <i class="fi fi-rr-cross text-[10px] leading-none"></i>
+      </button>
+    </div>
+  }
+
+  <nav class="deck-mobile-tabs" aria-label="Navegación del editor móvil">
+    <button
+      type="button"
+      [class.is-active]="activeMobileSection() === 'collection'"
+      (click)="activeMobileSection.set('collection')">
+      <i class="fi fi-rr-apps text-[18px]"></i>
+      <span>Colección</span>
+      <em class="mobile-badge-count">{{ filteredCards().length }}</em>
+    </button>
+    <button
+      type="button"
+      [class.is-active]="activeMobileSection() === 'deck'"
+      (click)="activeMobileSection.set('deck')">
+      <i class="fi fi-rr-shopping-bag text-[18px]"></i>
+      <span>Mi Mazo</span>
+      <em class="mobile-badge-count" [class.counter--bump]="deckCounterBumping()">{{ totalCards() }} / 60</em>
+    </button>
+  </nav>
+
+  <main class="deck-edit-layout"
+        [class.show-collection]="activeMobileSection() === 'collection'"
+        [class.show-deck]="activeMobileSection() === 'deck'">
+    <section
+      class="deck-edit-collection"
+      [class.is-drop-target]="activeDropZone() === 'collection'"
+      aria-label="Coleccion de cartas"
+      (dragover)="updateCardDropZone('collection', $event)"
+      (dragenter)="updateCardDropZone('collection', $event)"
+      (drop)="handleCardDrop('collection', $event)"
+    >
+      @if (showFilterPanel()) {
+        <section class="deck-filter-sheet" aria-label="Filtros para cartas">
+          <header class="deck-filter-sheet-head">
+            <h2>FILTROS PARA CARTAS</h2>
+            <span>{{ filteredCards().length }} resultados</span>
+          </header>
+
+          <div class="deck-filter-sheet-body">
+            <section class="deck-filter-group deck-filter-group-wide">
+              <header>
+                <h3>MOSTRAR CARTAS</h3>
+              </header>
+              <div class="deck-filter-chip-row">
+                <button type="button" [class.is-active]="filterSupertype() === ''" (click)="filterSupertype.set('')">Todas</button>
+                <button type="button" [class.is-active]="filterSupertype() === 'pokemon'" (click)="setCollectionSupertype('pokemon')">Pokemon</button>
+                <button type="button" [class.is-active]="filterSupertype() === 'trainer'" (click)="setCollectionSupertype('trainer')">Entrenadores</button>
+                <button type="button" [class.is-active]="filterSupertype() === 'energy'" (click)="setCollectionSupertype('energy')">Energia</button>
+              </div>
+            </section>
+
+            <section class="deck-filter-group">
+              <header>
+                <h3>TIPO</h3>
+                <button type="button" (click)="filterType.set('')">Limpiar</button>
+              </header>
+              <div class="deck-filter-chip-row">
+                @for (type of availableTypes(); track type) {
+                  <button type="button" [class.is-active]="filterType() === type" (click)="setCollectionType(type)">{{ type }}</button>
+                }
+              </div>
+            </section>
+
+            <section class="deck-filter-group">
+              <header>
+                <h3>CARACTERISTICAS</h3>
+                <button type="button" (click)="filterSubtype.set('')">Limpiar</button>
+              </header>
+              <div class="deck-filter-chip-row">
+                @for (subtype of availableSubtypes(); track subtype) {
+                  <button type="button" [class.is-active]="filterSubtype() === subtype" (click)="setCollectionSubtype(subtype)">{{ subtype }}</button>
+                }
+              </div>
+            </section>
+
+            <section class="deck-filter-group">
+              <header>
+                <h3>RAREZA</h3>
+                <button type="button" (click)="filterRarity.set('')">Limpiar</button>
+              </header>
+              <div class="deck-filter-chip-row">
+                @for (rarity of availableRarities(); track rarity) {
+                  <button type="button" [class.is-active]="filterRarity() === rarity" (click)="setCollectionRarity(rarity)">{{ rarity }}</button>
+                }
+              </div>
+            </section>
+
+            <section class="deck-filter-group">
+              <header>
+                <h3>EXPANSION</h3>
+                <button type="button" (click)="filterSetId.set('')">Limpiar</button>
+              </header>
+              <div class="deck-filter-chip-row">
+                @for (setCode of availableSets(); track setCode) {
+                  <button type="button" [class.is-active]="filterSetId() === setCode" (click)="setCollectionSet(setCode)">{{ setCode }}</button>
+                }
+              </div>
+            </section>
+          </div>
+
+          <div class="deck-filter-sheet-actions">
+            <button type="button" class="filter-apply" (click)="closeFilterPanel()">VER {{ filteredCards().length }} CARTAS</button>
+            <button type="button" class="filter-cancel" (click)="closeFilterPanel()">CERRAR</button>
+            <button type="button" class="filter-clear" (click)="clearCollectionFilters()" [disabled]="activeCollectionFilterCount() === 0">BORRAR</button>
+          </div>
+        </section>
+      }
+
+      @if (loading() && allCards().length === 0) {
+        @for (_ of [1,2,3,4,5,6,7,8,9,10,11,12]; track $index) {
+          <div class="deck-edit-card-skeleton"></div>
+        }
+      } @else {
+        @for (card of filteredCards(); track card.id; let dealIndex = $index) {
+          <article
+            class="deck-edit-card deck-card-deal-in"
+            data-deck-builder-card
+            [attr.data-card-id]="card.id"
+            [style.--deal-delay]="dealAnimationDelay(dealIndex) + 'ms'"
+            [class.is-in-deck]="quantityOf(card.id) > 0"
+            [class.is-disabled]="!canAdd(card)"
+            [class.deck-edit-card--add-error]="invalidAddCardId() === card.id">
+            <button
+              type="button"
+              class="deck-edit-card-image"
+              cardTilt
+              [cardTiltTravel]="6"
+              data-flying-card-source
+              [attr.data-flying-card-card-id]="card.id"
+              [class.is-dragging]="draggedCardId() === card.id"
+              (click)="addCardFromCollection(card, $event)"
+              draggable="false"
+              (dragstart)="startCardDrag(card, 'collection', $event)"
+              (dragend)="endCardDrag()"
+              [attr.aria-disabled]="!canAdd(card)"
+              [attr.aria-label]="'Agregar ' + card.name + ' al mazo'"
+            >
+              @if (card.imageUrl) {
+                <img
+                  [src]="card.imageUrl"
+                  [alt]="card.name"
+                  loading="lazy"
+                  draggable="false"
+                  data-flying-card-source-image
+                  [attr.data-flying-card-card-id]="card.id"
+                >
+              } @else {
+                <span>{{ card.name }}</span>
+              }
+            </button>
+            @if (!isBasicEnergy(card)) {
+              <span class="deck-edit-card-owned" [class.is-exhausted]="availableCopies(card) === 0">×{{ collectionCardQuantity(card.id) }}</span>
+            }
+            @if (quantityOf(card.id) > 0) {
+              <strong class="deck-edit-card-count">{{ quantityOf(card.id) }}</strong>
+            }
+            <button
+              type="button"
+              class="deck-card-preview-action"
+              (click)="openCardPreview(card, $event)"
+              [attr.aria-label]="'Ver carta ' + card.name">
+              <i class="fi fi-rr-search text-[13px] leading-none"></i>
+            </button>
+            @if (invalidAddCardId() === card.id) {
+              <span class="deck-add-error-message" aria-live="polite">{{ invalidAddMessage() }}</span>
+            }
+          </article>
+        } @empty {
+          <div class="deck-edit-empty">
+            <strong>No se encontraron cartas</strong>
+            <p>Ajusta la busqueda o cambia el filtro activo.</p>
+          </div>
+        }
+      }
+
+      @if (selectedCard(); as card) {
+        <section class="selected-card-overlay" aria-label="Carta seleccionada" (click)="closeSelectedCard()">
+          <button type="button" class="selected-card-close" (click)="closeSelectedCard()" aria-label="Cerrar detalle">
+            <i class="fi fi-rr-cross text-[24px] leading-none"></i>
+          </button>
+
+          <button type="button" class="selected-card-nav is-left" (click)="$event.stopPropagation(); showPreviousCard()" [disabled]="selectedCardTransitioning()" aria-label="Carta anterior">
+            <i class="fi fi-rr-angle-left text-[34px] leading-none"></i>
+          </button>
+          <button type="button" class="selected-card-nav is-right" (click)="$event.stopPropagation(); showNextCard()" [disabled]="selectedCardTransitioning()" aria-label="Carta siguiente">
+            <i class="fi fi-rr-angle-right text-[34px] leading-none"></i>
+          </button>
+
+          <div class="selected-card-standard" (click)="$event.stopPropagation()">
+            <i class="fi fi-rr-check-circle text-[18px] leading-none"></i>
+            ESTANDAR
+          </div>
+
+          <div class="selected-card-transition-stage" [class.is-transitioning]="selectedCardTransitioning()" (click)="$event.stopPropagation()">
+            @if (selectedCardTransitioning()) {
+              <div class="selected-card-transition-burst"></div>
+              <div class="selected-card-transition-shine"></div>
+            }
+
+            @if (selectedCardOutgoing(); as outgoingCard) {
+              <article
+                class="selected-card-focus selected-card-ghost"
+                [class.is-exit-next]="selectedCardTransition() === 'next'"
+                [class.is-exit-previous]="selectedCardTransition() === 'previous'"
+                aria-hidden="true"
+              >
+                @if (outgoingCard.imageUrl) {
+                  <img [src]="outgoingCard.imageUrl" [alt]="outgoingCard.name" draggable="false">
+                } @else {
+                  <span>{{ outgoingCard.name }}</span>
+                }
+              </article>
+            }
+
+            <article
+              class="selected-card-focus"
+              [class.is-transition-next]="selectedCardTransition() === 'next'"
+              [class.is-transition-previous]="selectedCardTransition() === 'previous'"
+              (animationend)="onSelectedCardTransitionEnd($event)"
+              cardTilt
+              [cardTiltTravel]="6"
+            >
+              @if (card.imageUrl) {
+                <img [src]="card.imageUrl" [alt]="card.name" draggable="false">
+              } @else {
+                <span>{{ card.name }}</span>
+              }
+            </article>
+          </div>
+
+          <div class="selected-card-controls" (click)="$event.stopPropagation()">
+            <div class="selected-card-availability">
+              <strong>DISPONIBLE</strong>
+              <span>
+                <i class="fi fi-rr-playing-cards text-[22px] leading-none"></i>
+                {{ selectedCardAvailable() }}
+              </span>
+            </div>
+
+            <div class="selected-card-in-deck">
+              <strong>EN LA<br> BARAJA</strong>
+              <span>
+                <i class="fi fi-rr-box text-[20px] leading-none"></i>
+                {{ selectedCardQuantity() }}/{{ isBasicEnergy(card) ? 60 : 4 }}
+              </span>
+            </div>
+          </div>
+        </section>
+      }
+    </section>
+
+    <aside
+      class="deck-edit-summary"
+      data-flying-card-deck-panel
+      [class.is-drop-target]="activeDropZone() === 'deck'"
+      aria-label="Resumen del mazo"
+      (dragover)="updateCardDropZone('deck', $event)"
+      (dragenter)="updateCardDropZone('deck', $event)"
+      (drop)="handleCardDrop('deck', $event)"
+    >
+      <header class="deck-edit-summary-head">
+        <input
+          type="text"
+          [ngModel]="deckName()"
+          (ngModelChange)="deckName.set($event)"
+          maxlength="40"
+          aria-label="Nombre del mazo">
+        <div class="deck-edit-head-actions">
+          <button type="button" (click)="editSelectedDeckStyle()" [disabled]="saving()" aria-label="Editar estilo" title="Editar estilo del mazo">
+            <i class="fi fi-rr-palette text-[25px] leading-none"></i>
+          </button>
+          <button type="button" (click)="saveDeck()" [disabled]="saving() || !isValid()" aria-label="Guardar mazo">
+            <i class="fi fi-rr-disk text-[25px] leading-none"></i>
+          </button>
+          <button type="button" (click)="clearDeck()" [disabled]="saving() || entries().length === 0" aria-label="Vaciar mazo" title="Vaciar mazo">
+            <i class="fi fi-rr-trash text-[25px] leading-none"></i>
+          </button>
+        </div>
+      </header>
+
+      <section class="deck-edit-box-preview">
+        <div class="deck-edit-box-visual">
+          <div
+            class="deck-edit-floating-object"
+            [class.deck-preview--incoming]="deckPreviewIncoming()"
+            [class.deck-preview--pulse]="deckPreviewPulsing()"
+            data-flying-card-target="deck-preview"
+          >
+            <!-- Custom Sleeve -->
+            <img
+              class="deck-edit-sleeve-object"
+              [src]="selectedSleeveImage()"
+              alt="Funda de cartas"
+              loading="lazy"
+            >
+
+            <!-- Custom Deck Box -->
+            <img
+              class="deck-edit-box-object"
+              [src]="selectedDeckCutoutImage()"
+              [alt]="deckName()"
+              loading="lazy"
+              data-flying-card-target-image
+            >
+
+            <!-- Custom Coin -->
+            <img
+              class="deck-edit-coin-object"
+              [src]="selectedCoinImage()"
+              alt="Moneda"
+              loading="lazy"
+            >
+
+          </div>
+          <strong class="deck-edit-floating-name">{{ deckName() || 'Mi mazo' }}</strong>
+        </div>
+      </section>
+
+      <div class="deck-edit-status">
+        <span [class.counter--bump]="deckCounterBumping()">
+          <i class="fi fi-rr-playing-cards text-[22px] leading-none"></i>
+          {{ totalCards() }} / 60
+        </span>
+        <strong [class.is-invalid]="!isValid()">
+          <i class="fi fi-rr-check-circle text-[22px] leading-none"></i>
+          ESTANDAR
+        </strong>
+      </div>
+
+      <nav class="deck-edit-type-tabs" aria-label="Tipos de cartas del mazo">
+        <button
+          type="button"
+          [class.is-active]="activeEditorType() === 'pokemon'"
+          [class.deck-type--highlight]="highlightedDeckType() === 'pokemon'"
+          (click)="setEditorType('pokemon')">
+          <span>POKEMON</span>
+          <strong>{{ pokemonCount() }}</strong>
+        </button>
+        <button
+          type="button"
+          [class.is-active]="activeEditorType() === 'trainer'"
+          [class.deck-type--highlight]="highlightedDeckType() === 'trainer'"
+          (click)="setEditorType('trainer')">
+          <span>ENTRENADORES</span>
+          <strong>{{ trainerCount() }}</strong>
+        </button>
+        <button
+          type="button"
+          [class.is-active]="activeEditorType() === 'energy'"
+          [class.deck-type--highlight]="highlightedDeckType() === 'energy'"
+          (click)="setEditorType('energy')">
+          <span>ENERGIA</span>
+          <strong>{{ energyCount() }}</strong>
+        </button>
+      </nav>
+
+      @if (validationErrors().length > 0) {
+        <div class="deck-edit-errors">
+          @for (validationError of validationErrors(); track validationError) {
+            <p>{{ validationError }}</p>
+          }
+        </div>
+      }
+
+      @if (energyWarnings().length > 0) {
+        <div class="deck-edit-warnings">
+          <p class="deck-edit-warnings-title">⚠ Energía insuficiente — el mazo no se puede guardar hasta resolverlo:</p>
+          @for (warning of energyWarnings(); track warning) {
+            <p>{{ warning }}</p>
+          }
+        </div>
+      }
+
+      <section class="deck-edit-mini-grid" aria-label="Cartas en el mazo">
+        @for (entry of visibleDeckEntries(); track entry.card.id; let dealIndex = $index) {
+          <article
+            class="deck-edit-mini-card deck-card-deal-in"
+            [style.--deal-delay]="dealAnimationDelay(dealIndex) + 'ms'"
+            [class.deck-mini-card--reveal]="recentlyAddedCardId() === entry.card.id">
+            <button
+              type="button"
+              [class.is-dragging]="draggedCardId() === entry.card.id"
+              (click)="queueDeckCardRemoval(entry.card.id)"
+              (dblclick)="openDeckCardPreview(entry.card, $event)"
+              cardTilt
+              [cardTiltTravel]="6"
+              draggable="false"
+              (dragstart)="startCardDrag(entry.card, 'deck', $event)"
+              (dragend)="endCardDrag()"
+              [attr.aria-label]="'Quitar una copia de ' + entry.card.name + '. Doble click para ver carta'"
+            >
+              @if (entry.card.imageUrl) {
+                <img [src]="entry.card.imageUrl" [alt]="entry.card.name" loading="lazy" draggable="false">
+              } @else {
+                <span>{{ entry.card.name }}</span>
+              }
+              <em>{{ entry.quantity }}</em>
+            </button>
+          </article>
+        } @empty {
+          <div class="deck-edit-empty deck-edit-empty-side">
+            <strong>Sin cartas</strong>
+            <p>Agrega cartas desde la coleccion.</p>
+          </div>
+        }
+      </section>
+    </aside>
+  </main>
+</div>
+} @else {
+<div class="decks-screen decks-gallery-screen common-section-bg">
+  <div class="deck-filter-bar">
+    <div class="deck-library-tabs">
+      <button type="button" [class.is-active]="activeDeckFilter() === 'recent'" (click)="setDeckFilter('recent')">
+        RECIENTES
+      </button>
+      <button type="button" [class.is-active]="activeDeckFilter() === 'favorites'" (click)="setDeckFilter('favorites')">
+        FAVORITAS
+      </button>
+      <button type="button" [class.is-active]="activeDeckFilter() === 'all'" (click)="setDeckFilter('all')">
+        TODAS
+      </button>
+    </div>
+
+    <label class="deck-search-box">
+      <i class="fi fi-rr-search text-[18px] leading-none"></i>
+      <input
+        type="search"
+        placeholder="Buscar barajas"
+        [ngModel]="deckSearch()"
+        (ngModelChange)="setDeckSearch($event)"
+        aria-label="Buscar barajas">
+    </label>
+  </div>
+
+  @if (error()) {
+    <div class="deck-alert" aria-live="polite" aria-atomic="true">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="error.set('')" aria-label="Cerrar error">
+        <i class="fi fi-rr-cross text-[10px] leading-none"></i>
+      </button>
+    </div>
+  }
+
+  <main class="deck-gallery-layout">
+    <section class="deck-gallery-grid" aria-label="Barajas">
+      <button
+        type="button"
+        class="create-deck-card deck-gallery-create"
+        (click)="startNewDeck()"
+        [disabled]="saving()"
+      >
+        <span class="create-deck-icon">
+          <i class="fi fi-rr-add-document text-[54px] leading-none"></i>
+        </span>
+        <strong>@if (saving()) { ABRIENDO... } @else { NUEVA BARAJA }</strong>
+      </button>
+
+      @if (loading()) {
+        @for (_ of [1,2,3,4,5,6,7,8]; track $index) {
+          <div class="deck-gallery-skeleton"></div>
+        }
+      } @else {
+        @for (tile of visibleDeckTiles(); track tile.key) {
+          <article
+            class="deck-box-card deck-gallery-card"
+            [class.is-selected]="selectedDeckTileKey() === tile.key"
+            [class.is-visual-only]="!tile.deck"
+            [class.is-favorite]="isFavorite(tile.key)"
+            role="button"
+            tabindex="0"
+            (click)="selectDeckTile(tile)"
+            (keydown.enter)="selectDeckTile(tile)"
+          >
+            <button
+              type="button"
+              class="favorite-star"
+              [class.is-favorite]="isFavorite(tile.key)"
+              (click)="toggleFavorite(tile.key, $event)"
+              [attr.aria-label]="isFavorite(tile.key) ? 'Quitar de favoritas' : 'Marcar como favorita'"
+            >
+              @if (isFavorite(tile.key)) { ★ } @else { ☆ }
+            </button>
+            <span class="deck-warning is-valid">✓</span>
+            <span class="deckbox-real-image">
+              <!-- Custom Sleeve -->
+              <img
+                class="deck-gallery-sleeve-object"
+                [src]="sleeveImageForTile(tile)"
+                alt=""
+                loading="lazy"
+              >
+              <!-- Custom Deck Box -->
+              <img
+                class="deck-gallery-box-object"
+                [src]="tile.imageUrl"
+                [alt]="tile.name"
+                loading="lazy"
+              >
+              <!-- Custom Coin -->
+              <img
+                class="deck-gallery-coin-object"
+                [src]="coinImageForTile(tile)"
+                alt=""
+                loading="lazy"
+              >
+            </span>
+            <strong>{{ tile.name }}</strong>
+          </article>
+        } @empty {
+          <div class="empty-deck-gallery">
+            <strong>No hay barajas en este filtro</strong>
+            <p>Marca una estrella para verla en FAVORITAS.</p>
+          </div>
+        }
+      }
+    </section>
+
+    @if (selectedDeckTile(); as tile) {
+      <aside class="deck-detail-panel deck-gallery-detail-panel" aria-label="Detalle de baraja seleccionada">
+        <header class="deck-detail-title">
+          <button
+            type="button"
+            class="detail-star"
+            [class.is-favorite]="isFavorite(tile.key)"
+            (click)="toggleFavorite(tile.key, $event)"
+            [attr.aria-label]="isFavorite(tile.key) ? 'Quitar de favoritas' : 'Marcar como favorita'"
+          >
+            @if (isFavorite(tile.key)) { ★ } @else { ☆ }
+          </button>
+
+          @if (editingDeckName()) {
+            <form class="deck-name-edit-form" (ngSubmit)="saveSelectedDeckName()">
+              <input
+                type="text"
+                name="deckName"
+                [ngModel]="deckName()"
+                (ngModelChange)="deckName.set($event)"
+                maxlength="40"
+                aria-label="Nombre de la baraja"
+              >
+            </form>
+          } @else {
+            <h1>{{ tile.name }}</h1>
+          }
+
+          <button type="button" class="detail-edit-icon" (click)="startRenameSelectedDeck()" aria-label="Editar nombre">
+            <i class="fi fi-rr-edit text-[24px] leading-none"></i>
+          </button>
+        </header>
+
+        <section class="deck-detail-hero" aria-label="Imagen de la baraja">
+          <div class="deck-detail-hero-visual">
+            <!-- Custom Sleeve -->
+            <img
+              class="deck-detail-sleeve-object"
+              [src]="sleeveImageForTile(tile)"
+              alt="Funda de cartas"
+              loading="lazy"
+            >
+
+            <!-- Custom Deck Box -->
+            <img
+              class="deck-detail-box-object"
+              [src]="tile.imageUrl"
+              [alt]="tile.name"
+              loading="lazy"
+            >
+
+            <!-- Custom Coin -->
+            <img
+              class="deck-detail-coin-object"
+              [src]="coinImageForTile(tile)"
+              alt="Moneda"
+              loading="lazy"
+            >
+          </div>
+        </section>
+
+        <div class="deck-status-strip">
+          <span class="deck-count-badge">
+            <i class="fi fi-rr-playing-cards text-[22px] leading-none"></i>
+            {{ tile.deck?.cards?.length ?? 60 }}/60
+          </span>
+          <span class="deck-format-badge is-valid">
+            <i class="fi fi-rr-check-circle text-[22px] leading-none"></i>
+            ESTANDAR
+          </span>
+        </div>
+
+        <div class="deck-primary-actions">
+          <button
+            type="button"
+            class="active-deck-button"
+            [class.is-valid]="isSelectedDeckActive()"
+            [disabled]="!tile.deck"
+            (click)="activateSelectedDeck()"
+          >
+            <i class="fi fi-rr-hexagon-check text-[18px] leading-none"></i>
+            @if (isSelectedDeckActive()) { BARAJA ACTIVA } @else { ACTIVAR }
+          </button>
+
+          @if (editingDeckName()) {
+            <button type="button" class="edit-deck-button" (click)="saveSelectedDeckName()" [disabled]="renaming()">
+              <i class="fi fi-rr-disk text-[18px] leading-none"></i>
+              @if (renaming()) { GUARDANDO... } @else { GUARDAR }
+            </button>
+          } @else {
+            <button type="button" class="edit-deck-button" (click)="editSelectedDeckCards()" [disabled]="!tile.deck">
+              <i class="fi fi-rr-pencil text-[18px] leading-none"></i>
+              EDITAR BARAJA
+            </button>
+          }
+        </div>
+
+        @if (editingDeckName()) {
+          <div class="deck-rename-actions">
+            <button type="button" (click)="cancelRenameDeck()" [disabled]="renaming()">CANCELAR</button>
+          </div>
+        }
+
+        <div class="deck-action-grid">
+          <button type="button" (click)="duplicateSelectedDeck()" [disabled]="duplicating() || !tile.deck">
+            <i class="fi fi-rr-copy-alt text-[28px] leading-none"></i>
+            @if (duplicating()) { DUPLICANDO... } @else { DUPLICAR }
+          </button>
+          <button type="button" (click)="deleteSelectedDeck()" [disabled]="deleting() || !tile.deck">
+            <i class="fi fi-rr-trash text-[28px] leading-none"></i>
+            @if (deleting()) { ELIMINANDO... } @else { ELIMINAR }
+          </button>
+        </div>
+
+        <section class="deck-card-thumbnails deck-selected-card-thumbnails" aria-label="Cartas de la baraja seleccionada">
+          @for (card of selectedDeckCardPreviews(); track card.id) {
+            <article class="deck-mini-card selected-deck-mini-card">
+              <button
+                type="button"
+                class="selected-card-preview"
+                cardTilt
+                (click)="openGalleryCardPreview(card)"
+                [attr.aria-label]="'Ver carta ' + cardPreviewName(card)"
+              >
+                @if (card.imageUrl) {
+                  <img [src]="card.imageUrl" [alt]="cardPreviewName(card)" loading="lazy" draggable="false">
+                } @else {
+                  <span>{{ cardPreviewName(card) }}</span>
+                }
+                <em>{{ card.quantity }}</em>
+              </button>
+            </article>
+          } @empty {
+            <div class="empty-deck-detail">
+              <strong>Sin cartas para mostrar</strong>
+              <p>Esta baraja no devolvio cartas en el detalle actual.</p>
+            </div>
+          }
+        </section>
+      </aside>
+    }
+  </main>
+
+  @if (selectedGalleryCard(); as card) {
+    <section class="selected-card-overlay selected-card-view-only" aria-label="Vista de carta" (click)="closeGalleryCardPreview()">
+      <button type="button" class="selected-card-close" (click)="closeGalleryCardPreview()" aria-label="Cerrar vista">
+        <i class="fi fi-rr-cross text-[24px] leading-none"></i>
+      </button>
+
+      <div class="selected-card-transition-stage" (click)="$event.stopPropagation()">
+        <article
+          class="selected-card-focus"
+          cardTilt
+        >
+          @if (card.imageUrl) {
+            <img [src]="card.imageUrl" [alt]="cardPreviewName(card)" draggable="false">
+          } @else {
+            <span>{{ cardPreviewName(card) }}</span>
+          }
+        </article>
+      </div>
+    </section>
+  }
+</div>
+}

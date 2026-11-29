@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "xy1-3",
+      "setId": "xy1",
+      "name": "Incomplete certified fixture",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "xy1-3",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy1-3",
+        "imageUrl": "https://images.pokemontcg.io/xy1/3_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Fixture text",
+        "authorityUrls": []
+      },
+      "mechanics": [],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "IncompleteContractTest"
+        ],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

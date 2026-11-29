@@ -1,0 +1,862 @@
+/* ===== Tablero PTCGL — recreación visual con temas por tipo (fire/water/grass/electric) ===== */
+
+:host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0c0c0e;
+  /* por encima del header/shell global de la app */
+  z-index: 2000;
+}
+
+.bp-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #101012;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Arena: rombos oscuros a pantalla completa ---------- */
+.bp-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: var(--diamond);
+  background-size: 280px;
+  background-repeat: repeat;
+  filter: brightness(0.85);
+}
+
+.bp-bg-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 48%, rgba(120, 80, 35, 0.08), transparent 70%),
+    radial-gradient(ellipse 85% 80% at 50% 45%, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* ---------- Cintas curvas de la arena (pasan por detrás del tablero) ---------- */
+.bp-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: transparent;
+  z-index: 0;
+  opacity: 0.95;
+  filter: saturate(1.1);
+}
+
+/* Cinta izquierda: barre todo el borde izquierdo */
+.bp-ribbon--left {
+  width: 290vh;
+  height: 290vh;
+  left: -276vh;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 6px #f6d23c,
+    0 0 0 16px #e8b421,
+    0 0 0 20px #17171a,
+    0 0 0 30px #caa018,
+    0 0 0 34px #17171a,
+    0 0 0 44px #3fb9d8,
+    0 0 0 48px #17171a,
+    0 0 0 58px #d960b8,
+    0 0 0 62px #17171a,
+    0 0 0 72px #7a4fd0;
+}
+
+/* Cinta derecha: arco que sube por el borde derecho */
+.bp-ribbon--right {
+  width: 280vh;
+  height: 280vh;
+  right: -268vh;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 6px #f6d23c,
+    0 0 0 16px #e8b421,
+    0 0 0 20px #17171a,
+    0 0 0 30px #3fb9d8,
+    0 0 0 34px #17171a,
+    0 0 0 44px #d960b8,
+    0 0 0 48px #17171a,
+    0 0 0 58px #7a4fd0;
+}
+
+/* ---------- Premios rival: fila superior recortada ---------- */
+.bp-prizes-top {
+  position: absolute;
+  top: -2.2vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2.6vw;
+  z-index: 4;
+}
+
+.bp-back {
+  display: block;
+  border-radius: 5px;
+  /* anula el img { max-width: 100% } global, que colapsa los contenedores shrink-to-fit */
+  max-width: none;
+  flex-shrink: 0;
+}
+
+/* Reversos temáticos: no existe asset dorado/turquesa en /assets/ptcgl,
+   se tiñe cardBack.png con filtros (fallback CSS, reemplazable por sleeves reales). */
+.bp-back--gold {
+  filter: sepia(1) saturate(2.6) hue-rotate(-12deg) brightness(0.92) contrast(1.05);
+}
+
+.bp-back--teal {
+  filter: saturate(1.4) hue-rotate(-32deg) brightness(0.95) contrast(1.05);
+}
+
+.bp-back--topprize {
+  width: clamp(38px, 3.1vw, 62px);
+  border: 2px solid #2a2a30;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Insignia "7": hexágono blanco centrado sobre la fila */
+.bp-prize-badge {
+  position: absolute;
+  top: 2.7vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: #16161a;
+  font-size: 17px;
+  font-weight: 800;
+  z-index: 5;
+}
+
+/* ---------- Campo central: trapecio con tema por tipo ---------- */
+.bp-perspective {
+  position: absolute;
+  inset: 0;
+  perspective: 1250px;
+  perspective-origin: 50% 26%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bp-mat {
+  position: absolute;
+  left: 50%;
+  top: 13.5%;
+  width: 66%;
+  height: 55%;
+  transform: translateX(-50%) rotateX(31deg);
+  transform-origin: 50% 100%;
+  border-radius: 16px;
+  border: 3px solid var(--mat-edge, #4a3424);
+  background: var(--mat-base, #15151c);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.85),
+    inset 0 0 80px var(--mat-inner-shadow, rgba(0, 0, 0, 0.6));
+  overflow: hidden;
+  transition: border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* Crossfade del skin al cambiar de tema */
+.bp-mat,
+.bp-mat-cracks,
+.bp-mat-oval {
+  transition: background 0.8s ease, border-color 0.8s ease, opacity 0.8s ease, box-shadow 0.8s ease;
+}
+
+.bp-mat-hex {
+  position: absolute;
+  inset: 0;
+  background-size: 110px;
+  background-repeat: repeat;
+  opacity: var(--mat-hex-opacity, 0.1);
+  mix-blend-mode: screen;
+}
+
+/* Grietas / vetas del terreno (visibles según tema) */
+.bp-mat-cracks {
+  position: absolute;
+  inset: 0;
+  background: var(--mat-cracks, none);
+  opacity: var(--mat-cracks-opacity, 0);
+  animation: bp-lava-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes bp-lava-pulse {
+  0%, 100% { opacity: var(--mat-cracks-opacity, 0); filter: brightness(1); }
+  50% { opacity: calc(var(--mat-cracks-opacity, 0) * 1.35); filter: brightness(1.25); }
+}
+
+/* Estructura interna: carriles laterales y divisiones de zona, como el tablero oficial */
+.bp-mat-structure {
+  position: absolute;
+  inset: 0;
+  background:
+    /* carriles laterales más claros */
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 9%, transparent 9% 10.2%, transparent 89.8%, rgba(255, 255, 255, 0.05) 91% 100%),
+    /* línea divisoria de los carriles */
+    linear-gradient(90deg, transparent 9.6%, rgba(255, 255, 255, 0.12) 9.6% 9.9%, transparent 9.9% 90.1%, rgba(255, 255, 255, 0.12) 90.1% 90.4%, transparent 90.4%),
+    /* divisiones horizontales: mitad rival / mitad jugador */
+    linear-gradient(transparent 49.6%, rgba(255, 255, 255, 0.08) 49.6% 50.4%, transparent 50.4%),
+    /* franjas de zona superior e inferior */
+    linear-gradient(rgba(0, 0, 0, 0.22) 0 12%, transparent 12% 88%, rgba(0, 0, 0, 0.22) 88% 100%);
+}
+
+.bp-mat-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), transparent 28%, transparent 72%, rgba(0, 0, 0, 0.4)),
+    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 50%, var(--mat-vignette, rgba(0, 0, 0, 0.5)) 100%);
+}
+
+/* Marca circular central, integrada al terreno */
+.bp-mat-oval {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  height: 88%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--oval-bg, radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.15) 70%, transparent 71%));
+  border: 1px solid var(--oval-border, rgba(255, 255, 255, 0.1));
+  box-shadow: var(--oval-glow, none);
+}
+
+/* Segundo anillo interior, integrado a la marca de arena */
+.bp-mat-oval::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px solid var(--oval-border, rgba(255, 255, 255, 0.07));
+  opacity: 0.55;
+}
+
+/* --- Tema FUEGO (fallback CSS: roca volcánica + lava; no hay textura en /assets/ptcgl) --- */
+.bp-mat--fire {
+  --mat-base:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(255, 100, 15, 0.12), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 18% 80%, rgba(255, 70, 8, 0.15), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 84% 25%, rgba(255, 70, 8, 0.1), transparent 70%),
+    linear-gradient(165deg, #1c0e0a 0%, #140a07 40%, #1e0d08 70%, #120805 100%);
+  --mat-edge: #5a2a18;
+  --mat-inner-shadow: rgba(20, 5, 0, 0.75);
+  --mat-vignette: rgba(15, 4, 0, 0.6);
+  --mat-hex-opacity: 0.06;
+  /* Grietas de lava: vetas diagonales finas + brasas */
+  --mat-cracks:
+    repeating-linear-gradient(112deg, transparent 0 44px, rgba(255, 110, 25, 0.28) 44px 45px, rgba(255, 50, 0, 0.08) 45px 49px, transparent 49px 97px),
+    repeating-linear-gradient(63deg, transparent 0 67px, rgba(255, 140, 35, 0.2) 67px 68px, transparent 68px 131px),
+    repeating-linear-gradient(8deg, transparent 0 113px, rgba(255, 90, 10, 0.14) 113px 114px, transparent 114px 219px),
+    radial-gradient(circle 90px at 24% 70%, rgba(255, 120, 15, 0.22), transparent 100%),
+    radial-gradient(circle 70px at 76% 32%, rgba(255, 100, 8, 0.18), transparent 100%),
+    radial-gradient(circle 110px at 58% 84%, rgba(255, 80, 0, 0.16), transparent 100%);
+  --mat-cracks-opacity: 0.7;
+  --oval-bg: radial-gradient(ellipse at center, rgba(35, 14, 8, 0.65), rgba(25, 10, 6, 0.4) 60%, transparent 71%);
+  --oval-border: rgba(255, 130, 40, 0.3);
+  --oval-glow: inset 0 0 60px rgba(255, 90, 10, 0.18);
+}
+
+/* --- Tema AGUA (base azul original Gameboard_Blue) --- */
+.bp-mat--water {
+  --mat-base: #0f0fa6;
+  --mat-edge: #4a3424;
+  --mat-inner-shadow: rgba(0, 0, 60, 0.6);
+  --mat-vignette: rgba(0, 0, 50, 0.5);
+  --mat-hex-opacity: 0.14;
+  --oval-bg: radial-gradient(ellipse at center, #3232f0 0%, #2828e4 55%, #1c1cd0 72%, transparent 73%);
+  --oval-border: rgba(120, 140, 255, 0.25);
+  --oval-glow: 0 0 50px rgba(40, 40, 230, 0.5);
+}
+
+/* --- Tema PLANTA --- */
+.bp-mat--grass {
+  --mat-base:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(60, 200, 80, 0.16), transparent 70%),
+    linear-gradient(165deg, #0c2410 0%, #0a1c0c 45%, #10300f 100%);
+  --mat-edge: #2a4a20;
+  --mat-inner-shadow: rgba(0, 25, 5, 0.7);
+  --mat-vignette: rgba(0, 18, 4, 0.55);
+  --mat-hex-opacity: 0.1;
+  --oval-bg: radial-gradient(ellipse at center, rgba(20, 70, 25, 0.6), rgba(12, 45, 16, 0.35) 60%, transparent 71%);
+  --oval-border: rgba(90, 220, 110, 0.28);
+  --oval-glow: inset 0 0 55px rgba(60, 200, 80, 0.16);
+}
+
+/* --- Tema ELÉCTRICO --- */
+.bp-mat--electric {
+  --mat-base:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(255, 220, 40, 0.14), transparent 70%),
+    linear-gradient(165deg, #262208 0%, #1c1906 45%, #2e2806 100%);
+  --mat-edge: #5a5018;
+  --mat-inner-shadow: rgba(25, 20, 0, 0.7);
+  --mat-vignette: rgba(20, 16, 0, 0.55);
+  --mat-hex-opacity: 0.12;
+  --mat-cracks:
+    repeating-linear-gradient(100deg, transparent 0 130px, rgba(255, 230, 60, 0.4) 130px 132px, transparent 132px 260px);
+  --mat-cracks-opacity: 0.6;
+  --oval-bg: radial-gradient(ellipse at center, rgba(70, 60, 10, 0.6), rgba(45, 38, 6, 0.35) 60%, transparent 71%);
+  --oval-border: rgba(255, 230, 80, 0.3);
+  --oval-glow: inset 0 0 55px rgba(255, 220, 40, 0.15);
+}
+
+/* --- Tema PSÍQUICO --- */
+.bp-mat--psychic {
+  --mat-base:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(190, 80, 255, 0.16), transparent 70%),
+    linear-gradient(165deg, #1e0c2e 0%, #160826 45%, #240e36 100%);
+  --mat-edge: #4a2a66;
+  --mat-inner-shadow: rgba(20, 0, 40, 0.7);
+  --mat-vignette: rgba(14, 0, 30, 0.55);
+  --mat-hex-opacity: 0.1;
+  --mat-cracks:
+    radial-gradient(circle 100px at 30% 35%, rgba(200, 90, 255, 0.18), transparent 100%),
+    radial-gradient(circle 120px at 70% 70%, rgba(160, 60, 240, 0.16), transparent 100%);
+  --mat-cracks-opacity: 0.7;
+  --oval-bg: radial-gradient(ellipse at center, rgba(60, 20, 90, 0.6), rgba(40, 12, 65, 0.35) 60%, transparent 71%);
+  --oval-border: rgba(200, 110, 255, 0.3);
+  --oval-glow: inset 0 0 55px rgba(180, 80, 255, 0.16);
+}
+
+/* --- Tema OSCURO --- */
+.bp-mat--dark {
+  --mat-base:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(90, 110, 140, 0.1), transparent 70%),
+    linear-gradient(165deg, #14161c 0%, #0e1014 45%, #181b22 100%);
+  --mat-edge: #2e323c;
+  --mat-inner-shadow: rgba(0, 0, 0, 0.8);
+  --mat-vignette: rgba(0, 0, 0, 0.65);
+  --mat-hex-opacity: 0.08;
+  --oval-bg: radial-gradient(ellipse at center, rgba(30, 35, 48, 0.65), rgba(20, 24, 34, 0.4) 60%, transparent 71%);
+  --oval-border: rgba(140, 160, 200, 0.22);
+  --oval-glow: inset 0 0 50px rgba(80, 100, 140, 0.12);
+}
+
+/* --- Tema NEUTRO --- */
+.bp-mat--neutral {
+  --mat-base: linear-gradient(165deg, #1c1c24 0%, #14141a 50%, #20202a 100%);
+  --mat-edge: #3a3a46;
+  --mat-hex-opacity: 0.12;
+  --oval-bg: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03) 60%, transparent 71%);
+  --oval-border: rgba(255, 255, 255, 0.16);
+}
+
+/* Rieles segmentados sobre los bordes del mat */
+.bp-rail {
+  position: absolute;
+  height: 1.6%;
+  min-height: 7px;
+  border-radius: 6px;
+}
+
+.bp-rail--top-left,
+.bp-rail--top-right {
+  top: 0.8%;
+  background: linear-gradient(#ffe45c, #f0c020);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.bp-rail--top-left { left: 4%; width: 38%; }
+.bp-rail--top-right { right: 4%; width: 38%; }
+
+.bp-rail--bottom-left,
+.bp-rail--bottom-right {
+  bottom: 0.8%;
+  background: linear-gradient(#5a6478, #39404f);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.bp-rail--bottom-left { left: 3%; width: 40%; }
+.bp-rail--bottom-right { right: 3%; width: 40%; }
+
+/* ---------- Bancas: trapecios con patrón de rombos ---------- */
+.bp-bench {
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.bp-bench-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: var(--diamond);
+  background-size: 140px;
+  background-repeat: repeat;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  filter: brightness(1.4);
+  z-index: 1;
+}
+
+/* Brillo superior sutil, como la zona oficial */
+.bp-bench::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.07), transparent 35%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bp-bench--opp {
+  top: 5.4%;
+  width: 38.5%;
+  height: 10.8%;
+  transform: translateX(-50%) perspective(900px) rotateX(14deg);
+  transform-origin: 50% 100%;
+  clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(65deg,transparent 0 18px,rgba(255,100,110,0.06) 18px 19px,transparent 19px 36px),
+    repeating-linear-gradient(-65deg,transparent 0 18px,rgba(255,100,110,0.06) 18px 19px,transparent 19px 36px),
+    linear-gradient(rgba(0,0,0,0.25),transparent 30%,transparent 70%,rgba(0,0,0,0.3)),
+    linear-gradient(rgba(150,22,30,0.74),rgba(82,10,15,0.74));
+  border: 2px solid #e0414c;
+  outline: 1px solid rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255,130,140,0.18), inset 0 0 30px rgba(0,0,0,0.5);
+}
+
+.bp-bench--player {
+  bottom: 13.2%;
+  width: 42.5%;
+  height: 12%;
+  transform: translateX(-50%) perspective(900px) rotateX(6deg);
+  transform-origin: 50% 0%;
+  clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(65deg,transparent 0 18px,rgba(100,150,255,0.07) 18px 19px,transparent 19px 36px),
+    repeating-linear-gradient(-65deg,transparent 0 18px,rgba(100,150,255,0.07) 18px 19px,transparent 19px 36px),
+    linear-gradient(rgba(0,0,0,0.08),transparent 30%,transparent 70%,rgba(0,0,0,0.12)),
+    linear-gradient(rgba(25,45,120,0.24),rgba(12,25,75,0.24));
+  border: 2px solid #4a7ae8;
+  outline: 1px solid rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(130,165,255,0.12), inset 0 0 18px rgba(0,0,0,0.28);
+}
+
+.bp-bench-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.bp-bench-card {
+  position: absolute;
+  display: block;
+  width: clamp(54px, 5.1vw, 82px);
+  max-width: none;
+  border-radius: 4px;
+  filter: drop-shadow(0 5px 6px rgba(0,0,0,0.65));
+}
+
+.bp-bench-cards--opp .bp-bench-card {
+  left: 23%;
+  top: 4%;
+}
+
+.bp-bench-cards--player .bp-bench-card {
+  left: calc(10% + (var(--i) * 19%));
+  top: 4%;
+}
+
+/* ---------- Cartas activas ---------- */
+.bp-active {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 10, 0.7));
+}
+
+.bp-active img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.bp-active--opp {
+  width: clamp(72px, 7.2vw, 116px);
+  top: 17.5%;
+}
+
+.bp-active--player {
+  width: clamp(80px, 8.2vw, 132px);
+  top: 43.5%;
+}
+
+/* ---------- Esquinas: nombre y ajustes ---------- */
+.bp-playername {
+  position: absolute;
+  top: 1.6%;
+  left: 1.2%;
+  color: #fff;
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
+  z-index: 6;
+}
+
+.bp-gear {
+  position: absolute;
+  top: 1.6%;
+  right: 1%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.9;
+  z-index: 6;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.8));
+}
+
+.bp-frame {
+  position: absolute;
+  padding: 5px 6px;
+  background: rgba(10, 10, 18, 0.75);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.04);
+  border-radius: 2px;
+}
+
+.bp-frame--red { border: 2px solid #c8303a; outline: 1px solid rgba(0,0,0,0.75); outline-offset: -1px; }
+.bp-frame--blue { border: 2px solid #3a6ad8; outline: 1px solid rgba(0,0,0,0.75); outline-offset: -1px; }
+
+/* Pestaña de conteo: estilo PTCGL, pegada a la esquina del contenedor */
+.bp-tab {
+  position: absolute;
+  bottom: -18px;
+  right: -2px;
+  min-width: 32px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 0 6px 0 10px;
+  z-index: 2;
+  letter-spacing: 0.02em;
+}
+
+.bp-tab--red { background: #b02832; border-left: 1px solid rgba(0,0,0,0.3); }
+.bp-tab--blue { background: #2a55c0; border-left: 1px solid rgba(0,0,0,0.3); }
+
+/* Pestaña del mazo: pegada al borde inferior-izquierdo de la pila 3D */
+.bp-tab--deck {
+  right: auto;
+  left: -2px;
+  bottom: -3px;
+  clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%);
+  padding: 0 10px 0 6px;
+  z-index: 10;
+}
+
+/* ---------- Premios: pila compacta de la captura objetivo ---------- */
+.bp-prizes--opp {
+  top: 4.2%;
+  left: 12%;
+  z-index: 5;
+  transform: skewX(-4deg);
+}
+
+.bp-prizes--player {
+  bottom: 16.5%;
+  left: 6%;
+  z-index: 5;
+  transform: skewX(-5deg);
+}
+
+/* contra-skew del contenido para que las cartas queden rectas dentro del marco */
+.bp-prizes--opp .bp-fan { transform: skewX(4deg); }
+.bp-prizes--player .bp-fan { transform: skewX(5deg); }
+
+.bp-fan {
+  position: relative;
+  width: clamp(62px, 5.1vw, 92px);
+  height: clamp(70px, 5.8vw, 106px);
+}
+
+.bp-back--prize {
+  position: absolute;
+  left: calc(var(--i) * 10px);
+  top: calc(var(--i) * 4px);
+  width: clamp(44px, 3.9vw, 70px);
+  border: 1px solid #26262c;
+  box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.bp-prizes--player .bp-back--prize {
+  filter: sepia(1) saturate(3) hue-rotate(-28deg) brightness(0.82) contrast(1.16);
+}
+
+/* ---------- Mazo (izq.) + descarte (der.) en las esquinas ---------- */
+.bp-corner {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+.bp-corner--opp { top: 3%; right: 2.2%; }
+.bp-corner--player { bottom: 14.5%; right: 1.6%; }
+
+.bp-slot {
+  position: relative;
+  width: clamp(62px, 5.25vw, 98px);
+  aspect-ratio: 72 / 88;
+  border-radius: 6px;
+  background: linear-gradient(rgba(255,255,255,0.03),transparent 50%),rgba(8,8,14,0.7);
+  box-shadow: inset 0 2px 16px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.bp-slot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0 1px,transparent 1px 8px),
+    url('/assets/ptcgl/tablero/zonas/cardSlot_Empty_Mesh_L.png') center / 90% 90% no-repeat;
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* overlay de bando + brillo interno */
+.bp-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bp-slot-card {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 90%;
+  margin: 5% auto 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.65);
+}
+
+.bp-slot--red {
+  border: 2px solid rgba(212, 58, 68, 0.95);
+  outline: 1px solid rgba(0, 0, 0, 0.8);
+  outline-offset: -1px;
+}
+
+.bp-slot--red::after {
+  background: radial-gradient(ellipse at 50% 35%, rgba(200, 40, 55, 0.3), rgba(120, 18, 24, 0.12) 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 110, 120, 0.15), inset 0 0 20px rgba(160, 20, 30, 0.1);
+}
+
+.bp-slot--blue {
+  border: 2px solid rgba(74, 118, 224, 0.95);
+  outline: 1px solid rgba(0, 0, 0, 0.8);
+  outline-offset: -1px;
+}
+
+.bp-slot--blue::after {
+  background: radial-gradient(ellipse at 50% 35%, rgba(50, 85, 200, 0.3), rgba(20, 40, 120, 0.12) 70%);
+  box-shadow: inset 0 0 0 1px rgba(130, 165, 255, 0.15), inset 0 0 20px rgba(30, 50, 160, 0.1);
+}
+
+.bp-deckunit { position: relative; }
+
+.bp-deckstack {
+  position: relative;
+  padding: 0 0 21px 21px;
+  filter: drop-shadow(-7px 11px 15px rgba(0, 0, 0, 0.82));
+}
+
+.bp-back--deck {
+  width: clamp(58px, 5vw, 92px);
+  border: 1px solid #26262c;
+  position: relative;
+  z-index: 6;
+}
+
+.bp-deckstack::after {
+  content: '';
+  position: absolute;
+  inset: 15px 16px 1px 1px;
+  border-radius: 3px;
+  background: linear-gradient(225deg,#858585 0%,#5d5d5d 45%,#393939 100%);
+  border: 1px solid #35353c;
+  z-index: 1;
+}
+
+.bp-deckstack::before {
+  content: '';
+  position: absolute;
+  inset: 9px 9px 7px 7px;
+  border-radius: 3px;
+  background: linear-gradient(225deg,#b0b0b0 0%,#858585 45%,#505050 100%);
+  border: 1px solid #484850;
+  z-index: 2;
+}
+
+.deck-depth-mid {
+  position: absolute;
+  inset: 5px 5px 13px 13px;
+  border-radius: 3px;
+  background: linear-gradient(225deg,#d6d6d6 0%,#ababab 45%,#727272 100%);
+  border: 1px solid #585862;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.deck-depth-top {
+  position: absolute;
+  inset: 3px 3px 17px 17px;
+  border-radius: 3px;
+  background: linear-gradient(225deg,#e8e8e8 0%,#cfcfcf 45%,#909090 100%);
+  border: 1px solid #666670;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ---------- Mano del jugador: fila plana, compacta y recortada ---------- */
+.bp-hand {
+  position: absolute;
+  bottom: -4.9vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  z-index: 7;
+}
+
+.bp-hand-card {
+  width: clamp(88px, 8vw, 152px);
+  max-width: none;
+  flex-shrink: 0;
+  border-radius: 6px;
+  margin-left: -1.4vw;
+  transform: rotate(calc((var(--i) - 2.5) * 0.8deg));
+  box-shadow: -4px -4px 14px rgba(0, 0, 10, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.bp-hand-card:first-child { margin-left: 0; }
+
+.bp-hand-card:hover {
+  transform: translateY(-3vw) rotate(0deg);
+  z-index: 10;
+}
+
+/* ---------- HUD lateral derecho ---------- */
+.bp-hud {
+  position: absolute;
+  right: 0.4%;
+  top: 27%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 8;
+  padding: 8px 6px;
+  background: rgba(14, 14, 18, 0.82);
+  border: 1px solid #26262e;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.bp-hud-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 50px;
+  background: #16161c;
+  border: 1px solid #2c2c34;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bp-hud-arrows {
+  text-align: center;
+  font-size: 9px;
+  color: #8a8a96;
+  letter-spacing: 3px;
+  padding: 4px 0;
+}
+
+.bp-hud-time {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e8e8f0;
+  padding: 5px 0;
+  background: #101014;
+}
+
+.bp-hud-badge {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  padding: 7px 0;
+}
+
+.bp-hud-badge--red { background: linear-gradient(#d83040, #a01825); }
+.bp-hud-badge--blue { background: linear-gradient(#3565e0, #1c3fa8); }
+
+.bp-endturn {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(#ffffff, #dcdce4);
+  color: #16161a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.bp-hud-log {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2c2c34;
+  border-radius: 8px;
+  background: #16161c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bp-hud-log img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* ---------- Responsive razonable ---------- */
+@media (max-width: 1100px) {
+  .bp-mat { width: 78%; }
+  .bp-bench--opp { width: 44%; }
+  .bp-bench--player { width: 52%; }
+  .bp-prizes--opp { left: 5%; }
+  .bp-corner--opp { right: 2%; }
+}

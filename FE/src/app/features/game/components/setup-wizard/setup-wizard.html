@@ -1,0 +1,182 @@
+@if (pendingDecision(); as pd) {
+  <div class="setup-wizard-overlay" role="dialog" aria-modal="true" [attr.aria-label]="titleFor(pd.type)">
+    <div
+      class="setup-wizard-panel"
+      [class.setup-wizard-panel--tcgl]="pd.type === 'CHOOSE_INITIAL_ACTIVE' || pd.type === 'CHOOSE_INITIAL_BENCH'"
+      [class.setup-wizard-panel--active]="pd.type === 'CHOOSE_INITIAL_ACTIVE'"
+      [class.setup-wizard-panel--bench]="pd.type === 'CHOOSE_INITIAL_BENCH'"
+    >
+      @if (pd.type === 'CHOOSE_INITIAL_ACTIVE' || pd.type === 'CHOOSE_INITIAL_BENCH') {
+        <span class="setup-step-badge" aria-hidden="true">
+          <span class="setup-step-pokeball"></span>
+          {{ pd.type === 'CHOOSE_INITIAL_ACTIVE' ? 1 : 2 }}
+        </span>
+      }
+      <span class="setup-wizard-badge">{{ isMine() ? titleFor(pd.type) : 'Turno de ' + opponentName() }}</span>
+
+      @if (!isMine()) {
+        <div class="setup-wizard-waiting">
+          <span class="game-spinner"></span>
+          <p>{{ waitingMessageFor(pd.type) }}</p>
+        </div>
+      } @else {
+        @switch (pd.type) {
+          @case ('CHOOSE_INITIAL_ACTIVE') {
+            <h2>Elegí tu Pokémon Activo</h2>
+            <div class="setup-title-divider" aria-hidden="true"><span></span></div>
+            <p>Seleccioná un Pokémon Básico de tu mano para ponerlo en tu posición Activa.</p>
+            <div class="setup-card-grid setup-card-grid--active">
+              @for (optionId of pd.options ?? []; track optionId) {
+                <button type="button" class="setup-card-option" cardTilt (click)="select(optionId)">
+                  @if (optionCards().get(optionId); as card) {
+                    @if (card.imageUrl) {
+                      <img [src]="card.imageUrl" [alt]="card.name" loading="eager" draggable="false" />
+                    } @else {
+                      <span class="setup-card-fallback">{{ card.name }}</span>
+                    }
+                    <span class="setup-card-footer">
+                      <span class="setup-card-indicator" aria-hidden="true"></span>
+                      <span class="setup-card-name">{{ card.name }}</span>
+                    </span>
+                  } @else {
+                    <span class="setup-card-fallback">{{ optionId }}</span>
+                  }
+                </button>
+              }
+            </div>
+          }
+
+          @case ('CHOOSE_INITIAL_BENCH') {
+            <h2>Armá tu banca</h2>
+            <div class="setup-title-divider" aria-hidden="true"><span></span></div>
+            <p>Podés ubicar hasta 5 Pokémon Básicos en tu banca, o tocar "Listo" para continuar.</p>
+            <p class="setup-bench-count">
+              Banca actual: <strong>{{ myView()?.bench?.length ?? 0 }} / 5</strong>
+            </p>
+
+            <div class="setup-bench-slots" aria-label="Banca actual">
+              @for (slot of [0, 1, 2, 3, 4]; track slot) {
+                @if (myView()?.bench?.[slot]; as pokemon) {
+                  <div class="setup-bench-slot setup-bench-slot--occupied" [attr.aria-label]="'Espacio de banca ' + (slot + 1) + ': ' + pokemon.card.name">
+                    @if (pokemon.card.imageUrl) {
+                      <img [src]="pokemon.card.imageUrl" [alt]="pokemon.card.name" loading="eager" draggable="false" />
+                    } @else {
+                      <span class="setup-card-fallback">{{ pokemon.card.name }}</span>
+                    }
+                    <span class="setup-bench-slot-name">{{ pokemon.card.name }}</span>
+                  </div>
+                } @else {
+                  <div class="setup-bench-slot setup-bench-slot--empty" [attr.aria-label]="'Espacio de banca vacío ' + (slot + 1)">
+                    <span class="setup-slot-pokeball" aria-hidden="true"></span>
+                    <span class="setup-slot-add" aria-hidden="true">+</span>
+                  </div>
+                }
+              }
+            </div>
+
+            <div class="setup-bench-bottom">
+              <div class="setup-bench-available">
+                <span class="setup-available-label">Pokémon disponibles</span>
+                <div class="setup-card-grid setup-card-grid--bench-options">
+                  <button
+                    type="button"
+                    class="setup-carousel-arrow"
+                    aria-label="Pokémon anterior"
+                    [disabled]="!canShowPreviousAvailable()"
+                    (click)="previousAvailableCard()"
+                  >
+                    <i class="fi fi-rr-angle-left" aria-hidden="true"></i>
+                  </button>
+
+                  @if (currentAvailableOption(); as optionId) {
+                    <button type="button" class="setup-card-option" cardTilt (click)="select(optionId)">
+                      @if (optionCards().get(optionId); as card) {
+                        @if (card.imageUrl) {
+                          <img [src]="card.imageUrl" [alt]="card.name" loading="eager" draggable="false" />
+                        } @else {
+                          <span class="setup-card-fallback">{{ card.name }}</span>
+                        }
+                        <span class="setup-card-footer">
+                          <span class="setup-card-indicator" aria-hidden="true"></span>
+                          <span class="setup-card-name">{{ card.name }}</span>
+                        </span>
+                      } @else {
+                        <span class="setup-card-fallback">{{ optionId }}</span>
+                      }
+                    </button>
+                  } @else {
+                    <div class="setup-carousel-empty">No quedan Pokémon disponibles.</div>
+                  }
+
+                  <button
+                    type="button"
+                    class="setup-carousel-arrow"
+                    aria-label="Pokémon siguiente"
+                    [disabled]="!canShowNextAvailable()"
+                    (click)="nextAvailableCard()"
+                  >
+                    <i class="fi fi-rr-angle-right" aria-hidden="true"></i>
+                  </button>
+
+                  <span class="setup-carousel-position" aria-live="polite">
+                    {{ currentAvailablePosition() }} / {{ availableBenchOptions().length }}
+                  </span>
+                </div>
+              </div>
+
+              @if ((pd.options ?? []).includes('DONE')) {
+                <button type="button" class="setup-ready-card" (click)="select('DONE')" aria-label="Listo, continuar sin agregar más Pokémon a la banca">
+                  <span class="setup-ready-icon" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </span>
+                  <span class="setup-ready-copy">
+                    <strong>LISTO</strong>
+                    <small>Continuar sin agregar más Pokémon a tu banca.</small>
+                  </span>
+                  <span class="setup-ready-arrow" aria-hidden="true">→</span>
+                </button>
+              }
+            </div>
+          }
+
+          @case ('CHOOSE_MULLIGAN_DRAWS') {
+            <h2>Tu rival hizo un mulligan</h2>
+            <p>Podés robar hasta {{ mulliganDrawOptions().length - 1 }} carta(s) extra de tu mazo.</p>
+            <div class="setup-wizard-actions setup-mulligan-actions">
+              @for (option of mulliganDrawOptions(); track option.value) {
+                <button type="button" class="game-secondary-action" (click)="select(option.value)">
+                  @if (option.count === 0) {
+                    No robar
+                  } @else {
+                    Robar {{ option.count }} carta{{ option.count > 1 ? 's' : '' }}
+                  }
+                </button>
+              }
+            </div>
+          }
+
+          @case ('CHOOSE_ACTIVE_PROMOTION') {
+            <h2>Tu Pokémon Activo fue derribado</h2>
+            <p>Elegí un Pokémon de tu banca para que pase a ser tu nuevo Activo.</p>
+            <div class="setup-card-grid">
+              @for (optionId of pd.options ?? []; track optionId) {
+                <button type="button" class="setup-card-option" cardTilt (click)="select(optionId)">
+                  @if (benchCardForOption(optionId); as card) {
+                    @if (card.imageUrl) {
+                      <img [src]="card.imageUrl" [alt]="card.name" loading="lazy" draggable="false" />
+                    } @else {
+                      <span class="setup-card-fallback">{{ card.name }}</span>
+                    }
+                    <span class="setup-card-name">{{ card.name }}</span>
+                  } @else {
+                    <span class="setup-card-fallback">{{ optionId }}</span>
+                  }
+                </button>
+              }
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+}

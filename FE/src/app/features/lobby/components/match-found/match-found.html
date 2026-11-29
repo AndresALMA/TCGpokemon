@@ -1,0 +1,50 @@
+<div class="mf-stage" role="img" [attr.aria-label]="myName() + ' contra ' + opponentName()">
+  <div class="mf-half mf-half--me">
+    <div class="mf-pet">
+      @if (myPetPath()) {
+        <app-pet-viewer
+          [glbPath]="myPetPath()"
+          size="lg"
+          [hasAnimations]="isAnimatedPetPath(myPetPath())"
+          animationState="greet"
+        />
+      }
+    </div>
+    <div class="mf-avatar">
+      @if (myAvatar()) {
+        <app-avatar-viewer [src]="myAvatar()!" />
+      } @else {
+        <span class="mf-avatar-fallback">🧑</span>
+      }
+    </div>
+    <div class="mf-name-banner mf-name-banner--me">{{ myName() }}</div>
+  </div>
+
+  <div class="mf-divider"></div>
+  <div class="mf-vs-badge">VS</div>
+
+  <div class="mf-half mf-half--opponent">
+    <div class="mf-pet">
+      @if (opponentPetPath()) {
+        <app-pet-viewer
+          [glbPath]="opponentPetPath()"
+          size="lg"
+          [hasAnimations]="isAnimatedPetPath(opponentPetPath())"
+          animationState="greet"
+        />
+      }
+    </div>
+    <div class="mf-avatar">
+      @if (opponentAvatar()) {
+        <app-avatar-viewer [src]="opponentAvatar()!" />
+      } @else {
+        <span class="mf-avatar-fallback">🧑</span>
+      }
+    </div>
+    <div class="mf-name-banner mf-name-banner--opponent">{{ opponentName() }}</div>
+  </div>
+
+  @if (countdown() !== null) {
+    <div class="mf-countdown">{{ countdown() }}</div>
+  }
+</div>

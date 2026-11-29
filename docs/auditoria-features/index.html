@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auditoría de Completitud — Subpáginas y Funcionalidades (excl. partida) · TPI Pokémon TCG 2w1-04</title>
+<meta name="description" content="Auditoría real-vs-maqueta de todas las subpáginas y funcionalidades del TPI Pokémon TCG, excluyendo la partida. 14 features, 72 gaps con evidencia archivo:línea." />
+<style>
+  :root {
+    --bg: #07080d;
+    --bg-2: #0c0e18;
+    --panel: #12131f;
+    --panel-2: #171a29;
+    --border: #242741;
+    --border-soft: #1b1d2e;
+    --text: #e9eaf4;
+    --muted: #9aa0bd;
+    --muted-2: #6b7194;
+    --holo-1: #34e7e4;
+    --holo-2: #7b6cff;
+    --holo-3: #ff5fcf;
+    --high: #ff4d5e;
+    --med: #ffb02e;
+    --low: #4da3ff;
+    --ok: #34d18a;
+    --mock: #ff4d5e;
+    --partial: #ffb02e;
+    --func: #34d18a;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background:
+      radial-gradient(1200px 600px at 12% -8%, rgba(123,108,255,0.14), transparent 60%),
+      radial-gradient(1000px 520px at 92% 0%, rgba(52,231,228,0.10), transparent 55%),
+      radial-gradient(900px 500px at 50% 110%, rgba(255,95,207,0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--holo-1); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Header ---------- */
+  header.hero {
+    position: relative;
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border-soft);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 0%, rgba(52,231,228,0.05) 30%, rgba(123,108,255,0.07) 50%, rgba(255,95,207,0.05) 70%, transparent 100%);
+    background-size: 300% 100%;
+    animation: holo 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes holo { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--holo-1); margin: 0 0 14px;
+  }
+  h1.title {
+    margin: 0 0 12px; font-size: clamp(28px, 5vw, 46px); line-height: 1.1; font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(100deg, #fff 10%, var(--holo-1) 45%, var(--holo-2) 70%, var(--holo-3) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0 0 22px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: var(--muted-2); font-family: var(--mono); }
+  .meta-row b { color: var(--muted); font-weight: 600; }
+
+  /* ---------- Verdict ---------- */
+  .verdict {
+    margin: 30px 0 8px; padding: 22px 24px; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,77,94,0.08), rgba(255,176,46,0.05));
+    border: 1px solid rgba(255,176,46,0.35);
+    position: relative;
+  }
+  .verdict h2 { margin: 0 0 8px; font-size: 18px; color: var(--med); }
+  .verdict p { margin: 0; color: #f0e6d8; }
+  .verdict code { font-family: var(--mono); font-size: 0.92em; color: var(--holo-1); background: rgba(52,231,228,0.08); padding: 1px 6px; border-radius: 5px; }
+
+  /* ---------- Section ---------- */
+  section { padding: 46px 0; border-top: 1px solid var(--border-soft); }
+  h2.sec { font-size: 13px; font-family: var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--muted-2); margin: 0 0 6px; }
+  h3.sec-title { font-size: 26px; margin: 0 0 24px; letter-spacing: -0.01em; font-weight: 750; }
+
+  /* ---------- Dashboard ---------- */
+  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 16px;
+    position: relative; overflow: hidden;
+  }
+  .stat::after { content:""; position:absolute; top:0; left:0; right:0; height:3px; background: var(--accent, var(--holo-2)); opacity:.85; }
+  .stat .n { font-size: 34px; font-weight: 800; line-height: 1; font-family: var(--mono); letter-spacing: -1px; }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: .6px; }
+  .stat.high { --accent: var(--high); } .stat.high .n { color: var(--high); }
+  .stat.med  { --accent: var(--med);  } .stat.med .n  { color: var(--med); }
+  .stat.low  { --accent: var(--low);  } .stat.low .n  { color: var(--low); }
+  .stat.func { --accent: var(--func); } .stat.func .n { color: var(--func); }
+  .stat.mock { --accent: var(--mock); } .stat.mock .n { color: var(--mock); }
+
+  .legend { display:flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px;
+    font-weight: 700; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+    border: 1px solid currentColor; white-space: nowrap;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .b-func { color: var(--func); background: rgba(52,209,138,0.10); }
+  .b-partial { color: var(--partial); background: rgba(255,176,46,0.10); }
+  .b-mock { color: var(--mock); background: rgba(255,77,94,0.10); }
+  .sev { font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: .5px; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+  .sev-HIGH { color: #fff; background: var(--high); }
+  .sev-MED { color: #2a1d00; background: var(--med); }
+  .sev-LOW { color: #04243f; background: var(--low); }
+
+  /* ---------- Status table ---------- */
+  .table-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  thead th { text-align: left; padding: 13px 16px; background: var(--panel-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid var(--border); }
+  tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(123,108,255,0.05); }
+  td.center, th.center { text-align: center; }
+  .yes { color: var(--ok); font-weight: 700; }
+  .no { color: var(--high); font-weight: 700; }
+  .partly { color: var(--med); font-weight: 700; }
+  .feat-link { font-weight: 600; }
+
+  /* ---------- Themes (root cause) ---------- */
+  .theme {
+    background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent, var(--holo-2));
+    border-radius: 12px; padding: 20px 22px; margin-bottom: 16px;
+  }
+  .theme.crit { --accent: var(--high); }
+  .theme h4 { margin: 0 0 8px; font-size: 18px; display:flex; align-items:center; gap: 10px; flex-wrap: wrap; }
+  .theme .num { font-family: var(--mono); color: var(--accent, var(--holo-2)); font-weight: 800; }
+  .theme p { margin: 0 0 10px; color: var(--muted); }
+  .theme ul { margin: 0; padding-left: 20px; }
+  .theme li { margin: 5px 0; color: #d4d7ea; }
+
+  /* ---------- Feature cards ---------- */
+  .fcard { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 18px; overflow: hidden; scroll-margin-top: 20px; }
+  .fcard > .fhead {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    padding: 18px 22px; background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border-bottom: 1px solid var(--border-soft); flex-wrap: wrap;
+  }
+  .fhead .ft { font-size: 18px; font-weight: 750; margin: 0; }
+  .fhead .fmini { font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); margin-top: 4px; }
+  .fhead .gcount { display:flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .fbody { padding: 18px 22px 22px; }
+  .fsummary { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+  .signals { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 18px; }
+  .chip { font-family: var(--mono); font-size: 11.5px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); background: var(--bg-2); }
+  .chip b { color: var(--text); }
+  .chip.good { border-color: rgba(52,209,138,0.4); }
+  .chip.good b { color: var(--ok); }
+  .chip.bad { border-color: rgba(255,77,94,0.4); }
+  .chip.bad b { color: var(--high); }
+  .chip.warn { border-color: rgba(255,176,46,0.4); }
+  .chip.warn b { color: var(--med); }
+
+  .gaps-list { list-style: none; margin: 0; padding: 0; }
+  .gap { padding: 13px 0; border-top: 1px dashed var(--border); display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+  .gap:first-child { border-top: none; }
+  .gap .gtext { font-size: 14px; color: #dde0f0; margin: 0 0 6px; }
+  .gap .ev { font-family: var(--mono); font-size: 11.5px; color: var(--muted-2); background: var(--bg-2); border: 1px solid var(--border-soft); border-radius: 7px; padding: 6px 9px; display: inline-block; word-break: break-word; }
+  .gap .ev::before { content: "▸ evidencia: "; color: var(--holo-2); }
+
+  .dead { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+  .dead .dlabel { font-size: 11.5px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px; color: var(--high); margin-bottom: 8px; }
+  .dead ul { margin: 0; padding-left: 18px; }
+  .dead li { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 3px 0; }
+
+  /* ---------- TOC ---------- */
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .toc a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text); font-size: 13.5px; }
+  .toc a:hover { border-color: var(--holo-2); text-decoration: none; background: var(--panel-2); }
+
+  /* ---------- Works / Priorities ---------- */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+  .panel.good { border-color: rgba(52,209,138,0.3); }
+  .panel h4 { margin: 0 0 14px; font-size: 16px; }
+  .panel ul { margin: 0; padding-left: 18px; }
+  .panel li { margin: 7px 0; color: #d4d7ea; font-size: 14px; }
+  .prio { counter-reset: p; list-style: none; padding: 0; margin: 0; }
+  .prio li { position: relative; padding: 12px 0 12px 46px; border-bottom: 1px solid var(--border-soft); }
+  .prio li:last-child { border-bottom: none; }
+  .prio li::before {
+    counter-increment: p; content: counter(p); position: absolute; left: 0; top: 11px;
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    font-family: var(--mono); font-weight: 800; color: #07080d;
+    background: linear-gradient(135deg, var(--holo-1), var(--holo-2));
+  }
+  .prio b { color: #fff; }
+
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--border-soft); color: var(--muted-2); font-size: 13px; }
+  footer .mono { font-family: var(--mono); }
+
+  @media (max-width: 720px) {
+    .twocol { grid-template-columns: 1fr; }
+    .table-card { overflow-x: auto; }
+    table { min-width: 640px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .hero::before { display: none; }
+    h1.title { -webkit-text-fill-color: #111; }
+    section, .fcard, .theme, .panel, .stat { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Auditoría de completitud · TPI Pokémon TCG</p>
+    <h1 class="title">Subpáginas y funcionalidades<br />que aún no se cumplen</h1>
+    <p class="subtitle">Revisión real-vs-maqueta de todo el producto <strong>excluyendo la partida</strong> (motor de juego, tablero y match quedan fuera de alcance). 14 áreas auditadas en paralelo, cada hallazgo con evidencia <code>archivo:línea</code>.</p>
+    <div class="meta-row">
+      <span><b>Grupo:</b> 2w1-04</span>
+      <span><b>Repo:</b> tpi-pokemon-2w1-04</span>
+      <span><b>Rama:</b> develop</span>
+      <span><b>Fecha:</b> 2026-06-21</span>
+      <span><b>Método:</b> 14 agentes paralelos · 72 gaps</span>
+    </div>
+
+    <div class="verdict">
+      <h2>Veredicto en una línea</h2>
+      <p>El <strong>TPI oficial está cumplido</strong> (RF-01 a RF-07, RNF-01 a RNF-06: motor, deck builder, catálogo, WebSocket, auth contra backend real). Lo que <strong>NO está cumplido</strong> es casi todo el <em>metajuego</em> que el equipo agregó por encima del plan maestro —tienda, battle pass, mascotas 3D, personalización de perfil, ranking, comunidad—, que en gran parte es <strong>fachada persistida en <code>localStorage</code></strong>, no en PostgreSQL. Eso contradice el principio rector del proyecto: <em>"PostgreSQL es la única fuente de verdad"</em>.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section id="resumen">
+  <div class="wrap">
+    <h2 class="sec">01 — Panorama</h2>
+    <h3 class="sec-title">Resumen ejecutivo</h3>
+
+    <div class="grid-stats">
+      <div class="stat"><div class="n">14</div><div class="l">Features auditadas</div></div>
+      <div class="stat func"><div class="n">1</div><div class="l">Funcional</div></div>
+      <div class="stat med"><div class="n">12</div><div class="l">Parcial</div></div>
+      <div class="stat mock"><div class="n">1</div><div class="l">Maqueta (mock)</div></div>
+      <div class="stat"><div class="n">72</div><div class="l">Gaps totales</div></div>
+      <div class="stat high"><div class="n">23</div><div class="l">Severidad alta</div></div>
+      <div class="stat med"><div class="n">29</div><div class="l">Severidad media</div></div>
+      <div class="stat low"><div class="n">20</div><div class="l">Severidad baja</div></div>
+      <div class="stat high"><div class="n">2</div><div class="l">Páginas huérfanas (inalcanzables)</div></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="badge b-func"><span class="dot"></span>Funcional</span> wired a BE real + persiste</span>
+      <span><span class="badge b-partial"><span class="dot"></span>Parcial</span> mezcla de real y mock</span>
+      <span><span class="badge b-mock"><span class="dot"></span>Mock</span> UI sin BE ni persistencia</span>
+      <span><span class="sev sev-HIGH">High</span> rompe / engaña / pierde datos</span>
+      <span><span class="sev sev-MED">Med</span> incompleto pero contenido</span>
+      <span><span class="sev sev-LOW">Low</span> pulido / cosmético</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATUS TABLE ===================== -->
+<section id="estado">
+  <div class="wrap">
+    <h2 class="sec">02 — Mapa</h2>
+    <h3 class="sec-title">Estado por feature</h3>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="center">Estado</th>
+            <th class="center">Alcanzable</th>
+            <th class="center">Backend real</th>
+            <th class="center">Persiste en DB</th>
+            <th class="center">Gaps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="feat-link" href="#f-aprender">Aprender a jugar</a></td><td class="center"><span class="badge b-func"><span class="dot"></span>Funcional</span></td><td class="center yes">Sí</td><td class="center partly">N/A</td><td class="center partly">N/A</td><td class="center">2</td></tr>
+          <tr><td><a class="feat-link" href="#f-auth">Autenticación (login/OTP)</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center">8</td></tr>
+          <tr><td><a class="feat-link" href="#f-pokedex">Pokédex / catálogo</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center partly">N/A</td><td class="center">3</td></tr>
+          <tr><td><a class="feat-link" href="#f-deck">Deck Builder (CRUD + estilos)</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center">4</td></tr>
+          <tr><td><a class="feat-link" href="#f-bp">Battle Pass</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center partly">Parcial</td><td class="center">4</td></tr>
+          <tr><td><a class="feat-link" href="#f-lobby">Lobby (hub)</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center partly">Parcial</td><td class="center">6</td></tr>
+          <tr><td><a class="feat-link" href="#f-perfil">Perfil (stats/challenges/badges)</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center partly">Parte</td><td class="center no">localStorage</td><td class="center">6</td></tr>
+          <tr><td><a class="feat-link" href="#f-custom">Personalización (avatar/cosméticos)</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center partly">Parte</td><td class="center no">localStorage</td><td class="center">5</td></tr>
+          <tr><td><a class="feat-link" href="#f-pets">Mascotas 3D</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center partly">Sí, sin assets</td><td class="center">10</td></tr>
+          <tr><td><a class="feat-link" href="#f-ranking">Ranking</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center no">No (huérfana)</td><td class="center partly">Es historial</td><td class="center yes">Sí</td><td class="center">4</td></tr>
+          <tr><td><a class="feat-link" href="#f-community">Comunidad</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center no">No (huérfana)</td><td class="center yes">Sí</td><td class="center partly">N/A</td><td class="center">4</td></tr>
+          <tr><td><a class="feat-link" href="#f-shop">Tienda / Shop</a></td><td class="center"><span class="badge b-mock"><span class="dot"></span>Mock</span></td><td class="center yes">Sí</td><td class="center no">No</td><td class="center no">No</td><td class="center">8</td></tr>
+          <tr><td><a class="feat-link" href="#f-error">Páginas error / splash</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center partly">Splash huérfana</td><td class="center partly">N/A</td><td class="center partly">N/A</td><td class="center">2</td></tr>
+          <tr><td><a class="feat-link" href="#f-wiring">Cableado FE↔BE</a></td><td class="center"><span class="badge b-partial"><span class="dot"></span>Parcial</span></td><td class="center yes">Sí</td><td class="center yes">Sí</td><td class="center partly">Parcial</td><td class="center">6</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROOT CAUSE THEMES ===================== -->
+<section id="hallazgos">
+  <div class="wrap">
+    <h2 class="sec">03 — Causa raíz</h2>
+    <h3 class="sec-title">Hallazgos críticos agrupados</h3>
+
+    <div class="theme crit">
+      <h4><span class="num">01</span> Persistencia falsa: progresión en <code>localStorage</code>, no en la DB</h4>
+      <p>El problema transversal <strong>más grave</strong>. Si el usuario cambia de dispositivo o limpia el navegador, <strong>pierde todo su progreso</strong>. Viola el principio rector del proyecto.</p>
+      <ul>
+        <li><strong>XP y nivel del jugador</strong>: calculado en el cliente; no existe tabla ni endpoint de XP/nivel en el BE — <code>profile-page.ts:751-789</code>, <code>lobby-page.ts:80-115</code>.</li>
+        <li><strong>Challenges reclamados</strong>: solo <code>localStorage('claimed_challenges')</code> — <code>profile-page.ts:1159-1165</code>.</li>
+        <li><strong>Lema, título, marco, tema, medallas ancladas</strong>: todo <code>localStorage</code> — <code>profile-page.ts:720-735</code>.</li>
+        <li><strong>Cosméticos y mascotas de la trainer-card</strong>: <code>CosmeticsService</code> usa <code>localStorage</code> y <strong>bypasea el <code>CosmeticsController</code> real del BE</strong> — <code>cosmetics.service.ts:184-208</code>.</li>
+        <li><strong>Config del avatar builder</strong>: solo <code>localStorage</code>; únicamente la URL final llega a la DB — <code>avatar-builder.component.ts:661-695</code>.</li>
+      </ul>
+    </div>
+
+    <div class="theme crit">
+      <h4><span class="num">02</span> La Tienda es una maqueta (único MOCK puro)</h4>
+      <ul>
+        <li>Ítems <strong>hardcodeados</strong> en el componente, sin servicio ni HTTP — <code>shop-page.ts:32-108</code>.</li>
+        <li>Las product-cards <strong>no tienen handler de compra</strong> — <code>shop-page.html:27-44</code>.</li>
+        <li>Tabs <strong>EXPANSIONES</strong> y <strong>CANJEAR</strong> = "Próximamente." — <code>shop-page.html:76-87</code>.</li>
+        <li><strong>No existe <code>BoosterController</code>/<code>ShopController</code> en el BE.</strong> Comprar descuenta monedas solo en <code>localStorage</code>; la tabla <code>player_cards</code> (V46) existe pero nunca se escribe.</li>
+      </ul>
+    </div>
+
+    <div class="theme crit">
+      <h4><span class="num">03</span> Páginas implementadas pero inalcanzables (código muerto)</h4>
+      <ul>
+        <li><strong>Splash</strong>: completa, pero la ruta <code>''</code> redirige a <code>lobby</code> → nunca se monta — <code>app.routes.ts:17</code>.</li>
+        <li><strong>Ranking</strong> y <strong>Comunidad</strong>: no están en el navbar → solo por URL directa — <code>navbar.html:13-28</code>.</li>
+        <li><strong><code>battle-scene</code></strong> (pokédex): componente huérfano sin ruta.</li>
+        <li><strong>LoginPage / RegisterPage / VerifyPage</strong>: existen pero sus rutas redirigen a <code>/auth/login</code>; el flujo real vive en <code>AuthPage</code>. <code>LoginPage</code> navega a <code>/auth/verify</code> → loop a login — <code>login-page.ts:88</code>.</li>
+        <li>Botones <strong>INFORMAL</strong> y <strong>COMBINA Y COMBATE</strong> navegan a <code>/lobby</code> (modos inexistentes) — <code>navbar.html:81-83</code>.</li>
+      </ul>
+    </div>
+
+    <div class="theme crit">
+      <h4><span class="num">04</span> "Ranking" no es un ranking</h4>
+      <p>No existe endpoint de leaderboard global en el BE. La página <code>/ranking</code> muestra el <strong>historial personal</strong> del jugador. No hay clasificación por victorias/ELO/nivel — <code>PlayerController.java</code> sin endpoint de ranking.</p>
+    </div>
+
+    <div class="theme crit">
+      <h4><span class="num">05</span> Mascotas 3D: backend listo, sin assets ni fases finales</h4>
+      <ul>
+        <li><strong>Los archivos <code>.glb</code> no existen en el repo</strong> → toda instalación muestra solo la silueta fallback.</li>
+        <li>Thumbnails PNG tampoco existen (V49 apunta a paths inexistentes).</li>
+        <li><strong>Sistema dual y desconectado</strong>: <code>PetService</code> (BE real, DB) vs <code>CosmeticsService</code> (localStorage + GIFs de Pokémon Showdown).</li>
+        <li><strong>Fases 2, 3 y 4 del plan</strong> (cuentas externas, códigos canjeables, compra con monedas) → sin implementar.</li>
+      </ul>
+    </div>
+
+    <div class="theme crit">
+      <h4><span class="num">06</span> Battle Pass: el premium es decorativo</h4>
+      <ul>
+        <li>Todos los jugadores nacen <code>premium = true</code>; no hay endpoint ni UI para comprar el pase — <code>BattlePassServiceImpl.java:195</code>.</li>
+        <li>Quests hardcodeadas a 3 tipos fijos; <code>GAME_PLAYED</code>/<code>GAME_WON</code> se registran pero nunca otorgan XP — <code>BattlePassServiceImpl.java:229-266</code>.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4><span class="num">07</span> Auth y cableado: cabos sueltos</h4>
+      <ul>
+        <li><strong><code>GET /auth/me</code></strong> se define y llama en el FE pero no existe en <code>AuthController</code> (404) — <code>api.ts:13</code> + <code>auth.service.ts:29</code>.</li>
+        <li><strong>Logout no invalida la cookie del servidor</strong> — <code>lobby-page.ts:389-392</code>.</li>
+        <li>No hay manejo de 401 / sesión expirada (un comentario afirma que el interceptor lo hace; no lo hace) — <code>session.service.ts:44</code>.</li>
+        <li>OTP en memoria (<code>ConcurrentHashMap</code>) y email en modo <code>console</code> (no envía mail real) — aceptable para el TPI, no para producción.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4><span class="num">08</span> Deck Builder: gaps menores</h4>
+      <ul>
+        <li><strong>No se puede hacer público un mazo desde el builder</strong>: <code>setVisibility()</code> existe en FE y BE pero nunca se invoca — <code>deck-builder-page.ts:144</code>.</li>
+        <li>Filtro <strong>"recent"</strong> no ordena nada; ruta <strong>styles-legacy</strong> persiste solo en <code>localStorage</code>; "mazo activo" no persiste.</li>
+      </ul>
+    </div>
+
+    <div class="theme">
+      <h4><span class="num">09</span> Pokédex: detalle incompleto</h4>
+      <p>El modal de carta <strong>no muestra HP, ataques, debilidades ni habilidades</strong>, aunque el BE los provee y el FE ya los mapea — <code>pokedex-page.html:284-299</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOC ===================== -->
+<section id="detalle">
+  <div class="wrap">
+    <h2 class="sec">04 — Detalle</h2>
+    <h3 class="sec-title">Auditoría feature por feature</h3>
+    <div class="toc" style="margin-bottom: 28px;">
+      <a href="#f-auth">Autenticación <span class="sev sev-MED">8</span></a>
+      <a href="#f-lobby">Lobby (hub) <span class="sev sev-HIGH">6</span></a>
+      <a href="#f-aprender">Aprender a jugar <span class="sev sev-LOW">2</span></a>
+      <a href="#f-pokedex">Pokédex <span class="sev sev-MED">3</span></a>
+      <a href="#f-deck">Deck Builder <span class="sev sev-HIGH">4</span></a>
+      <a href="#f-ranking">Ranking <span class="sev sev-HIGH">4</span></a>
+      <a href="#f-perfil">Perfil <span class="sev sev-HIGH">6</span></a>
+      <a href="#f-custom">Personalización <span class="sev sev-HIGH">5</span></a>
+      <a href="#f-community">Comunidad <span class="sev sev-HIGH">4</span></a>
+      <a href="#f-shop">Tienda <span class="sev sev-HIGH">8</span></a>
+      <a href="#f-bp">Battle Pass <span class="sev sev-HIGH">4</span></a>
+      <a href="#f-pets">Mascotas 3D <span class="sev sev-HIGH">10</span></a>
+      <a href="#f-error">Error / Splash <span class="sev sev-HIGH">2</span></a>
+      <a href="#f-wiring">Cableado FE↔BE <span class="sev sev-HIGH">6</span></a>
+    </div>
+
+    <!-- AUTH -->
+    <article class="fcard" id="f-auth">
+      <div class="fhead">
+        <div><p class="ft">Autenticación (registro · login · OTP · logout · guards · JWT)</p><div class="fmini">/auth/login &nbsp;·&nbsp; /auth/register → redirect &nbsp;·&nbsp; /auth/verify → redirect</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-MED">6 MED</span> <span class="sev sev-LOW">2 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El flujo principal (email → username → OTP → sesión) está implementado y conectado a endpoints BE reales que persisten sesiones en <code>user_sessions</code>. Pero <code>LoginPage</code>, <code>RegisterPage</code> y <code>VerifyPage</code> son código muerto (sus rutas redirigen a login); el flujo real vive en <code>AuthPage</code> (wizard de 3 pasos). El OTP se guarda en memoria y por defecto solo se imprime en consola, no se envía por email. <code>GET /auth/me</code> está en el FE pero no existe en el BE.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip good">Persiste: <b>Sí</b></span><span class="chip good">Datos mock: <b>No</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Las rutas <code>/auth/register</code> y <code>/auth/verify</code> redirigen a <code>/auth/login</code>. Los componentes RegisterPage, VerifyPage y LoginPage existen pero nunca se montan — código muerto. El flujo completo vive en AuthPage.</p><span class="ev">FE/src/app/app.routes.ts:28-29</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">LoginPage navega a <code>/auth/verify</code> tras enviar OTP, ruta que redirige a <code>/auth/login</code> — bucle infinito efectivo para quien llegue por esa página legacy.</p><span class="ev">FE/src/app/features/auth/pages/login-page/login-page.ts:88</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">RegisterPage también navega a <code>/auth/verify</code> tras crear cuenta, misma ruta muerta.</p><span class="ev">FE/src/app/features/auth/pages/register-page/register-page.ts:148</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El endpoint <code>GET /auth/me</code> está definido en el FE pero no existe ningún <code>@GetMapping</code> en AuthController — llamarlo daría 404. Hoy no es llamado por ningún componente.</p><span class="ev">FE/.../core/constants/api.ts:13 + BE/.../controllers/AuthController.java</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El logout desde lobby-page solo llama <code>session.clearPlayer()</code> y navega a login, sin invocar <code>auth.logout()</code> — la cookie de sesión del servidor NO se invalida.</p><span class="ev">FE/src/app/features/lobby/pages/lobby-page/lobby-page.ts:389-392</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Un comentario dice que el jwtInterceptor maneja <code>clearPlayer()</code> + redirect en 401, pero el interceptor solo agrega <code>withCredentials</code> y no maneja 401; el server-error.interceptor explícitamente salta 4xx. No hay manejo automático de sesión expirada.</p><span class="ev">FE/.../interceptors/jwt.interceptor.ts:3-5 + server-error.interceptor.ts:20 + session.service.ts:44</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El almacén de OTPs es un <code>ConcurrentHashMap</code> en memoria, no persiste en DB. Si el servidor se reinicia, los OTPs pendientes se pierden.</p><span class="ev">BE/src/main/java/.../services/OtpServiceImpl.java:21</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El proveedor de email por defecto es <code>console</code>: el OTP se imprime en logs, no se envía por email. <code>SmtpEmailServiceImpl</code> existe pero requiere <code>EMAIL_PROVIDER=smtp</code>.</p><span class="ev">BE/src/main/resources/application.properties:51 + ConsoleEmailServiceImpl.java:9</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>login-page.ts:88 — navega a /auth/verify (ruta muerta)</li>
+          <li>register-page.ts:148 — navega a /auth/verify (ruta muerta)</li>
+          <li>auth.service.ts:29 — método me() definido, endpoint BE inexistente, nunca llamado</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- LOBBY -->
+    <article class="fcard" id="f-lobby">
+      <div class="fhead">
+        <div><p class="ft">Lobby como hub (pantalla principal)</p><div class="fmini">/lobby</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">2 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">2 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El lobby carga datos reales del BE (historial de partidas, mazos, battle pass, monedas). Pero el nivel/XP del rank-bar se calcula en el cliente con localStorage, el nombre del deck del hex central está hardcodeado, no se muestra la mascota, y dos botones de modos de juego redirigen al lobby mismo.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip bad">Persiste: <b>Parcial</b></span><span class="chip warn">Datos mock: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">El nivel del jugador del rank-bar se calcula en el cliente con localStorage y conteo de historial local — no existe campo de nivel/XP persistido en BE ni endpoint que lo provea.</p><span class="ev">FE/src/app/features/lobby/pages/lobby-page/lobby-page.ts:80-115</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">El nombre del deck en el hex-item central está hardcodeado como "Mega-Charizard X ex" — no refleja el mazo seleccionado por el jugador.</p><span class="ev">FE/src/app/features/lobby/pages/lobby-page/lobby-page.html:99</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">No se muestra ningún widget de mascota del jugador en el lobby, pese a que el sistema de mascotas existe en BE y FE.</p><span class="ev">FE/.../lobby/pages/lobby-page/lobby-page.html (sin referencia a pet)</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Las páginas INFORMAL y COMBINA Y COMBATE del subbar de modos son botones muertos que redirigen al lobby mismo — no existen páginas destino.</p><span class="ev">FE/src/app/shared/components/navbar/navbar.html:81-83</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">Las rutas /shop, /community y /ranking no tienen acceso directo desde lobby-page — solo desde el navbar global, que no es parte del layout del lobby.</p><span class="ev">FE/.../lobby/pages/lobby-page/lobby-page.html</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">La página /info/aprender es contenido estático hardcodeado sin llamada al BE (apropiado para tutorial, pero anotado por completitud).</p><span class="ev">FE/.../lobby/pages/aprender-page/aprender-page.ts:22-74</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>navbar.html:81 — botón INFORMAL navega a /lobby (no existe página)</li>
+          <li>navbar.html:83 — botón COMBINA Y COMBATE navega a /lobby (no existe página)</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- APRENDER -->
+    <article class="fcard" id="f-aprender">
+      <div class="fhead">
+        <div><p class="ft">Aprender a jugar</p><div class="fmini">/info/aprender</div></div>
+        <div class="gcount"><span class="badge b-func"><span class="dot"></span>Funcional</span> <span class="sev sev-LOW">2 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">Página puramente estática de contenido educativo (4 tabs: conceptos, mecánicas, funcionalidades, tips). Todo hardcodeado en el componente como arrays de signals — sin BE, lo cual es apropiado para un tutorial. El contenido está terminado y es sustancial, no es un placeholder.</p>
+        <div class="signals"><span class="chip">Alcanzable: <b>Sí</b></span><span class="chip">Backend real: <b>N/A</b></span><span class="chip good">Datos mock: <b>No (estático intencional)</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">Los botones INFORMAL y COMBINA Y COMBATE de la subnavegación son placeholders: ambos redirigen a /lobby igual que COMPETITIVO, sin rutas ni páginas propias. Sugieren modos de juego inexistentes.</p><span class="ev">FE/src/app/shared/components/navbar/navbar.html:81,83</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">La página de aprender no tiene enlace visible desde el lobby; solo es alcanzable desde la subnavbar — si el usuario no la despliega, es prácticamente invisible.</p><span class="ev">FE/.../lobby/pages/lobby-page/lobby-page.html</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- POKEDEX -->
+    <article class="fcard" id="f-pokedex">
+      <div class="fhead">
+        <div><p class="ft">Pokédex / catálogo de cartas</p><div class="fmini">/pokedex</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El catálogo principal es real: <code>GET /cards</code> consulta PostgreSQL, los filtros vienen de diccionarios del BE, y la colección obtenida se sincroniza desde el BE. El gap principal es el modal de detalle, que omite HP/ataques/debilidades/habilidades pese a que el BE los provee. Además <code>battle-scene</code> es un componente huérfano sin ruta.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip good">Datos mock: <b>No</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El modal de detalle (cardex-modal) NO muestra HP, ataques, debilidades ni habilidades, aunque BackendCard las incluye y mapToPokedexCard las copia. El template solo muestra nombre, número, set, rareza y copias.</p><span class="ev">FE/.../pokedex-page.html:284-299 + pokedex-page.ts:339-362</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El componente <code>battle-scene</code> es huérfano: no está en app.routes.ts ni referenciado en ningún template. La barra de HP es decorativa (width 100% fijo, sin binding).</p><span class="ev">FE/.../pokedex/components/battle-scene/battle-scene.ts + .css:140-142</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El catálogo tiene fallback a JSON locales (xy1.json, bw10.json) cuando el BE no responde; en ese modo todas las cartas se marcan <code>BLOCKED</code>, lo que puede confundir sobre el estado real.</p><span class="ev">FE/.../core/services/card.service.ts:71,197 + pokedex-page.html:3-8</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>battle-scene.ts:25 — goBack() en componente inalcanzable, nunca se renderiza</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- DECK BUILDER -->
+    <article class="fcard" id="f-deck">
+      <div class="fhead">
+        <div><p class="ft">Deck Builder (CRUD + customization + styles)</p><div class="fmini">/deck-builder · /new · /:id · /customize/:id · /styles-legacy/:id</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El CRUD de mazos (crear/editar/borrar/listar) está completamente cableado al BE con persistencia. La personalización de cosméticos (deckBox/sleeve/coin) en <code>/customize/:id</code> también persiste vía <code>PATCH /decks/:id/customization</code>. Gaps: styles-legacy guarda solo en localStorage, el filtro "recent" no filtra, y el toggle de visibilidad pública nunca se persiste.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip good">Persiste: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">El toggle de visibilidad pública (isPublicDeck) se lee del servidor pero nunca se escribe de vuelta. <code>DeckService.setVisibility()</code> existe y el BE lo implementa (<code>PATCH /decks/:id/visibility</code>), pero ningún handler en deck-builder lo invoca. No se puede hacer público un mazo desde el builder.</p><span class="ev">FE/.../deck-builder-page.ts:144 + deck.service.ts:70-74 + DeckController.java:119-124</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El filtro "recent" de la galería es una acción muerta: <code>visibleDeckTiles()</code> solo bifurca por "favorites"; "recent" cae al else y muestra todos los mazos, idéntico a "all".</p><span class="ev">FE/.../deck-builder-page.ts:58,177-183 + deck-builder-page.html:478-484</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">La ruta <code>/deck-builder/styles-legacy/:id</code> persiste el estilo solo en localStorage (<code>persistStyle()</code>), sin llamada al BE. El estilo se pierde si se limpia localStorage o se cambia de dispositivo.</p><span class="ev">FE/.../deck-style-page.ts:87-89 + app.routes.ts:66-71</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext"><code>activateSelectedDeck()</code> solo actualiza el signal local <code>activeDeckId</code> en memoria — sin persistencia BE ni localStorage. El "mazo activo" se pierde al recargar.</p><span class="ev">FE/.../deck-builder-page.ts:957-961</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>deck-builder-page.html:478 — filtro "recent" no filtra (igual que "all")</li>
+          <li>deck-builder-page.ts:957 — activateSelectedDeck() no persiste</li>
+          <li>deck-style-page.ts:56 — applyStyle() solo guarda en localStorage</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- RANKING -->
+    <article class="fcard" id="f-ranking">
+      <div class="fhead">
+        <div><p class="ft">Ranking / Leaderboard</p><div class="fmini">/ranking · (en realidad: historial personal)</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">2 HIGH</span> <span class="sev sev-MED">1 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">La página <code>/ranking</code> en realidad es un historial personal de partidas, no una clasificación global. Los datos (victoria/derrota/turno/fecha) son reales y persisten vía <code>GET /games/history</code>. Pero no existe ningún endpoint de leaderboard global, la ruta no está en la navegación, y el oponente se muestra como ID numérico crudo.</p>
+        <div class="signals"><span class="chip bad">Alcanzable: <b>No</b></span><span class="chip warn">Backend real: <b>Es historial</b></span><span class="chip good">Persiste: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">No existe endpoint de leaderboard/ranking global en el BE. PlayerController solo expone CRUD básico y avatar. La feature "RANKING" no cumple su propósito semántico: es un historial personal, no una clasificación.</p><span class="ev">BE/src/main/java/.../controllers/PlayerController.java:1-54</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">La ruta /ranking no es alcanzable desde la navegación. El navbar no incluye enlace a /ranking ni "Historial"; solo por URL directa.</p><span class="ev">FE/.../navbar.html:12-31 + app.routes.ts:75</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El nombre del oponente no se resuelve: la tabla muestra el ID numérico crudo en lugar del username. <code>PlayerService.getById()</code> existe pero no se usa aquí.</p><span class="ev">FE/.../ranking-page.ts:134 + player.service.ts:29-31</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">La clase CSS <code>game-history-access</code> está definida en el stylesheet global pero no se usa en ningún template — UI diseñada y nunca conectada.</p><span class="ev">FE/src/styles.css:4492-4513</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- PERFIL -->
+    <article class="fcard" id="f-perfil">
+      <div class="fhead">
+        <div><p class="ft">Perfil: stats · challenges · badges</p><div class="fmini">/profile</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">2 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">2 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">Los paneles de stats e historial muestran datos reales del BE, y el avatar persiste vía <code>PUT /players/{id}/avatar</code>. Pero el sistema de XP/nivel se calcula en el cliente sin tabla BE, y múltiples personalizaciones clave (lema, título, marco, tema, medallas ancladas, challenges reclamados) viven solo en localStorage — se pierden al limpiar el navegador o cambiar de dispositivo.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip warn">Backend real: <b>Parcial</b></span><span class="chip bad">Persiste: <b>localStorage</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">El XP/nivel del entrenador se calcula 100% en el frontend (<code>partidas*100 + victorias*150 + ...</code>). No existe entidad, tabla ni endpoint de XP/nivel. Al cambiar de dispositivo o limpiar el navegador, el nivel vuelve a 1.</p><span class="ev">FE/.../profile-page.ts:751-789</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Los challenges reclamados se guardan solo en localStorage (<code>claimed_challenges</code>). No hay endpoint BE para persistir ni validar qué desafíos reclamó el jugador.</p><span class="ev">FE/.../profile-page.ts:733-735, 1159-1165</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El lema del entrenador solo persiste en localStorage (<code>trainer_motto</code>); <code>saveMotto()</code> no llama a ningún endpoint.</p><span class="ev">FE/.../profile-page.ts:721, 1148-1152</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Título, marco de avatar, tema de tarjeta y medallas ancladas se guardan solo en localStorage. Los métodos selectTrainerTitle, selectFrame, setTheme y onBadgesPinned solo escriben localStorage.</p><span class="ev">FE/.../profile-page.ts:728,720,1018,723-725 + métodos 1128-1157</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">Las gym-badges se calculan en tiempo real desde history/decks reales (el cálculo es correcto) pero su estado "desbloqueado" no se persiste; las ancladas van a localStorage.</p><span class="ev">FE/.../profile-page.ts:1020-1126, 723-725</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El nivel celebrado (<code>celebrated_level</code>) se persiste solo en localStorage; la animación "Level Up" puede dispararse mal si se limpia localStorage.</p><span class="ev">FE/.../profile-page.ts:737, 823-849</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- CUSTOMIZACION -->
+    <article class="fcard" id="f-custom">
+      <div class="fhead">
+        <div><p class="ft">Personalización — avatar builder + cosméticos</p><div class="fmini">/profile (avatar-builder · customization-modal)</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">2 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El avatar visual (o preset 3D de ReadyPlayerMe) SÍ persiste vía <code>updateAvatar</code> → <code>PUT /players/{id}/avatar</code>. Pero los metadatos del builder (índices skin/pelo/ojos/ropa) solo van a localStorage. Toda la capa de cosméticos (mascotas, propiedad, equip) vive 100% en localStorage vía CosmeticsService, sin tocar el BE. El CosmeticsController real (que sí pega a DB) solo lo consume el deck-builder, nunca el perfil.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip warn">Backend real: <b>Parcial</b></span><span class="chip warn">Datos mock: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">El catálogo de mascotas/cosméticos del FE es 100% hardcodeado en el servicio Angular y toda la propiedad/equip se persiste en localStorage. El CosmeticsController BE existe y pega a DB, pero NUNCA es llamado desde el perfil.</p><span class="ev">FE/.../core/services/cosmetics.service.ts:38,184-208 + BE CosmeticsController.java:12</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Los índices del avatar builder solo se guardan en localStorage (<code>avatar_builder_config</code>). Solo la URL base64 resultante persiste en BD; al cambiar de dispositivo no se pueden reconstituir los sliders/opciones.</p><span class="ev">FE/.../avatar-builder.component.ts:661-695</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Marco, lema, título, medallas ancladas, tema y challenges reclamados persisten SOLO en localStorage. No hay endpoint BE ni llamada que los guarde en DB.</p><span class="ev">FE/.../profile-page.ts:720,721,728-729,723-725,1018,733-735</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">Los presets de avatar del modal son SVG hardcodeados inline (Pikachu, Charizard, Gengar...), distintos a los del avatar-builder. No vienen del BE ni son configurables.</p><span class="ev">FE/.../profile-customization-modal.component.ts:658-687</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El botón "Crear Avatar 3D con ReadyPlayerMe" abre un servicio externo (play.readyplayer.me); el resultado sí se guarda en BE, pero depende de disponibilidad de terceros.</p><span class="ev">FE/.../profile-page.ts:1202-1228</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- COMUNIDAD -->
+    <article class="fcard" id="f-community">
+      <div class="fhead">
+        <div><p class="ft">Comunidad — galería de mazos públicos</p><div class="fmini">/community</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">No es un feed social ni sistema de amigos: es una galería de mazos públicos que consume datos reales (<code>GET /decks/public</code> → <code>DeckRepository.findByIsPublicTrue()</code>). Pero es puramente de lectura: las cards no son interactivas, no hay acciones de usuario, y la ruta no está enlazada en el navbar.</p>
+        <div class="signals"><span class="chip bad">Alcanzable: <b>No</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip good">Datos mock: <b>No</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">La ruta /community no aparece en el navbar (ni desktop ni mobile). La única manera de acceder es escribiendo la URL manualmente.</p><span class="ev">FE/.../navbar.html:13-28 y 99-104</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Cada card de mazo es puramente decorativa: sin botón de ver detalle, copiar mazo ni desafiar. El div del card no tiene (click) ni routerLink.</p><span class="ev">FE/.../community-page.ts:61-101</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El nombre del propietario no se muestra: solo el ID numérico crudo ("Jugador #...") sin resolver el username.</p><span class="ev">FE/.../community-page.ts:69</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El botón "Compartir mazo" es un routerLink a /deck-builder, no una acción de compartir desde esta página. Hacer público un mazo ocurre en otra feature.</p><span class="ev">FE/.../community-page.ts:23-29</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>community-page.ts:61 — card de mazo sin handler ni routerLink, el card entero es inerte</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- SHOP -->
+    <article class="fcard" id="f-shop">
+      <div class="fhead">
+        <div><p class="ft">Tienda (Shop)</p><div class="fmini">/shop</div></div>
+        <div class="gcount"><span class="badge b-mock"><span class="dot"></span>Mock</span> <span class="sev sev-HIGH">5 HIGH</span> <span class="sev sev-MED">3 MED</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">La página muestra ítems 100% hardcodeados (dos arrays literales en el propio componente), sin servicio ni HTTP. Las tabs EXPANSIONES y CANJEAR muestran "Próximamente." El único dato real es el balance de monedas (navbar lo lee al iniciar), pero cualquier compra descuenta y persiste solo en localStorage. El BE tiene tablas y CosmeticsController reales, pero el FE de la tienda nunca los invoca.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip bad">Backend real: <b>No</b></span><span class="chip bad">Persiste: <b>No</b></span><span class="chip bad">Datos mock: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Los ítems (recomendados y novedades) son arrays hardcodeados en el componente, sin llamada a servicio ni endpoint BE.</p><span class="ev">FE/.../shop-page.ts:32-108</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Las cards de productos no tienen handler de compra — no hay (click) ni botón de compra en el HTML.</p><span class="ev">FE/.../shop-page.html:27-44 y 55-70</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Las tabs EXPANSIONES y CANJEAR son placeholders que muestran "Próximamente." — sin componente, lógica ni conexión BE.</p><span class="ev">FE/.../shop-page.html:76-87</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">La compra de sobres (buyAndRollPack) y de cosméticos (CosmeticsService.buy) persisten monedas e inventario solo en localStorage — nunca llaman al BE.</p><span class="ev">FE/.../booster-shop.service.ts:128-164 + cosmetics.service.ts:184-208</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">No existe ningún controller BE de compra de sobres/packs — no hay endpoint para registrar una compra en DB.</p><span class="ev">BE/.../controllers/ (sin BoosterController/PackController/ShopController)</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El FE nunca llama a CosmeticsController aunque existe y persiste en DB — desconexión total entre la UI de cosméticos y el endpoint real.</p><span class="ev">BE/.../CosmeticsController.java:22-34 + FE cosmetics.service.ts (sin HttpClient)</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El balance inicial se lee del BE (navbar al init), pero al gastar monedas en la tienda el saldo BE y el de localStorage divergen permanentemente.</p><span class="ev">FE/.../navbar.ts:51-56 + booster-shop.service.ts:210-223</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">La tabla <code>player_cards</code> existe en DB (V46) para el inventario, pero abrir un sobre nunca escribe en esa tabla.</p><span class="ev">BE/.../V46__create_battle_pass_tables.sql:50-57 + booster-shop.service.ts:317-339</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>shop-page.html:27-44 / 55-70 — product cards sin (click)</li>
+          <li>shop-page.ts:118-120 — selectTab para EXPANSIONES/CANJEAR solo muestra "Próximamente."</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- BATTLE PASS -->
+    <article class="fcard" id="f-bp">
+      <div class="fhead">
+        <div><p class="ft">Battle Pass</p><div class="fmini">/battle-pass</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">Tiene backend real con 5 tablas en DB (V46), persistencia de nivel/XP, quests diarias y claims de recompensas. La carga (<code>GET /battle-pass</code>) y la reclamación (<code>POST /battle-pass/rewards/{level}/claim</code>) son reales y persisten. Pero el track premium/free es una fachada (todos nacen premium) y las quests están hardcodeadas a 3 tipos.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip good">Persiste: <b>Sí</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">No existe endpoint ni lógica para comprar/desbloquear el pase premium. El campo <code>premium</code> se inicializa en <code>true</code> para todos. El track free vs premium es decorativo: todos tienen premium desde el día 1.</p><span class="ev">BE/.../BattlePassServiceImpl.java:195 + V46__create_battle_pass_tables.sql:7</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Las quests diarias son hardcodeadas en Java: siempre 3 fijas (EVOLVE ×1, USE_ABILITY ×2, ATTACH_ENERGY ×3). GAME_PLAYED/GAME_WON se registran pero nunca generan quests, así que esos eventos no otorgan XP.</p><span class="ev">BE/.../BattlePassServiceImpl.java:229-266 + GameCommandServiceImpl.java:202-208</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">La FE expone <code>isPremium</code> y marca visual premium, pero no tiene botón/modal/flujo para adquirir el pase. Un jugador con <code>premium=false</code> no tendría forma de desbloquearlo.</p><span class="ev">FE/.../battle-pass-page.html:87-89 + battle-pass.service.ts:32</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext"><code>totalClaimed</code> se actualiza con <code>response.state</code> del claim, sin re-fetch independiente. Ante un error de red parcial, el estado local puede desincronizarse sin notificación.</p><span class="ev">FE/.../battle-pass.service.ts:101-104</span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- PETS -->
+    <article class="fcard" id="f-pets">
+      <div class="fhead">
+        <div><p class="ft">Mascotas 3D</p><div class="fmini">/profile · /shop · pet-viewer (model-viewer)</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">6 HIGH</span> <span class="sev sev-MED">3 MED</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">El BE tiene tablas reales (<code>pet_catalog</code>, <code>player_pets</code> vía V37+V49), endpoints en <code>PetController</code> y <code>PetServiceImpl</code> que persiste. El FE conecta esos endpoints en perfil, pantalla VS y tablero. Pero <strong>los GLB que el viewer necesita NO existen en el repo</strong> (solo silueta fallback), las Fases 2/3/4 del plan no están, y hay un segundo sistema de mascotas (CosmeticsService) en localStorage con GIFs de Showdown, desconectado de la DB.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip warn">Persiste: <b>Sí, sin assets</b></span><span class="chip warn">Datos mock: <b>Parcial</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Los archivos GLB no existen en el repo: <code>FE/public/assets/ptcgl/pets/</code> no existe y no hay ningún <code>.glb</code> en todo el proyecto. El script de fusión tampoco fue ejecutado. La UI del pet-viewer muestra solo la silueta SVG fallback.</p><span class="ev">FE/scripts/merge-mewtwo-animations.mjs:16-24 + Glob **/*.glb (sin resultados)</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">Los thumbnails PNG tampoco existen: V49 actualiza <code>thumbnail_url</code> a <code>/assets/ptcgl/pets/thumbnails/*.png</code> pero ese directorio no existe.</p><span class="ev">BE/.../V49__fix_pet_catalog_asset_paths.sql:11-39</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">CosmeticsService es un sistema de mascotas paralelo y desconectado: maneja mascotas de trainer-card con GIFs de Pokémon Showdown y estado en localStorage, sin conexión a <code>pet_catalog</code> DB. Un jugador puede "equipar" mascota en la tarjeta independiente del sistema real.</p><span class="ev">FE/.../cosmetics.service.ts:38-41 + roaming-pet.ts:103-109</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext"><code>PetAcquisitionSource</code> solo tiene WEBHOOK y ADMIN; la constraint V37 no admite PURCHASE ni REDEEM. Las Fases 3 y 4 (canje de códigos y compra con monedas) no tienen implementación.</p><span class="ev">BE/.../enums/PetAcquisitionSource.java:4 + V37__create_pet_tables.sql:16-17</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">La tab CANJEAR (y EXPANSIONES) de la tienda muestra solo "Próximamente." sin endpoint ni lógica. No existe <code>POST /pets/redeem</code> ni tabla <code>pet_redeem_codes</code>.</p><span class="ev">FE/.../shop-page.html:77-87 + grep pet_redeem (sin resultados)</span></div></li>
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">La tab LOTES usa datos hardcodeados y los product-cards no tienen handler de compra — no descuenta monedas ni otorga mascotas. Es display-only.</p><span class="ev">FE/.../shop-page.ts:32-108 + shop-page.html:27-44</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">Fase 2 no implementada: PlayerEntity no tiene <code>external_user_id</code>, no hay migración que lo agregue, no existe <code>POST /integration/users</code>, y el webhook no incluye <code>externalUserId</code>.</p><span class="ev">grep externalUserId (sin resultados) + docs/MASCOTAS_3D_PLAN.md:94-101</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El plan menciona comprimir 5 GLB a ~4-6 MB con gltf-transform y generar thumbnails. <code>@gltf-transform/cli</code> está en package.json pero el pipeline nunca se ejecutó (los fuentes en <code>assets-source/pets/</code> tampoco existen).</p><span class="ev">FE/package.json:45 + merge-mewtwo-animations.mjs:9-14</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">El pet-viewer soporta animation-name y clips vía model-viewer, pero no puede probarse porque ningún GLB animado existe.</p><span class="ev">FE/.../pet-viewer.ts:64-99 + pet.model.ts:28</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">Mismatch <code>bulbasur</code> vs <code>Bulbasaur</code>: V49 apunta a <code>bulbasaur.glb</code> mientras el plan menciona <code>bulbasur.glb</code>. Como el archivo no existe en ningún caso, no se puede verificar.</p><span class="ev">docs/MASCOTAS_3D_PLAN.md:29 + V49__fix_pet_catalog_asset_paths.sql:10-12</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>shop-page.html:27-44 — product-card en tab LOTES sin (click), compra no hace nada</li>
+          <li>shop-page.html:77-87 — tabs CANJEAR y EXPANSIONES muestran "Próximamente." sin lógica</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- ERROR / SPLASH -->
+    <article class="fcard" id="f-error">
+      <div class="fhead">
+        <div><p class="ft">Páginas de error y splash</p><div class="fmini">/error · ** (404) · splash (huérfana)</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-LOW">1 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">Las páginas 404 (NotFoundPage) y 500 (ServerErrorPage) están registradas y el <code>serverErrorInterceptor</code> está wired globalmente — ambas alcanzables y funcionales. El problema crítico es SplashPage: implementación completa (ping warm-up, precarga del catálogo, redirección) pero NO está registrada en las rutas; la ruta <code>''</code> hace <code>redirectTo:'lobby'</code> en vez de montarla — código muerto.</p>
+        <div class="signals"><span class="chip warn">Alcanzable: <b>Splash huérfana</b></span><span class="chip">Backend real: <b>N/A</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">SplashPage está implementada (ping, precarga de cartas, animación de 1800ms) pero NUNCA se monta: la ruta <code>''</code> hace <code>redirectTo:'lobby'</code>. No hay ningún import de SplashPage fuera de su propia carpeta.</p><span class="ev">FE/src/app/app.routes.ts:17 + splash-page.ts:25</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">El botón "Reintentar" de ServerErrorPage tiene un bug lógico: siempre ejecuta <code>history.back()</code> porque <code>history.length &gt; 1</code> es siempre true, haciendo inalcanzable el branch de navegar a lobby.</p><span class="ev">FE/.../server-error-page.ts:146-152</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>splash-page.ts:1 — SplashPage completa nunca se ejecuta porque la ruta '' no la registra</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <!-- WIRING -->
+    <article class="fcard" id="f-wiring">
+      <div class="fhead">
+        <div><p class="ft">Cableado FE↔BE (cross-cutting)</p><div class="fmini">api.ts · core/services/* · controllers/*</div></div>
+        <div class="gcount"><span class="badge b-partial"><span class="dot"></span>Parcial</span> <span class="sev sev-HIGH">1 HIGH</span> <span class="sev sev-MED">2 MED</span> <span class="sev sev-LOW">3 LOW</span></div>
+      </div>
+      <div class="fbody">
+        <p class="fsummary">La mayor parte del cableado es funcional (auth OTP, decks, cards, dictionaries, battle-pass, pets, cosmetics vía PlayerService, player y game). Hay desconexiones concretas: <code>GET /auth/me</code> llamado en FE pero inexistente en BE; SupportedSetController y CardCertificationController sin consumidor FE; y BoosterShopService 100% localStorage sin BE.</p>
+        <div class="signals"><span class="chip good">Alcanzable: <b>Sí</b></span><span class="chip good">Backend real: <b>Sí</b></span><span class="chip warn">Persiste: <b>Parcial</b></span></div>
+        <ul class="gaps-list">
+          <li class="gap"><span class="sev sev-HIGH">HIGH</span><div><p class="gtext">BoosterShopService (tienda de sobres) es 100% localStorage sin persistencia en DB. Monedas, cartas obtenidas y créditos viven solo en localStorage; el BE no tiene controller de shop/booster. La sincronización solo ocurre cuando BattlePassService sobreescribe el balance local, pero las compras de sobres nunca persisten.</p><span class="ev">FE/.../booster-shop.service.ts:129-164 (sin http.*)</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext"><code>GET /auth/me</code> no existe en ningún controller BE (AuthController solo expone POST). El FE lo define en api.ts y AuthService.me() lo consume, pero me() nunca se invoca — función muerta + endpoint faltante.</p><span class="ev">FE/.../api.ts:13 + auth.service.ts:29 vs AuthController.java</span></div></li>
+          <li class="gap"><span class="sev sev-MED">MED</span><div><p class="gtext">FE CosmeticsService gestiona mascotas 100% en localStorage (catálogo estático, compras locales). El CosmeticsController real existe y es funcional, pero el FE lo bypasea. El wiring real solo ocurre vía PlayerService desde deck-customization-page.</p><span class="ev">FE/.../cosmetics.service.ts:66-109,184-200 + deck-customization-page.ts:85,299</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">SupportedSetController (<code>GET /sets/supported</code>) no tiene consumidor en el FE. El endpoint existe y devuelve datos reales, pero ningún service lo llama.</p><span class="ev">BE/.../SupportedSetController.java:25 vs FE (sin coincidencias)</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">CardCertificationController (<code>GET /certification/report</code>) no tiene consumidor FE. Endpoint de dev/QA sin UI (reconocido en su propio javadoc).</p><span class="ev">BE/.../CardCertificationController.java:35</span></div></li>
+          <li class="gap"><span class="sev sev-LOW">LOW</span><div><p class="gtext">WebhookController (<code>POST /api/webhooks/pet-acquired</code>) no tiene consumidor FE — es para un sitio externo. Intencional, pero es funcionalidad BE sin cobertura en el producto accesible.</p><span class="ev">BE/.../WebhookController.java:29</span></div></li>
+        </ul>
+        <div class="dead"><div class="dlabel">Acciones muertas</div><ul>
+          <li>auth.service.ts:28 — AuthService.me() definido pero nunca invocado</li>
+        </ul></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== WORKS + PRIORITIES ===================== -->
+<section id="conclusion">
+  <div class="wrap">
+    <h2 class="sec">05 — Cierre</h2>
+    <h3 class="sec-title">Lo que sí funciona y por dónde empezar</h3>
+
+    <div class="twocol" style="margin-bottom: 24px;">
+      <div class="panel good">
+        <h4>✅ Lo que SÍ está completo y bien</h4>
+        <ul>
+          <li><strong>Auth OTP</strong> end-to-end con sesiones persistidas en <code>user_sessions</code>.</li>
+          <li><strong>Deck Builder CRUD</strong> + validaciones + personalización de cosméticos (sí persiste vía PATCH).</li>
+          <li><strong>Pokédex</strong> con cartas reales de PostgreSQL y filtros desde diccionarios del BE.</li>
+          <li><strong>Battle Pass</strong> con 5 tablas reales, claims que persisten y quests diarias.</li>
+          <li><strong>Comunidad</strong> consume <code>GET /decks/public</code> real (solo le falta nav e interactividad).</li>
+          <li><strong>404 / 500</strong> correctamente wired con el interceptor global.</li>
+          <li><strong>Aprender a jugar</strong>: contenido estático completo (apropiado sin BE).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>🎯 Prioridad sugerida</h4>
+        <ol class="prio">
+          <li><b>Tienda</b> — la única MOCK pura y la más visible. Conectarla a un <code>BoosterController</code>/<code>CosmeticsController</code> real, o bajarle el cartel de "comprable".</li>
+          <li><b>Migrar progresión de localStorage a la DB</b> — XP/nivel, challenges, cosméticos equipados. Es la deuda que rompe el principio rector.</li>
+          <li><b>Páginas huérfanas</b> — meter Ranking/Comunidad al navbar (o sacarlas), y decidir qué hacer con Splash y <code>/auth/me</code>.</li>
+          <li><b>Mascotas</b> — subir los <code>.glb</code> o documentar que es un placeholder de demo.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <h2>El mensaje de fondo</h2>
+      <p>El TPI lo tenés aprobado: el núcleo (partida, deck builder, catálogo, auth) es sólido y real. Pero el metajuego que se construyó encima es <strong>mayormente humo de <code>localStorage</code></strong>. No está mal haber maquetado para mostrar visión — pero hay que <strong>saber qué es real y qué no</strong>, sobre todo si esto se defiende o se sigue desarrollando. Ahí está el valor de este informe.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mono">Auditoría generada el 2026-06-21 · 14 agentes en paralelo · 442 tool-uses · 72 hallazgos con evidencia archivo:línea.</p>
+    <p>Alcance: TODAS las subpáginas y funcionalidades del producto <strong>excepto la partida</strong> (motor de juego, tablero y match — auditados por separado en <code>docs/reaudit_2026-06-01.md</code>). Las referencias <code>archivo:línea</code> reflejan el estado de la rama <code>develop</code> al momento de la auditoría.</p>
+  </div>
+</footer>
+
+</body>
+</html>

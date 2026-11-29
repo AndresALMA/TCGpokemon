@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "xy1-1",
+      "setId": "xy1",
+      "name": "First",
+      "status": "BLOCKED",
+      "source": {
+        "sourcePrintingId": "xy1-1",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/xy1-1",
+        "imageUrl": "https://images.pokemontcg.io/xy1/1_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "First",
+        "authorityUrls": []
+      },
+      "mechanics": [],
+      "evidence": {
+        "textVerified": false,
+        "rulingVerified": false,
+        "currentRulesVerified": false,
+        "contractTests": [],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

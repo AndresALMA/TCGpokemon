@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lobby Preview — Pokémon TCG</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Arial Narrow', Arial, sans-serif;
+      background: #0d0f14; overflow: hidden; height: 100vh;
+    }
+
+    /* ══════════════════════════════════════════
+       ROOT
+    ══════════════════════════════════════════ */
+    .ptcg-screen {
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    /* ══════════════════════════════════════════
+       TOP NAV
+    ══════════════════════════════════════════ */
+    .top-nav {
+      display: flex; align-items: stretch;
+      height: 46px; background: #0e1016;
+      border-bottom: 1px solid #191d28;
+      padding: 0 16px 0 12px;
+      flex-shrink: 0; z-index: 20;
+    }
+    .nav-link {
+      display: flex; align-items: center;
+      padding: 0 13px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: #6a7a90;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap; cursor: pointer;
+      transition: color .15s;
+    }
+    .nav-link:hover { color: #b8c8dc; }
+    .nav-link.active { color: #facc15; border-bottom-color: #facc15; }
+    .nav-spacer { flex: 1; }
+    .nav-right { display: flex; align-items: center; gap: 7px; }
+
+    .curr-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11);
+      border-radius: 20px; padding: 2px 9px 2px 4px; height: 26px;
+    }
+    .ci { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ci-purple { background: radial-gradient(circle at 40% 35%, #c4b5fd, #7c3aed); }
+    .ci-coin img { width: 18px; height: 18px; object-fit: contain; }
+    .curr-pill span { font-size: 12px; font-weight: 800; color: #dde4f0; }
+
+    .avatar-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.11);
+      border-radius: 20px; height: 26px; padding: 2px 9px 2px 3px; cursor: pointer;
+    }
+    .av-img { width: 21px; height: 21px; border-radius: 50%; overflow: hidden; background: #1e2235; border: 1.5px solid #374558; }
+    .av-img img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-pill span { font-size: 12px; font-weight: 800; color: #dde4f0; }
+
+    .nav-dots { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px; cursor: pointer; margin-left: 2px; }
+    .nav-dots span { width: 3.5px; height: 3.5px; background: #576070; border-radius: 50%; }
+
+    /* ══════════════════════════════════════════
+       BODY
+    ══════════════════════════════════════════ */
+    .ptcg-body {
+      flex: 1; display: flex; overflow: hidden;
+      position: relative; min-height: 0;
+    }
+
+    /* ── LEFT HERO ── */
+    .left-col {
+      flex: 0 0 49%;
+      position: relative; z-index: 2;
+      overflow: visible;
+      background: transparent;
+    }
+
+    /* hero-wrap: bleeds 220px into right panel — more art overlap */
+    .hero-wrap {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      width: calc(100% + 220px);
+      z-index: 1;
+      -webkit-mask-image: linear-gradient(
+        110deg,
+        black 0%, black 44%,
+        rgba(0,0,0,.90) 52%, rgba(0,0,0,.58) 62%,
+        rgba(0,0,0,.20) 72%, transparent 80%
+      );
+      mask-image: linear-gradient(
+        110deg,
+        black 0%, black 44%,
+        rgba(0,0,0,.90) 52%, rgba(0,0,0,.58) 62%,
+        rgba(0,0,0,.20) 72%, transparent 80%
+      );
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 55% center;
+      display: block;
+    }
+
+    /*
+      hero-transition — PRIMARY hex overlay.
+      Mask uses a stepped oscillating gradient at ~104°: the rapid hi↔lo
+      opacity swings interact with the repeating hex tile rows so individual
+      cells appear to "step in" from the art side rather than fading uniformly.
+    */
+    .hero-transition {
+      position: absolute; top: 0; bottom: 0;
+      right: -220px;   /* 220 px into right panel */
+      width: 390px;    /* ~170 px left of edge, 220 px right */
+      z-index: 2;
+      pointer-events: none;
+      background-color: #14161e;
+      background-image: url('public/assets/ptcgl/ui_botones/hexbg_tile.png');
+      background-size: 68px auto;
+      background-repeat: repeat;
+      opacity: 0.92;
+
+      -webkit-mask-image: linear-gradient(
+        104deg,
+        transparent 0%,
+        transparent 10%,
+        rgba(0,0,0,.08) 13%, transparent 16%,
+        rgba(0,0,0,.16) 19%, rgba(0,0,0,.04) 22%,
+        rgba(0,0,0,.28) 25%, rgba(0,0,0,.08) 28%,
+        rgba(0,0,0,.40) 31%, rgba(0,0,0,.14) 34%,
+        rgba(0,0,0,.54) 37%, rgba(0,0,0,.22) 40%,
+        rgba(0,0,0,.68) 43%, rgba(0,0,0,.34) 46%,
+        rgba(0,0,0,.80) 49%, rgba(0,0,0,.50) 52%,
+        rgba(0,0,0,.90) 55%, rgba(0,0,0,.65) 58%,
+        rgba(0,0,0,.96) 61%, rgba(0,0,0,.80) 64%,
+        black 68%, black 100%
+      );
+      mask-image: linear-gradient(
+        104deg,
+        transparent 0%,
+        transparent 10%,
+        rgba(0,0,0,.08) 13%, transparent 16%,
+        rgba(0,0,0,.16) 19%, rgba(0,0,0,.04) 22%,
+        rgba(0,0,0,.28) 25%, rgba(0,0,0,.08) 28%,
+        rgba(0,0,0,.40) 31%, rgba(0,0,0,.14) 34%,
+        rgba(0,0,0,.54) 37%, rgba(0,0,0,.22) 40%,
+        rgba(0,0,0,.68) 43%, rgba(0,0,0,.34) 46%,
+        rgba(0,0,0,.80) 49%, rgba(0,0,0,.50) 52%,
+        rgba(0,0,0,.90) 55%, rgba(0,0,0,.65) 58%,
+        rgba(0,0,0,.96) 61%, rgba(0,0,0,.80) 64%,
+        black 68%, black 100%
+      );
+    }
+
+    /* Dark leading-edge shadow on the transition band */
+    .hero-transition::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0;
+      left: 0; width: 120px;
+      background: linear-gradient(to right,
+        rgba(0,0,0,.55) 0%,
+        rgba(5,15,50,.22) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /*
+      hero-hex-bridge — SECOND hex layer.
+      Tile offset by half a cell (34px 20px) + different mask angle (116°)
+      creates moiré-like interference with hero-transition so some hex cells
+      appear brighter/darker than neighbours — the organic "hex cluster" look.
+    */
+    .hero-hex-bridge {
+      position: absolute; top: 0; bottom: 0;
+      right: -200px;   /* 200 px into right panel */
+      width: 310px;    /* 110 px left of edge, 200 px right */
+      z-index: 3;
+      pointer-events: none;
+      background-color: #14161e;
+      background-image: url('public/assets/ptcgl/ui_botones/hexbg_tile.png');
+      background-size: 68px auto;
+      background-repeat: repeat;
+      background-position: 34px 20px;   /* half-tile offset → staggered grid */
+      opacity: 0.50;
+
+      -webkit-mask-image: linear-gradient(
+        116deg,
+        transparent 0%,
+        transparent 15%,
+        rgba(0,0,0,.12) 19%, transparent 23%,
+        rgba(0,0,0,.24) 27%, rgba(0,0,0,.05) 31%,
+        rgba(0,0,0,.40) 34%, rgba(0,0,0,.12) 37%,
+        rgba(0,0,0,.58) 41%, rgba(0,0,0,.24) 44%,
+        rgba(0,0,0,.74) 47%, rgba(0,0,0,.40) 50%,
+        rgba(0,0,0,.86) 54%, rgba(0,0,0,.58) 57%,
+        rgba(0,0,0,.94) 61%, rgba(0,0,0,.74) 64%,
+        black 68%, black 100%
+      );
+      mask-image: linear-gradient(
+        116deg,
+        transparent 0%,
+        transparent 15%,
+        rgba(0,0,0,.12) 19%, transparent 23%,
+        rgba(0,0,0,.24) 27%, rgba(0,0,0,.05) 31%,
+        rgba(0,0,0,.40) 34%, rgba(0,0,0,.12) 37%,
+        rgba(0,0,0,.58) 41%, rgba(0,0,0,.24) 44%,
+        rgba(0,0,0,.74) 47%, rgba(0,0,0,.40) 50%,
+        rgba(0,0,0,.86) 54%, rgba(0,0,0,.58) 57%,
+        rgba(0,0,0,.94) 61%, rgba(0,0,0,.74) 64%,
+        black 68%, black 100%
+      );
+    }
+
+    /*
+      hero-depth-line — crisp dark gradient shadow at the boundary.
+      Suggests the hero art layer sits physically above the right hex panel.
+      Starts at left-col edge, fades rightward into the right panel.
+    */
+    .hero-depth-line {
+      position: absolute; top: 0; bottom: 0;
+      right: -160px;   /* spans left-col edge → +160 px into right panel */
+      width: 160px;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(
+        to right,
+        rgba(0,5,18,.68) 0%,
+        rgba(0,5,18,.36) 28%,
+        rgba(0,5,18,.12) 58%,
+        transparent 100%
+      );
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right-col {
+      flex: 1; position: relative;
+      background-color: #14161e;
+      background-image: url('public/assets/ptcgl/ui_botones/hexbg_tile.png');
+      background-size: 68px auto; background-repeat: repeat;
+      display: flex; flex-direction: column; align-items: center;
+      overflow: hidden;
+      /* z-index 0: sits behind left-col (z-index 2) and hero-transition overlay */
+      z-index: 0;
+    }
+    .right-col::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(9,11,18,.50);
+      pointer-events: none; z-index: 0;
+    }
+    .right-col > * { position: relative; z-index: 1; }
+
+    /* ══════════════════════════════════════════
+       SECONDARY MODE TABS
+    ══════════════════════════════════════════ */
+    .mode-tabs {
+      width: 100%; height: 42px;
+      background: rgba(0,0,0,.40);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .mode-tab {
+      height: 100%; padding: 0 22px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em;
+      color: #4e6070; text-transform: uppercase; white-space: nowrap;
+      display: flex; align-items: center; cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color .15s;
+    }
+    .mode-tab:hover { color: #7a90a8; }
+    .mode-tab.active { color: #facc15; border-bottom-color: #facc15; }
+
+    /* ══════════════════════════════════════════
+       CAROUSEL SECTION
+    ══════════════════════════════════════════ */
+    .carousel-section {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      width: 100%; position: relative; padding: 8px 0 0;
+    }
+
+    /* Vertical highlight column behind center card */
+    .center-col-bg {
+      position: absolute; top: 0; bottom: 0;
+      left: 50%; transform: translateX(-50%);
+      width: 200px;
+      background: linear-gradient(180deg,
+        rgba(18,48,118,.38) 0%,
+        rgba(10,28,78,.22) 60%,
+        rgba(8,20,55,.10) 100%
+      );
+      z-index: 0; pointer-events: none;
+    }
+
+    /* ⓘ button */
+    .info-btn {
+      position: absolute; top: 10px; right: 18px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(200,215,235,.14); border: 1.5px solid rgba(200,215,235,.32);
+      color: #a0b4cc; font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 3;
+    }
+
+    /* Cards row */
+    .cards-row {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 5px;                                  /* tighter gap */
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── FORMAT CARD ── */
+    .format-card {
+      display: flex; flex-direction: column; align-items: center;
+      cursor: pointer;
+    }
+
+    /* Double-hex border trick: outer = border color, inner = body */
+    /* ── SIDE CARDS ── */
+    .format-card.side .card-frame {
+      width: 132px; height: 226px;
+      clip-path: polygon(50% 0%, 100% 11%, 100% 89%, 50% 100%, 0% 89%, 0% 11%);
+      background: #2e4070;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .format-card.side .card-body {
+      width: 124px; height: 218px;
+      clip-path: polygon(50% 0%, 100% 11%, 100% 89%, 50% 100%, 0% 89%, 0% 11%);
+      background: linear-gradient(180deg, #1c2c52 0%, #0d1830 100%);
+    }
+
+    /* ── CENTER CARD (selected) ── */
+    .format-card.center .card-frame {
+      width: 170px; height: 294px;
+      clip-path: polygon(50% 0%, 100% 11%, 100% 89%, 50% 100%, 0% 89%, 0% 11%);
+      background: #7dd3fc;                       /* bright cyan frame */
+      display: flex; align-items: center; justify-content: center;
+      filter:
+        drop-shadow(0 0 14px rgba(125,211,252,.70))
+        drop-shadow(0 0 32px rgba(96,180,250,.40))
+        drop-shadow(0 0 56px rgba(80,160,245,.20));
+    }
+    .format-card.center .card-body {
+      width: 162px; height: 286px;
+      clip-path: polygon(50% 0%, 100% 11%, 100% 89%, 50% 100%, 0% 89%, 0% 11%);
+      background: linear-gradient(180deg, #1e3270 0%, #0c1d48 50%, #07112e 100%);
+    }
+
+    /* ── Shared card-body ── */
+    .card-body {
+      position: relative; display: flex;
+      flex-direction: column; align-items: center; overflow: hidden;
+    }
+
+    /* Pokémon image */
+    .pokemon-img {
+      object-fit: contain; object-position: bottom center;
+      pointer-events: none; flex-shrink: 0;
+    }
+    .format-card.side .pokemon-img {
+      width: 118px; height: 175px; margin-top: 10px;
+    }
+    .format-card.center .pokemon-img {
+      width: 158px; height: 240px; margin-top: 8px;
+    }
+
+    /* Label inside card bottom */
+    .card-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 4px 6px 16px;
+      background: linear-gradient(0deg, rgba(4,8,22,.92) 0%, transparent 100%);
+      text-align: center;
+    }
+    .card-label span {
+      display: block;
+      font-size: 8px; font-weight: 900; letter-spacing: 0.07em;
+      color: #90a8c8; text-transform: uppercase; line-height: 1.35;
+    }
+    .format-card.center .card-label span {
+      font-size: 12px; font-weight: 900; letter-spacing: 0.13em;
+      color: #ffffff;
+    }
+
+    /* ══════════════════════════════════════════
+       JUGAR ROW
+    ══════════════════════════════════════════ */
+    .jugar-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px;                                 /* arrows farther from button */
+      width: 100%; padding: 0 16px 6px;
+      position: relative; z-index: 1;
+    }
+
+    .arrow-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(215,228,248,.13);
+      border: 2px solid rgba(215,228,248,.28);
+      color: #c8d8ec; font-size: 22px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; line-height: 1;
+      transition: background .15s;
+    }
+    .arrow-btn:hover { background: rgba(215,228,248,.22); }
+
+    /* ── JUGAR BUTTON ── */
+    .jugar-btn-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+    /* Outer glow ring */
+    .jugar-ring {
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      background: linear-gradient(180deg, #f5e070 0%, #c89010 50%, #f5e070 100%);
+      padding: 2.5px;
+      display: inline-flex;
+      filter:
+        drop-shadow(0 4px 18px rgba(210,160,15,.65))
+        drop-shadow(0 2px 6px rgba(0,0,0,.55));
+    }
+
+    .btn-jugar {
+      width: 360px; height: 54px;
+      position: relative; cursor: pointer;
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      background: linear-gradient(180deg,
+        #eec840 0%, #d4a318 25%,
+        #c09010 50%, #aa7a0a 75%, #8a5e06 100%
+      );
+      box-shadow:
+        inset 0 2px 0 rgba(255,240,150,.50),
+        inset 0 -2px 0 rgba(0,0,0,.30);
+      border: none; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transition: filter .15s, transform .1s;
+    }
+    .btn-jugar:hover { filter: brightness(1.10); transform: translateY(-1px); }
+    .btn-jugar:active { transform: translateY(1px); filter: brightness(.93); }
+
+    .btn-jugar-text {
+      font-size: 26px; font-weight: 900; letter-spacing: 0.15em;
+      color: #5a1010; font-style: italic;
+      font-family: 'Arial Black', 'Impact', 'Segoe UI Black', sans-serif;
+      text-shadow: 0 1px 0 rgba(255,230,120,.40), 0 -1px 0 rgba(0,0,0,.25);
+      position: relative; z-index: 1;
+    }
+
+    /* Shine sweep */
+    .btn-jugar::after {
+      content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,210,.24), transparent);
+      transform: skewX(-18deg);
+      animation: shine 4s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0%,100% { left: -80%; opacity: 0; }
+      18% { opacity: 1; }
+      55% { left: 130%; opacity: 0; }
+    }
+
+    /* Sparkle dots */
+    .jugar-sparkles {
+      position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; pointer-events: none;
+    }
+    .sparkle {
+      width: 5px; height: 5px; background: #fde68a;
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+      animation: twinkle 2.5s ease-in-out infinite;
+    }
+    .sparkle:nth-child(2) { animation-delay: .9s; width: 4px; height: 4px; }
+    .sparkle:nth-child(3) { animation-delay: 1.7s; }
+    @keyframes twinkle {
+      0%,100% { opacity: .25; transform: scale(.7); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ══════════════════════════════════════════
+       BOTTOM SECTION
+    ══════════════════════════════════════════ */
+    .bottom-section {
+      width: 100%; padding: 4px 12px 14px;
+      position: relative; flex-shrink: 0;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+
+    /* PERFIL + BARAJAS (centered) */
+    .shortcuts-main { display: flex; align-items: flex-end; gap: 16px; }
+
+    /* RECOGER + CARTADEX (absolute far right) */
+    .shortcuts-right {
+      position: absolute; right: 8px; bottom: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+
+    /* ── Hex Plate (white/red bordered, for Perfil, Barajas) ── */
+    .hex-plate { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; text-decoration: none; }
+    .hex-plate:hover .plate-inner { filter: brightness(1.07); }
+
+    /* Outer frame = border color (red/coral) */
+    .plate-frame {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: #c0282c;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .plate-frame.perfil-f { width: 116px; height: 112px; }
+    .plate-frame.barajas-f { width: 120px; height: 116px; }
+
+    /* Inner = plate content */
+    .plate-inner {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transition: filter .15s;
+    }
+    .plate-inner.perfil-i { width: 108px; height: 104px; background: #c8d4e8; }
+    .plate-inner.barajas-i { width: 112px; height: 108px; background: #d8e2f0; }
+
+    .plate-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .barajas-i img { object-fit: contain; }
+
+    /* Level badge */
+    .level-badge {
+      position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%);
+      width: 30px; height: 28px;
+      clip-path: polygon(50% 0%, 100% 26%, 100% 74%, 50% 100%, 0% 74%, 0% 26%);
+      background: linear-gradient(180deg, #d49412, #7c5206);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: #fde68a; z-index: 3;
+    }
+
+    .plate-label {
+      font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
+      color: #7890a8; text-transform: uppercase; text-align: center;
+    }
+    .plate-sub {
+      font-size: 8px; color: #50687a; letter-spacing: .02em;
+      text-align: center; max-width: 110px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ── CARTADEX (white/red hex plate, bottom-right) ── */
+    .cartadex-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; }
+    .cartadex-wrap:hover .cartadex-inner { filter: brightness(1.07); }
+    .cartadex-frame {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: #c0282c; width: 96px; height: 92px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .cartadex-inner {
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: #d0dcea; overflow: hidden;
+      width: 88px; height: 84px;
+      display: flex; align-items: center; justify-content: center;
+      transition: filter .15s;
+    }
+    .cartadex-inner img { width: 64%; height: 64%; object-fit: contain; }
+    .notif-dot {
+      position: absolute; top: 10px; right: 9px;
+      width: 15px; height: 15px; border-radius: 50%;
+      background: #dc2626; color: #fff;
+      font-size: 8px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid #0d0f14; z-index: 4;
+    }
+
+    /* ── RECOGER (large cyan hex, far right upper) ── */
+    .recoger-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+    .recoger-hex {
+      width: 100px; height: 96px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: linear-gradient(155deg, #44ecff 0%, #0bbcd8 55%, #0890a8 100%);
+      box-shadow:
+        0 0 22px rgba(40,230,255,.55),
+        0 0 50px rgba(20,200,240,.25);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; transition: filter .15s;
+    }
+    .recoger-hex:hover { filter: brightness(1.10); }
+    .recoger-hex img { width: 38px; height: 38px; object-fit: contain; }
+    .recoger-hex .r-text {
+      font-size: 8px; font-weight: 900; letter-spacing: .10em;
+      color: #012830; text-transform: uppercase;
+    }
+    .recoger-wrap .plate-label { color: #2cd0e8; }
+  </style>
+</head>
+<body>
+<div class="ptcg-screen">
+
+  <!-- ══════ TOP NAV ══════ -->
+  <nav class="top-nav">
+    <a class="nav-link active">INICIO</a>
+    <a class="nav-link">BARAJAS</a>
+    <a class="nav-link">PERFIL</a>
+    <a class="nav-link">TIENDA</a>
+    <a class="nav-link">PASE DE COMBATE</a>
+    <a class="nav-link">CARTADEX</a>
+    <div class="nav-spacer"></div>
+    <div class="nav-right">
+      <div class="curr-pill">
+        <div class="ci ci-purple"></div>
+        <span>500</span>
+      </div>
+      <div class="curr-pill">
+        <div class="ci ci-coin">
+          <img src="public/assets/ptcgl/recursos_base/CurrencyIcon_sc.png" alt=""/>
+        </div>
+        <span>895</span>
+      </div>
+      <div class="avatar-pill">
+        <div class="av-img">
+          <img src="public/assets/ptcgl/avatares/thumbnails/avatar/avatar_m_001-001-t.png" alt=""/>
+        </div>
+        <span>10</span>
+      </div>
+      <div class="nav-dots"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- ══════ BODY ══════ -->
+  <div class="ptcg-body">
+
+    <!-- LEFT: Hero art — bleeds into right panel via mask fade + hex transition overlay -->
+    <div class="left-col">
+      <!-- Hero image: 160px bleed, angled mask fade on the right edge -->
+      <div class="hero-wrap">
+        <img
+          src="public/assets/ptcgl/menu_principal/sprites/splashScreen_L.png"
+          alt="" class="hero-img"
+        />
+      </div>
+      <!-- Primary stepped hex overlay: hex cells step into view at boundary -->
+      <div class="hero-transition"></div>
+      <!-- Second hex layer at different angle/offset: interference = organic hex cluster -->
+      <div class="hero-hex-bridge"></div>
+      <!-- Crisp boundary shadow: art "sits above" the right panel -->
+      <div class="hero-depth-line"></div>
+    </div>
+
+    <!-- RIGHT: Lobby panel -->
+    <aside class="right-col">
+
+      <!-- Secondary mode tabs -->
+      <div class="mode-tabs">
+        <div class="mode-tab">COMPETITIVO</div>
+        <div class="mode-tab active">INFORMAL</div>
+        <div class="mode-tab">APRENDER</div>
+        <div class="mode-tab">COMBINA Y COMBATE</div>
+      </div>
+
+      <!-- Carousel -->
+      <div class="carousel-section">
+
+        <!-- vertical highlight panel behind center card -->
+        <div class="center-col-bg"></div>
+
+        <!-- ⓘ info button -->
+        <button class="info-btn">ⓘ</button>
+
+        <!-- 3 format cards -->
+        <div class="cards-row">
+
+          <!-- Card 1: Buscar rival (Squirtle) -->
+          <div class="format-card side">
+            <div class="card-frame">
+              <div class="card-body">
+                <img
+                  src="public/assets/ptcgl/cosmeticos/monedas/CN_Squirtle_TCGL-sc.png"
+                  alt="Buscar rival" class="pokemon-img"
+                />
+                <div class="card-label"><span>BUSCAR RIVAL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Sala privada (Charizard) — SELECTED -->
+          <div class="format-card center">
+            <div class="card-frame">
+              <div class="card-body">
+                <img
+                  src="public/assets/ptcgl/iconos/ligas/rankIcon_Image_Charizard.png"
+                  alt="Sala privada" class="pokemon-img"
+                />
+                <div class="card-label"><span>SALA PRIVADA</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Con código (Eevee) -->
+          <div class="format-card side">
+            <div class="card-frame">
+              <div class="card-body">
+                <img
+                  src="public/assets/ptcgl/menu_principal/sprites/UI_BnB_img_Popup_Eevee.png"
+                  alt="Código" class="pokemon-img"
+                />
+                <div class="card-label"><span>CON CÓDIGO</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.cards-row -->
+
+        <!-- JUGAR row -->
+        <div class="jugar-row">
+          <button class="arrow-btn">&#8249;</button>
+
+          <div class="jugar-btn-wrap">
+            <div class="jugar-ring">
+              <button class="btn-jugar">
+                <span class="btn-jugar-text">JUGAR</span>
+              </button>
+            </div>
+            <div class="jugar-sparkles">
+              <div class="sparkle"></div>
+              <div class="sparkle"></div>
+              <div class="sparkle"></div>
+            </div>
+          </div>
+
+          <button class="arrow-btn">&#8250;</button>
+        </div>
+
+      </div><!-- /.carousel-section -->
+
+      <!-- Bottom shortcuts -->
+      <div class="bottom-section">
+
+        <!-- PERFIL + BARAJAS -->
+        <div class="shortcuts-main">
+
+          <!-- PERFIL -->
+          <a class="hex-plate" href="#">
+            <div style="position:relative">
+              <div class="plate-frame perfil-f">
+                <div class="plate-inner perfil-i">
+                  <img src="public/assets/ptcgl/avatares/thumbnails/avatar/avatar_m_001-001-t.png" alt="Perfil"/>
+                </div>
+              </div>
+              <div class="level-badge">5</div>
+            </div>
+            <span class="plate-label">PERFIL</span>
+          </a>
+
+          <!-- BARAJAS -->
+          <a class="hex-plate" href="#">
+            <div class="plate-frame barajas-f">
+              <div class="plate-inner barajas-i">
+                <img src="public/assets/ptcgl/cosmeticos/cajas/DB_CharizardXMega_ME2_ETB-t.png" alt="Barajas"/>
+              </div>
+            </div>
+            <span class="plate-label">BARAJAS</span>
+            <span class="plate-sub">Zoroark ex de N</span>
+          </a>
+
+        </div>
+
+        <!-- RECOGER + CARTADEX (far right) -->
+        <div class="shortcuts-right">
+
+          <!-- RECOGER (higher, larger, better icon) -->
+          <div class="recoger-wrap">
+            <div class="recoger-hex">
+              <!-- UI_BnB_icn_RewardsChest_Purple.png — reward chest icon -->
+              <img
+                src="public/assets/ptcgl/menu_principal/sprites/UI_BnB_icn_RewardsChest_Purple.png"
+                alt="Recoger"
+              />
+              <span class="r-text">RECOGER</span>
+            </div>
+            <span class="plate-label" style="color:#2cd0e8">RECOGER</span>
+          </div>
+
+          <!-- CARTADEX (white/red plate, lower) -->
+          <a class="cartadex-wrap" href="#">
+            <div style="position:relative">
+              <div class="cartadex-frame">
+                <div class="cartadex-inner">
+                  <img src="public/assets/ptcgl/menu_principal/sprites/UI_Icon_CardDex_Pokeball.png" alt="Cartadex"/>
+                </div>
+              </div>
+              <div class="notif-dot">4</div>
+            </div>
+            <span class="plate-label">CARTADEX</span>
+          </a>
+
+        </div>
+
+      </div><!-- /.bottom-section -->
+
+    </aside>
+  </div>
+</div>
+</body>
+</html>

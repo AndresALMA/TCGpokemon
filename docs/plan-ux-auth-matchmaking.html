@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan UX — Auth & Matchmaking | Pokémon TCG TPI</title>
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --surface: #111318;
+    --card: #161920;
+    --border: #1e2230;
+    --accent: #818cf8;
+    --accent2: #c084fc;
+    --green: #22d3a0;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #94a3b8;
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 40px 24px 80px;
+  }
+  a { color: var(--accent); }
+
+  /* ── Layout ── */
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section { margin-bottom: 60px; }
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 28px; font-weight: 700; color: white; margin-bottom: 4px; }
+  h2 { font-size: 18px; font-weight: 600; color: white; margin-bottom: 16px; }
+  h3 { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { color: var(--dim); margin-bottom: 8px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ── Pill badges ── */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .badge-now { background: rgba(248,113,113,.15); color: var(--red); border: 1px solid rgba(248,113,113,.3); }
+  .badge-new { background: rgba(129,140,248,.15); color: var(--accent); border: 1px solid rgba(129,140,248,.3); }
+  .badge-opt { background: rgba(34,211,160,.15); color: var(--green); border: 1px solid rgba(34,211,160,.3); }
+  .badge-req { background: rgba(251,191,36,.15); color: var(--yellow); border: 1px solid rgba(251,191,36,.3); }
+
+  /* ── Divider ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── Flow diagram ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .flow-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    position: relative;
+  }
+  .flow-node.screen { border-color: var(--accent); color: var(--accent); }
+  .flow-node.action { border-color: var(--border); color: var(--dim); font-weight: 400; font-size: 11px; background: transparent; }
+  .flow-node.endpoint { border-color: var(--green); color: var(--green); }
+  .flow-node.decision { border-color: var(--yellow); color: var(--yellow); border-radius: 0; transform: rotate(0deg); }
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+  .flow-branch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .flow-branch-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .branch-label {
+    font-size: 10px;
+    color: var(--muted);
+    padding: 0 4px;
+  }
+
+  /* ── Mockup screens ── */
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .mockup {
+    background: #0d0f16;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 12px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mockup::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .mockup-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: center;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .mock-title { text-align: center; font-size: 13px; font-weight: 700; color: white; }
+  .mock-sub { text-align: center; font-size: 10px; color: var(--muted); }
+  .mock-field {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mock-field.focused { border-color: var(--accent); color: var(--dim); }
+  .mock-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+  }
+  .mock-btn.secondary {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: var(--dim);
+  }
+  .mock-btn.danger {
+    background: rgba(248,113,113,.15);
+    border: 1px solid rgba(248,113,113,.3);
+    color: var(--red);
+  }
+  .mock-link { text-align: center; font-size: 10px; color: var(--muted); }
+  .mock-otp {
+    display: flex; gap: 6px; justify-content: center;
+  }
+  .mock-otp-box {
+    width: 28px; height: 36px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white;
+  }
+  .mock-otp-box.filled { border-color: var(--accent); }
+  .mock-divider { border-top: 1px solid var(--border); margin: 2px 0; }
+  .mock-timer { text-align: center; font-size: 10px; color: var(--yellow); }
+  .mock-waiting {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 8px 0;
+  }
+  .mock-spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(129,140,248,.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mock-code {
+    background: rgba(129,140,248,.1);
+    border: 1px dashed rgba(129,140,248,.4);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    font-family: monospace;
+  }
+  .mock-vs {
+    display: flex; align-items: center; gap: 8px;
+    justify-content: center;
+  }
+  .mock-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: rgba(129,140,248,.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .mock-avatar.empty {
+    border: 2px dashed var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 20px;
+  }
+  .mock-vs-text { font-size: 10px; font-weight: 800; color: var(--muted); }
+  .mock-countdown {
+    font-size: 48px; font-weight: 900; color: var(--accent);
+    text-align: center;
+    text-shadow: 0 0 20px rgba(129,140,248,.5);
+  }
+
+  /* ── Issues list ── */
+  .issue-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .issue-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .issue-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .issue-text { font-size: 13px; color: var(--dim); }
+  .issue-text strong { color: white; }
+
+  /* ── Tech table ── */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--dim); vertical-align: top; }
+  td:first-child { color: white; font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── Questions ── */
+  .q-list { display: flex; flex-direction: column; gap: 12px; }
+  .q-item {
+    background: var(--surface);
+    border: 1px solid rgba(251,191,36,.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .q-num { font-size: 10px; color: var(--yellow); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .q-text { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+  .q-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .q-opt {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    color: var(--dim);
+    cursor: pointer;
+  }
+  .q-opt:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Top status bar ── */
+  .status-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(251,191,36,.05);
+    border: 1px solid rgba(251,191,36,.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 32px;
+  }
+  .status-bar-icon { font-size: 16px; }
+  .status-bar-text { font-size: 12px; color: var(--yellow); }
+
+  /* ── Annotation ── */
+  .note {
+    background: rgba(129,140,248,.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 12px;
+  }
+  .note strong { color: var(--accent); }
+
+  /* ── Phase tag ── */
+  .phase-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(34,211,160,.1);
+    color: var(--green);
+    border: 1px solid rgba(34,211,160,.3);
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+  <div class="section">
+    <div class="section-title">Plan UX · Pokémon TCG TPI · 2026-06-13</div>
+    <h1>Auth & Matchmaking — Rediseño</h1>
+    <p style="color:var(--dim);margin-top:6px;">
+      High-level end-to-end design para el flujo de login/registro y la conexión entre jugadores.<br>
+      Este doc es el punto de entrada para discutir antes de implementar.
+    </p>
+
+    <div class="status-bar" style="margin-top:24px;">
+      <span class="status-bar-icon">⚠️</span>
+      <span class="status-bar-text">
+        <strong>Estado actual:</strong> Auth funciona pero dice "revisá la consola del servidor". Matchmaking va directo al juego sin sala de espera — el creador llega a /game/:id solo sin oponente.
+      </span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ PARTE 1: DIAGNÓSTICO ═══════════════════════════ -->
+  <div class="section">
+    <h2>1 · Problemas actuales</h2>
+    <ul class="issue-list">
+      <li class="issue-item">
+        <span class="issue-icon">🔴</span>
+        <span class="issue-text"><strong>OTP "revisá la consola del servidor"</strong> — El flujo de OTP existe pero el email real no llega: el código aparece en logs del backend. Para producción y demostración esto es inaceptable.</span>
+      </li>
+      <li class="issue-item">
+        <span class="issue-icon">🔴</span>
+        <span class="issue-text"><strong>Sin sala de espera</strong> — Al crear una partida, el jugador 1 aterriza en /game/:id completamente solo. No hay estado "esperando oponente". El juego explota o queda en blanco.</span>
+      </li>
+      <li class="issue-item">
+        <span class="issue-icon">🟡</span>
+        <span class="issue-text"><strong>Lobby crudo</strong> — Las salas disponibles muestran UUIDs crudos y "Host #123" con IDs numéricos. No hay username, no hay refresh automático, no hay feedback visual.</span>
+      </li>
+      <li class="issue-item">
+        <span class="issue-icon">🟡</span>
+        <span class="issue-text"><strong>Login y registro separados</strong> — El usuario nuevo no sabe que tiene que ir a /register primero. El error "No existe un jugador con ese email" es poco amigable.</span>
+      </li>
+      <li class="issue-item">
+        <span class="issue-icon">🟡</span>
+        <span class="issue-text"><strong>OTP input básico</strong> — Un solo campo de texto para 6 dígitos. Las apps modernas usan 6 cajas individuales con auto-avance + countdown de reenvío.</span>
+      </li>
+      <li class="issue-item">
+        <span class="issue-icon">⚪</span>
+        <span class="issue-text"><strong>Sin flujo "invitar amigo"</strong> — No hay forma de jugar contra alguien específico sin que el otro tenga que buscar el UUID en la lista pública.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════ PARTE 2: AUTH ═══════════════════════════ -->
+  <div class="section">
+    <h2>2 · Nuevo flujo de autenticación</h2>
+    <p>Un solo punto de entrada ("email first") que detecta si la cuenta existe. Sin bifurcación login/registro manual.</p>
+
+    <div style="margin: 20px 0;">
+      <h3>Flujo completo</h3>
+      <div class="flow">
+        <div class="flow-node screen">① Email</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node action">POST /auth/check-email</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node decision">¿Existe?</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-branch">
+          <div class="flow-branch-row">
+            <span class="branch-label" style="color:var(--green);">Sí →</span>
+            <div class="flow-node action">Envía OTP</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node screen">③ Verificar OTP</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node endpoint">Lobby</div>
+          </div>
+          <div class="flow-branch-row">
+            <span class="branch-label" style="color:var(--accent);">No →</span>
+            <div class="flow-node screen">② Elegir usuario</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node action">Crea cuenta + OTP</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node screen">③ Verificar OTP</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node endpoint">Lobby</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Decisión abierta A:</strong> ¿Implementamos envío de email real (SMTP/SendGrid) o mantenemos el OTP en consola para el TPI? Ver sección 5 — Preguntas.
+    </div>
+
+    <div class="mockup-grid" style="margin-top:20px;">
+
+      <!-- PANTALLA 1: EMAIL -->
+      <div class="mockup">
+        <div class="mockup-label">① Pantalla email (única entrada)</div>
+        <div class="mock-icon">✉️</div>
+        <div class="mock-title">Pokémon TCG</div>
+        <div class="mock-sub">Ingresá tu email para continuar</div>
+        <div class="mock-field focused">tu@email.com</div>
+        <div class="mock-btn">Continuar →</div>
+        <div class="mock-divider"></div>
+        <div class="mock-sub" style="font-size:10px;">Sin contraseña · Acceso por código</div>
+      </div>
+
+      <!-- PANTALLA 1b: USUARIO NUEVO -->
+      <div class="mockup">
+        <div class="mockup-label">② Sólo si email nuevo</div>
+        <div class="mock-icon">👤</div>
+        <div class="mock-title">Crear cuenta</div>
+        <div class="mock-sub">Email: ash@trainer.com</div>
+        <div class="mock-divider"></div>
+        <div class="mock-field focused">Nombre de entrenador</div>
+        <div class="mock-sub">Mín. 3 chars · sin espacios</div>
+        <div class="mock-btn">Crear cuenta →</div>
+        <div class="mock-link">← Cambiar email</div>
+      </div>
+
+      <!-- PANTALLA 2: OTP -->
+      <div class="mockup">
+        <div class="mockup-label">③ Verificar OTP</div>
+        <div class="mock-icon">🔐</div>
+        <div class="mock-title">Código enviado</div>
+        <div class="mock-sub">ash@trainer.com</div>
+        <div class="mock-otp">
+          <div class="mock-otp-box filled">4</div>
+          <div class="mock-otp-box filled">2</div>
+          <div class="mock-otp-box filled">7</div>
+          <div class="mock-otp-box" style="border-color:var(--accent);"></div>
+          <div class="mock-otp-box">_</div>
+          <div class="mock-otp-box">_</div>
+        </div>
+        <div class="mock-timer">⏱ Reenviar en 28s</div>
+        <div class="mock-btn" style="opacity:.4;">Verificar</div>
+        <div class="mock-link">← Cambiar email</div>
+      </div>
+
+      <!-- PANTALLA 3: BIENVENIDA -->
+      <div class="mockup">
+        <div class="mockup-label">④ Bienvenida (primer login)</div>
+        <div class="mock-icon" style="font-size:24px;">🎉</div>
+        <div class="mock-title">¡Hola, Ash!</div>
+        <div class="mock-sub">Tu cuenta está lista</div>
+        <div class="mock-divider"></div>
+        <div class="mock-sub" style="font-size:11px;text-align:left;">
+          ✓ Cuenta creada<br>
+          ✓ Email verificado<br>
+          ✓ Mazo inicial generado
+        </div>
+        <div class="mock-btn">¡Empezar a jugar!</div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:16px;">
+      <strong>Qué cambia en código:</strong> El endpoint <code>POST /auth/check-email</code> es nuevo en BE.
+      En FE, las pantallas Login y Register se fusionan en una sola página con estado de máquina (EMAIL → USERNAME? → OTP → DONE).
+      La página de verify se refactoriza con 6 inputs individuales + countdown.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ PARTE 3: MATCHMAKING ═══════════════════════════ -->
+  <div class="section">
+    <h2>3 · Nuevo flujo de matchmaking</h2>
+    <p>El lobby actual tiene el botón JUGAR que crea una partida y te manda solo a /game/:id. Lo reemplazamos con un flujo de 2 modos + sala de espera.</p>
+
+    <div style="margin: 20px 0;">
+      <h3>Flujo completo — desde JUGAR hasta Game</h3>
+      <div class="flow">
+        <div class="flow-node screen">Lobby</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node action">Click JUGAR</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node screen">Modal: ¿Cómo jugar?</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-branch">
+          <div class="flow-branch-row">
+            <span class="branch-label" style="color:var(--accent);">Buscar rival →</span>
+            <div class="flow-node screen">Sala espera (auto)</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node action">WS: rival encontrado</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node screen">Countdown 3-2-1</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node endpoint">Game</div>
+          </div>
+          <div class="flow-branch-row" style="margin-top:4px;">
+            <span class="branch-label" style="color:var(--green);">Sala privada →</span>
+            <div class="flow-node screen">Sala espera + código</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node action">Amigo entra código</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node screen">Countdown 3-2-1</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node endpoint">Game</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Decisión abierta B:</strong> ¿El auto-match usa la lista pública actual (el primero que se une) o implementamos una cola de matchmaking real? Ver sección 5 — Preguntas.
+    </div>
+
+    <div class="mockup-grid" style="margin-top:20px;">
+
+      <!-- MODAL ¿CÓMO JUGAR? -->
+      <div class="mockup">
+        <div class="mockup-label">Modal: ¿Cómo jugar?</div>
+        <div class="mock-title" style="font-size:12px;">Elegí un modo</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.3);border-radius:8px;padding:10px;">
+            <div style="font-size:12px;font-weight:700;color:var(--accent);">🎮 Buscar rival</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">Emparejamiento automático</div>
+          </div>
+          <div style="background:rgba(34,211,160,.06);border:1px solid rgba(34,211,160,.25);border-radius:8px;padding:10px;">
+            <div style="font-size:12px;font-weight:700;color:var(--green);">🔑 Sala privada</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">Jugá contra un amigo</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px dashed var(--border);border-radius:8px;padding:8px;">
+            <div style="font-size:11px;color:var(--muted);text-align:center;">Unirse con código</div>
+            <div class="mock-field" style="margin-top:6px;font-family:monospace;text-align:center;">DRAG__</div>
+          </div>
+        </div>
+        <div class="mock-btn secondary" style="margin-top:auto;">Cancelar</div>
+      </div>
+
+      <!-- SALA ESPERA AUTO-MATCH -->
+      <div class="mockup">
+        <div class="mockup-label">Sala espera — auto-match</div>
+        <div class="mock-waiting">
+          <div class="mock-spinner"></div>
+          <div style="font-size:12px;font-weight:700;color:white;">Buscando rival…</div>
+          <div style="font-size:10px;color:var(--muted);">0:23 esperando</div>
+        </div>
+        <div class="mock-vs">
+          <div>
+            <div class="mock-avatar">🧑</div>
+            <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:4px;">Ash</div>
+          </div>
+          <div class="mock-vs-text">VS</div>
+          <div>
+            <div class="mock-avatar empty">?</div>
+            <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:4px;">Esperando…</div>
+          </div>
+        </div>
+        <div class="mock-btn danger" style="margin-top:auto;">Cancelar búsqueda</div>
+      </div>
+
+      <!-- SALA ESPERA PRIVADA -->
+      <div class="mockup">
+        <div class="mockup-label">Sala espera — privada</div>
+        <div style="font-size:11px;color:var(--muted);text-align:center;">Compartí este código:</div>
+        <div class="mock-code">DRAG47</div>
+        <div style="font-size:10px;color:var(--muted);text-align:center;">📋 Copiar código</div>
+        <div class="mock-vs" style="margin-top:8px;">
+          <div>
+            <div class="mock-avatar">🧑</div>
+            <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:4px;">Ash (tú)</div>
+          </div>
+          <div class="mock-vs-text">VS</div>
+          <div>
+            <div class="mock-avatar empty">?</div>
+            <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:4px;">Esperando…</div>
+          </div>
+        </div>
+        <div class="mock-btn danger" style="margin-top:auto;">Cancelar sala</div>
+      </div>
+
+      <!-- RIVAL ENCONTRADO / COUNTDOWN -->
+      <div class="mockup">
+        <div class="mockup-label">¡Rival encontrado! → Countdown</div>
+        <div style="font-size:11px;color:var(--green);text-align:center;font-weight:700;">¡RIVAL ENCONTRADO!</div>
+        <div class="mock-vs" style="margin-top:4px;">
+          <div>
+            <div class="mock-avatar">🧑</div>
+            <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:4px;">Ash</div>
+          </div>
+          <div class="mock-vs-text">VS</div>
+          <div>
+            <div class="mock-avatar" style="border-color:var(--accent2);">🧑</div>
+            <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:4px;">Gary</div>
+          </div>
+        </div>
+        <div class="mock-countdown">3</div>
+        <div style="font-size:10px;color:var(--muted);text-align:center;">La partida comienza en…</div>
+        <div style="height:4px;background:rgba(129,140,248,.15);border-radius:2px;margin-top:8px;">
+          <div style="height:100%;width:66%;background:var(--accent);border-radius:2px;"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note" style="margin-top:16px;">
+      <strong>Lobby mejorado:</strong> La lista de salas actuales también se limpia: mostrar username del host, mazo usado, tiempo de espera. Sin UUIDs crudos. Refresh automático cada 5s vía polling o WS.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ PARTE 4: TECH BREAKDOWN ═══════════════════════════ -->
+  <div class="section">
+    <h2>4 · Qué cambia en código</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Cambio</th>
+            <th>Complejidad</th>
+            <th>Requerido / Opcional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BE: <code>AuthController</code></td>
+            <td>Nuevo endpoint <code>POST /auth/check-email</code> → devuelve si existe o no</td>
+            <td>🟢 Bajo</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>FE: Auth pages</td>
+            <td>Fusionar Login + Register en una sola página con máquina de estados (EMAIL → USERNAME? → OTP)</td>
+            <td>🟡 Medio</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>FE: OTP input</td>
+            <td>6 inputs individuales con auto-avance + countdown de reenvío (30s)</td>
+            <td>🟢 Bajo</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>BE: <code>GameController</code></td>
+            <td>Nuevo endpoint <code>POST /games/join-by-code</code> + campo <code>roomCode</code> en Game</td>
+            <td>🟡 Medio</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>FE: Lobby → Modal</td>
+            <td>Reemplazar botón JUGAR directo por modal de modo de juego</td>
+            <td>🟢 Bajo</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>FE: Nueva página "Sala de espera"</td>
+            <td>Página /lobby/waiting/:gameId con polling/WS, VS display, countdown</td>
+            <td>🟡 Medio</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>BE: WS — notificar P1 cuando P2 se une</td>
+            <td>Evento WS <code>GAME_READY</code> al host cuando el oponente entra</td>
+            <td>🟡 Medio</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>FE: Lobby lista de salas</td>
+            <td>Mostrar username del host, deck name, tiempo de espera. Refresh auto cada 5s</td>
+            <td>🟢 Bajo</td>
+            <td><span class="badge badge-req">Requerido</span></td>
+          </tr>
+          <tr>
+            <td>BE: Email real (SMTP)</td>
+            <td>Configurar Spring Mail con SendGrid/Mailtrap para enviar OTP reales</td>
+            <td>🟡 Medio</td>
+            <td><span class="badge badge-opt">Opcional (demo)</span></td>
+          </tr>
+          <tr>
+            <td>BE: Cola de matchmaking</td>
+            <td>Endpoint <code>POST /games/queue</code> + lógica de pairing automático</td>
+            <td>🔴 Alto</td>
+            <td><span class="badge badge-opt">Opcional (MVP: auto-join 1ª sala)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:16px;">
+      <strong>MVP mínimo</strong> para tener un flujo profesional funcional:
+      las 8 filas marcadas como "Requerido". El email real y la cola formal son nice-to-have.
+      El auto-match simplificado puede ser: si hay una sala WAITING, unirse automáticamente; si no, crear una.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ PARTE 5: PREGUNTAS ═══════════════════════════ -->
+  <div class="section">
+    <h2>5 · Preguntas abiertas (QUESTIONATY)</h2>
+    <p style="margin-bottom:16px;">Necesito tu decisión en estos puntos antes de escribir una sola línea de código:</p>
+    <div class="q-list">
+
+      <div class="q-item">
+        <div class="q-num">Pregunta A — OTP delivery</div>
+        <div class="q-text">¿Queremos que el OTP llegue por email real, o para el TPI alcanza con que aparezca en la consola del servidor (como ahora)?</div>
+        <div class="q-options">
+          <span class="q-opt">A1: Consola del servidor (gratis, cero config)</span>
+          <span class="q-opt">A2: Mailtrap (free, email fake para dev)</span>
+          <span class="q-opt">A3: SendGrid/SES (email real en producción)</span>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">Pregunta B — Auth UX: entrada unificada</div>
+        <div class="q-text">¿Fusionamos Login + Register en una sola pantalla "email first" (detecta si existe) o mantenemos dos páginas pero las mejoramos estéticamente?</div>
+        <div class="q-options">
+          <span class="q-opt">B1: Fusionar en una sola (más pro, un paso más de BE)</span>
+          <span class="q-opt">B2: Mantener dos páginas, solo mejorar UX/OTP input</span>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">Pregunta C — Auto-match: ¿cola real o simple?</div>
+        <div class="q-text">El modo "Buscar rival" puede ser simple (se une a la primera sala disponible o crea una) o una cola de matchmaking real con lógica de ELO/rango.</div>
+        <div class="q-options">
+          <span class="q-opt">C1: Simple — unirse a sala disponible o crear (rápido)</span>
+          <span class="q-opt">C2: Cola real con endpoint de queue + WS pairing (más complejo)</span>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">Pregunta D — Sala privada: ¿código de sala?</div>
+        <div class="q-text">Para que dos amigos puedan jugar, ¿implementamos un roomCode de 5-6 letras que el host ve y comparte, o preferís que simplemente el host comparta el link /lobby?joinCode=XYZ?</div>
+        <div class="q-options">
+          <span class="q-opt">D1: Código de sala visible (ej: DRAG47)</span>
+          <span class="q-opt">D2: Link compartible (/join?code=DRAG47)</span>
+          <span class="q-opt">D3: Ambos (código + link)</span>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">Pregunta E — Scope de esta iteración</div>
+        <div class="q-text">¿Atacamos auth Y matchmaking en el mismo branch/PR, o primero auth y después matchmaking por separado?</div>
+        <div class="q-options">
+          <span class="q-opt">E1: Todo junto (un PR grande)</span>
+          <span class="q-opt">E2: Auth primero, matchmaking después (dos PRs)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <hr>
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-size:11px;color:var(--muted);">Plan generado 2026-06-13 · Pokémon TCG TPI 2w1-04</span>
+    <span style="font-size:11px;color:var(--muted);">Iterá sobre este doc antes de implementar</span>
+  </div>
+
+</div>
+</body>
+</html>

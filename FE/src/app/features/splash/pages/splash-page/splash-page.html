@@ -1,0 +1,35 @@
+<div class="splash-screen">
+  <div class="splash-art">
+    <img
+      src="/ptcgl/menu_principal/sprites/splashScreen_L.png"
+      alt=""
+      class="splash-bg"
+    />
+    <div class="splash-overlay"></div>
+    <div class="splash-card-showcase">
+      <img
+        src="/img/splash/terapagos-ex.png"
+        alt="Carta de Terapagos ex"
+        class="splash-hero-card"
+      />
+    </div>
+  </div>
+
+  <div class="splash-content">
+    <img
+      src="/ptcgl/menu_principal/sprites/pokemon_tcg_live_logo_ES.png"
+      alt="Pokémon TCG"
+      class="splash-logo"
+    />
+  </div>
+
+  <div class="splash-loader">
+    <div class="splash-spinner" role="status" aria-live="polite">
+      <div class="splash-spinner-ring"></div>
+    </div>
+    <p class="splash-status">{{ statusText() }}</p>
+    <div class="splash-progress-track" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+      <div class="splash-progress-fill" [style.width.%]="progress()"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+project: "tpi-pokemon-2w1-04"
+strict_tdd: true
+testing:
+  backend:
+    runner: "JUnit 5"
+    command: "mvn clean test"
+    coverage: "JaCoCo"
+  frontend:
+    runner: "Karma + Jasmine"
+    command: "npm test"
+  e2e:
+    runner: "Playwright"
+    command: "npm run e2e"

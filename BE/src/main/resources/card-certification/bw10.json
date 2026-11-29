@@ -1,0 +1,3777 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "bw10",
+  "cards": [
+    {
+      "cardId": "bw10-1",
+      "setId": "bw10",
+      "name": "Surskit",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-1",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-1",
+        "imageUrl": "https://images.pokemontcg.io/bw10/1_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Surskit\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 50\nAttack - Sweet Scent [Grass]: Heal 20 damage from 1 of your PokÃ©mon.\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "TARGETED_HEAL"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.healOneOfYourPokemon_nullIndex_healsActive"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.healOneOfYourPokemon_nullIndex_healsActive"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-2",
+      "setId": "bw10",
+      "name": "Masquerain",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-2",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-2",
+        "imageUrl": "https://images.pokemontcg.io/bw10/2_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Masquerain\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 80\nEvolves from: Surskit\nAbility - Tool Reversal (Ability): As often as you like during your turn (before your attack), you may put a PokÃ©mon Tool card attached to 1 of your PokÃ©mon into your hand.\nAttack - Bug Bite [Colorless, Colorless, Colorless] 60\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ABILITY_ONCE_PER_TURN",
+        "TOOL_RETURN_TO_HAND"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.toolReversal_activePokemon_returnsTool",
+          "EffectsG15Test.toolReversal_benchPokemon_returnsTool"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.toolReversal_noTool_throws"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-3",
+      "setId": "bw10",
+      "name": "Lileep",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-3",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-3",
+        "imageUrl": "https://images.pokemontcg.io/bw10/3_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Lileep\nSupertype: PokÃ©mon\nSubtypes: Restored\nHP: 80\nEvolves from: Root Fossil Lileep\nRule: Put this card onto your Bench only with the effect of Root Fossil Lileep\nAbility - Prehistoric Call (Ability): Once during your turn (before your attack), if this PokÃ©mon is in your discard pile, you may put this PokÃ©mon on the bottom of your deck.\nAttack - Spiral Drain [Grass, Colorless] 20: Heal 10 damage from this PokÃ©mon.\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ABILITY_ONCE_PER_TURN",
+        "DISCARD_TO_DECK_BOTTOM"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.prehistoricCall_lileep_movesDiscardToDeck",
+          "EffectsG15Test.prehistoricCall_emptyDiscard_deckUnchanged"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.prehistoricCall_tirtouga_movesDiscardToDeck"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-4",
+      "setId": "bw10",
+      "name": "Cradily",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-4",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-4",
+        "imageUrl": "https://images.pokemontcg.io/bw10/4_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Cradily\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 120\nEvolves from: Lileep\nAttack - Lifesplosion [Grass]: For each Energy attached to this PokÃ©mon, search your deck for a Stage 2 PokÃ©mon and put it onto your Bench. Shuffle your deck afterward.\nAttack - Spiral Drain [Grass, Colorless, Colorless] 60: Heal 20 damage from this PokÃ©mon.\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "DECK_SEARCH_STAGE2_TO_BENCH_PER_ENERGY",
+        "HEAL_SELF"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.lifesplosion_pendingPerEnergy",
+          "EffectsG20Test.lifesplosion_noStage2_noPending",
+          "EffectsG20Test.spiralDrain_heals20",
+          "DispatcherG20Test.searchStage2_benchesAndChains"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-5",
+      "setId": "bw10",
+      "name": "Tropius",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-5",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-5",
+        "imageUrl": "https://images.pokemontcg.io/bw10/5_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Tropius\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Return [Grass] 10: Draw cards until you have 6 cards in your hand.\nAttack - Energy Press [Grass, Colorless] 20+: Does 20 more damage for each Energy attached to the Defending PokÃ©mon.\nWeakness: Lightning Ã—2\nResistance: Fighting -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DRAW",
+        "DAMAGE_PER_ENERGY"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.drawUntilHandSizeN_fillsToTarget",
+          "EffectsG17Test.bonusDamagePerEnergyOnDefending_multipleEnergies"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.drawUntilHandSizeN_alreadyFull_noOp"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-6",
+      "setId": "bw10",
+      "name": "Karrablast",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-6",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-6",
+        "imageUrl": "https://images.pokemontcg.io/bw10/6_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Karrablast\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Peck [Colorless, Colorless] 20\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-6]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-6]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-6]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-7",
+      "setId": "bw10",
+      "name": "Shelmet",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-7",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-7",
+        "imageUrl": "https://images.pokemontcg.io/bw10/7_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Shelmet\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Yawn [Colorless]: The Defending PokÃ©mon is now Asleep.\nAttack - Ram [Grass, Colorless] 20\nWeakness: Fire Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "EXCLUSIVE_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.yawn_sleepsDefender"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.unconditionalStatusRiders_applyAfterDamage_withoutCoinFlip"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-8",
+      "setId": "bw10",
+      "name": "Accelgor",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-8",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-8",
+        "imageUrl": "https://images.pokemontcg.io/bw10/8_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Accelgor\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 80\nEvolves from: Shelmet\nAttack - Retribution [Colorless] 20: If an Escavalier you had in play was Knocked Out by damage from an opponent's attack during his or her last turn, put all Energy attached to the Defending PokÃ©mon into your opponent's hand.\nAttack - Signal Beam [Grass, Colorless] 30: The Defending PokÃ©mon is now Confused.\nWeakness: Fire Ã—2",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "CONDITIONAL_ON_PRIOR_TURN_KO",
+        "ENERGY_BOUNCE_TO_HAND",
+        "EXCLUSIVE_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.retribution_conditionMet_energiesToHand",
+          "EffectsG20Test.retribution_conditionNotMet_noOp",
+          "EffectsG20Test.signalBeam_confuses"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-9",
+      "setId": "bw10",
+      "name": "Virizion-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-9",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-9",
+        "imageUrl": "https://images.pokemontcg.io/bw10/9_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Virizion-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX\nHP: 170\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Verdant Wind (Ability): Each of your PokÃ©mon that has any Grass Energy attached to it can't be affected by any Special Conditions. (Remove any Special Conditions affecting those PokÃ©mon.)\nAttack - Emerald Slash [Grass, Colorless] 50: You may search your deck for 2 Grass Energy cards and attach them to 1 of your Benched PokÃ©mon. Shuffle your deck afterward.\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_B",
+        "PREVENTS_SPECIAL_CONDITIONS",
+        "GRASS_ENERGY_GATE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.verdantWind_targetWithGrassEnergy_preventsStatus",
+          "EffectsG15Test.verdantWind_targetWithNoGrassEnergy_doesNotPrevent"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.verdantWindFa_bw10_96_sameEffect"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-10",
+      "setId": "bw10",
+      "name": "Genesect",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-10",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-10",
+        "imageUrl": "https://images.pokemontcg.io/bw10/10_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Genesect\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Call for Family [Colorless]: Search your deck for 2 Grass Basic PokÃ©mon and put them onto your Bench. Shuffle your deck afterward.\nAttack - Jet Impact [Grass, Grass, Colorless] 80+: Flip a coin. If heads, this attack does 20 more damage.\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DECK_SEARCH",
+        "BENCH_POPULATE",
+        "COIN_FLIP",
+        "DAMAGE_MODIFIER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.searchDeckForNBasicToBench_placesGrassPokemon"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.searchDeckForNBasicToBench_nullFilter_placeAny"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-11",
+      "setId": "bw10",
+      "name": "Genesect-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-11",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-11",
+        "imageUrl": "https://images.pokemontcg.io/bw10/11_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Genesect-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 170\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Red Signal (Ability): When you attach a Plasma Energy from your hand to this PokÃ©mon, you may switch 1 of your opponent's Benched PokÃ©mon with his or her Active PokÃ©mon.\nAttack - Megalo Cannon [Grass, Grass, Colorless] 100: Does 20 damage to 1 of your opponent's Benched PokÃ©mon. (Don't apply Weakness or Resistance for Benched PokÃ©mon.)\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FORCED_SWITCH",
+        "BENCH_TARGETING",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench",
+          "EffectsG16Test.genesectEx_bw10_11_passiveRegistered"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-12",
+      "setId": "bw10",
+      "name": "Larvesta",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-12",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-12",
+        "imageUrl": "https://images.pokemontcg.io/bw10/12_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Larvesta\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 70\nAttack - Flare [Fire] 10\nAttack - Ember [Fire, Colorless] 30: Discard an Energy attached to this PokÃ©mon.\nWeakness: Water Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "SELF_ENERGY_DISCARD"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.ember_discardsFireEnergy",
+          "EffectsG10Test.ember_noEnergy_noOp"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.gapCoverage_resolvesThroughRealPipelineWithGenuineOutcome[bw10-12]"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-13",
+      "setId": "bw10",
+      "name": "Volcarona",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-13",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-13",
+        "imageUrl": "https://images.pokemontcg.io/bw10/13_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Volcarona\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 100\nEvolves from: Larvesta\nAttack - Solar Transporter [Colorless]: Reveal the top 5 cards of your deck and put all Team Plasma cards you find there into your hand. Discard the other cards.\nAttack - Leech Life [Fire, Fire, Colorless] 50: Heal from this PokÃ©mon the same amount of damage you did to the Defending PokÃ©mon.\nWeakness: Water Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "REVEAL_TOP_N_FILTER_TO_HAND",
+        "HEAL_EQUAL_TO_DAMAGE_DEALT"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.solarTransporter_takesPlasmaCards",
+          "EffectsG19Test.leechLife_healsDamageDealt"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-14",
+      "setId": "bw10",
+      "name": "Squirtle",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-14",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-14",
+        "imageUrl": "https://images.pokemontcg.io/bw10/14_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Squirtle\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 50\nAttack - Bubble [Water]: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nAttack - Water Gun [Water, Colorless] 20\nWeakness: Grass Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "COIN_FLIP_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.bubble14_heads_paralyzed",
+          "EffectsG10Test.bubble14_tails_notParalyzed"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsParalyzeRider_appliesStatusOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-15",
+      "setId": "bw10",
+      "name": "Wartortle",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-15",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-15",
+        "imageUrl": "https://images.pokemontcg.io/bw10/15_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Wartortle\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 80\nEvolves from: Squirtle\nAttack - Bubble [Water]: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nAttack - Double Spin [Water, Colorless, Colorless] 30Ã—: Flip 2 coins. This attack does 30 damage times the number of heads.\nWeakness: Grass Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "COIN_FLIP_STATUS_CONDITION",
+        "MULTI_HIT_COIN_FLIP"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.bubble15_heads_paralyzed",
+          "EffectsG10Test.doubleSpin_overridesBaseDamage"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsParalyzeRider_appliesStatusOnHeads",
+          "Batch02IntegrationTest.coinFlip_multiFlipOverrideDamageRider_scalesWithHeadsCount"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-16",
+      "setId": "bw10",
+      "name": "Blastoise",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-16",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-16",
+        "imageUrl": "https://images.pokemontcg.io/bw10/16_hires.png",
+        "checkedAt": "2026-06-12",
+        "printedText": "Name: Blastoise\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 140\nEvolves from: Wartortle\nAbility - Deluge (Ability): As often as you like during your turn (before your attack), you may attach a Water Energy card from your hand to 1 of your PokÃ©mon.\nAttack - Hydro Pump [Colorless, Colorless, Colorless, Colorless] 60+: Does 10 more damage for each Water Energy attached to this PokÃ©mon.\nWeakness: Grass Ã—2\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "BONUS_DAMAGE_PER_ATTACHED_ENERGY_TYPE",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "ABILITY_NOT_DISPATCHED:DELUGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG26Test#hydroPump_threeWaterAttached_plus30",
+          "EffectsG26Test#hydroPump_noWaterAttached_noBonus",
+          "EffectsG26Test#hydroPump_nonWaterEnergies_noBonus",
+          "EffectsG26Test#hydroPump_registrationSmoke"
+        ],
+        "integrationTests": [
+          "GameEngineIntegrationTest"
+        ],
+        "interactionTests": []
+      },
+      "certificationNotes": "Hydro Pump certified using countTypedEnergies. Deluge unlimited energy attachment ability requires manual action dispatch — not yet implemented."
+    },
+    {
+      "cardId": "bw10-17",
+      "setId": "bw10",
+      "name": "Lapras",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-17",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-17",
+        "imageUrl": "https://images.pokemontcg.io/bw10/17_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Lapras\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Cleanse Away [Water, Colorless]: Heal 30 damage from each of your Benched PokÃ©mon.\nAttack - Surf [Water, Colorless, Colorless, Colorless] 70\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "BENCH_HEAL"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.healAllBenched_healsEachBenchedPokemon",
+          "EffectsG17Test.lapras_cleanseAway_healsBenched"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.healAllBenched_healsEachBenchedPokemon"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-18",
+      "setId": "bw10",
+      "name": "Remoraid",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-18",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-18",
+        "imageUrl": "https://images.pokemontcg.io/bw10/18_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Remoraid\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Bubble Beam [Water, Water] 20: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nWeakness: Lightning Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "COIN_FLIP_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.bubbleBeam_heads_paralyzed"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsParalyzeRider_appliesStatusOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-19",
+      "setId": "bw10",
+      "name": "Octillery",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-19",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-19",
+        "imageUrl": "https://images.pokemontcg.io/bw10/19_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Octillery\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 90\nEvolves from: Remoraid\nAttack - Sharpshooting [Water]: This attack does 30 damage to 1 of your opponent's PokÃ©mon. (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nAttack - Bubble Beam [Water, Water] 40: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nWeakness: Lightning Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "BENCH_DAMAGE",
+        "COIN_FLIP",
+        "PARALYSIS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.damageSingleBenchTarget_dealsCorrectDamage",
+          "EffectsG1Test.bubbleBeam_heads_paralyzed"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.paralysis_nuzzle_headsParalyzesDefender"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-20",
+      "setId": "bw10",
+      "name": "Suicune",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-20",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-20",
+        "imageUrl": "https://images.pokemontcg.io/bw10/20_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Suicune\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAbility - Safeguard (Ability): Prevent all effects of attacks, including damage, done to this PokÃ©mon by PokÃ©mon-EX.\nAttack - Aurora Beam [Water, Colorless, Colorless] 70\nWeakness: Grass Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY",
+        "IMMUNE_TO_EX_ATTACKS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.safeguard_exAttacker_immuneToAttack_true",
+          "EffectsG15Test.safeguard_nonExAttacker_immuneToAttack_false"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.safeguard_exAttacker_fullPipelineInterrupt"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-21",
+      "setId": "bw10",
+      "name": "Snorunt",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-21",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-21",
+        "imageUrl": "https://images.pokemontcg.io/bw10/21_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Snorunt\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Powder Snow [Water]: The Defending PokÃ©mon is now Asleep.\nAttack - Headbutt [Water, Colorless] 20\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "EXCLUSIVE_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.powderSnow_sleepsDefender"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.unconditionalStatusRiders_applyAfterDamage_withoutCoinFlip"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-22",
+      "setId": "bw10",
+      "name": "Glalie",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-22",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-22",
+        "imageUrl": "https://images.pokemontcg.io/bw10/22_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Glalie\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 100\nEvolves from: Snorunt\nAttack - Powder Snow [Water, Colorless] 30: The Defending PokÃ©mon is now Asleep.\nAttack - Reflect Energy [Water, Colorless, Colorless] 60: Move a Water Energy from this PokÃ©mon to 1 of your Benched PokÃ©mon.\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "EXCLUSIVE_STATUS_CONDITION",
+        "OWN_ENERGY_MOVE_TO_BENCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.reflectEnergy_movesWaterToBench"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-23",
+      "setId": "bw10",
+      "name": "Froslass",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-23",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-23",
+        "imageUrl": "https://images.pokemontcg.io/bw10/23_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Froslass\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 90\nEvolves from: Snorunt\nAbility - Cursed Glare (Ability): As long as this PokÃ©mon is your Active PokÃ©mon, your opponent can't attach any Special Energy cards from his or her hand to his or her PokÃ©mon.\nAttack - Blizzard [Water, Colorless] 30: Does 10 damage to each of your opponent's Benched PokÃ©mon. (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nWeakness: Metal Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_C",
+        "BLOCKS_SPECIAL_ENERGY_ATTACH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.cursedGlare_blocksOpponentSpecialEnergyAttach",
+          "EffectsG15Test.cursedGlare_hcWired_blocksSpecialEnergyAttach"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.cursedGlare_basicEnergy_notBlocked"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-24",
+      "setId": "bw10",
+      "name": "Relicanth",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-24",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-24",
+        "imageUrl": "https://images.pokemontcg.io/bw10/24_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Relicanth\nSupertype: PokÃ©mon\nSubtypes: Basic, Team Plasma\nHP: 90\nAttack - Fossil Hunt [Colorless]: Put 2 Item cards that have Fossil in their names from your discard pile into your hand.\nAttack - Water Gun [Water, Colorless] 30\nWeakness: Grass Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "DISCARD_TO_HAND_NAMED_ITEMS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.fossilHunt_moves2Fossils"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-25",
+      "setId": "bw10",
+      "name": "Snover",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-25",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-25",
+        "imageUrl": "https://images.pokemontcg.io/bw10/25_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Snover\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 70\nAttack - Beat [Colorless, Colorless] 20\nAttack - Razor Leaf [Grass, Grass, Colorless] 40\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-25]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-25]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-25]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-26",
+      "setId": "bw10",
+      "name": "Abomasnow",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-26",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-26",
+        "imageUrl": "https://images.pokemontcg.io/bw10/26_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Abomasnow\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 120\nEvolves from: Snover\nAttack - Razor Leaf [Grass, Grass] 40\nAttack - Bang Heads [Grass, Grass, Colorless] 80: Both this PokÃ©mon and the Defending PokÃ©mon are now Confused.\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "EXCLUSIVE_STATUS_CONDITION",
+        "SELF_STATUS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.confusionWave_bothConfused"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.confusion_signalBeam_defenderConfused"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-27",
+      "setId": "bw10",
+      "name": "Tirtouga",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-27",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-27",
+        "imageUrl": "https://images.pokemontcg.io/bw10/27_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Tirtouga\nSupertype: PokÃ©mon\nSubtypes: Restored\nHP: 90\nEvolves from: Cover Fossil\nRule: Put this card onto your Bench only with the effect of Cover Fossil\nAbility - Prehistoric Call (Ability): Once during your turn (before your attack), if this PokÃ©mon is in your discard pile, you may put this PokÃ©mon on the bottom of your deck.\nAttack - Slam [Water, Colorless, Colorless] 30Ã—: Flip 2 coins. This attack does 30 damage times the number of heads.\nWeakness: Grass Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ABILITY_ONCE_PER_TURN",
+        "DISCARD_TO_DECK_BOTTOM"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.prehistoricCall_tirtouga_movesDiscardToDeck"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.prehistoricCall_lileep_movesDiscardToDeck"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-28",
+      "setId": "bw10",
+      "name": "Carracosta",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-28",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-28",
+        "imageUrl": "https://images.pokemontcg.io/bw10/28_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Carracosta\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 140\nEvolves from: Tirtouga\nAttack - Fossil Clutch [Water, Colorless, Colorless] 50+: You may discard an Item card that has Fossil in its name from your hand. If you do, this attack does 50 more damage.\nAttack - Waterfall [Water, Water, Colorless, Colorless] 80\nWeakness: Grass Ã—2\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "OPTIONAL_HAND_DISCARD_BONUS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.fossilClutch_optIn_bonusAndDiscard",
+          "EffectsG20Test.fossilClutch_optInNoFossil_noBonus",
+          "EffectsG20Test.fossilClutch_declined_noBonus"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-29",
+      "setId": "bw10",
+      "name": "Ducklett",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-29",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-29",
+        "imageUrl": "https://images.pokemontcg.io/bw10/29_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Ducklett\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Splatter [Water, Colorless]: This attack does 20 damage to 1 of your opponent's PokÃ©mon. (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nWeakness: Lightning Ã—2\nResistance: Fighting -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "BENCH_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.damageSingleBenchTarget_dealsCorrectDamage"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.poison_poisonPowder_defenderBecomesPoisoned"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-30",
+      "setId": "bw10",
+      "name": "Kyurem-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-30",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-30",
+        "imageUrl": "https://images.pokemontcg.io/bw10/30_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Kyurem-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX\nHP: 180\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAttack - Outrage [Colorless, Colorless] 30+: Does 10 more damage for each damage counter on this PokÃ©mon.\nAttack - Giga Frost [Water, Water, Colorless, Colorless] 150: Discard 2 Water Energy attached to this PokÃ©mon.\nWeakness: Metal Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "SELF_DAMAGE_COUNTER_SCALING_DAMAGE",
+        "SELF_ENERGY_DISCARD"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.outrage_bonusByOwnDamageCounters",
+          "EffectsG10Test.outrage_zeroDamage_noBonus",
+          "EffectsG10Test.gigaFrost_discards2Energies",
+          "EffectsG10Test.gigaFrost_oneEnergy_discards1"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.gapCoverage_resolvesThroughRealPipelineWithGenuineOutcome[bw10-30]"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-31",
+      "setId": "bw10",
+      "name": "Tynamo",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-31",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-31",
+        "imageUrl": "https://images.pokemontcg.io/bw10/31_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Tynamo\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 30\nAttack - Razor Fin [Lightning] 20\nWeakness: Fighting Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-31]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-31]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-31]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-32",
+      "setId": "bw10",
+      "name": "Eelektrik",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-32",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-32",
+        "imageUrl": "https://images.pokemontcg.io/bw10/32_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Eelektrik\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 80\nEvolves from: Tynamo\nAttack - Thunder Wave [Lightning] 20: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nAttack - Headbutt [Colorless, Colorless] 30\nWeakness: Fighting Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "COIN_FLIP_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.thunderWave_heads_paralyzed"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsParalyzeRider_appliesStatusOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-33",
+      "setId": "bw10",
+      "name": "Eelektross",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-33",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-33",
+        "imageUrl": "https://images.pokemontcg.io/bw10/33_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Eelektross\nSupertype: PokÃ©mon\nSubtypes: Stage 2, Team Plasma\nHP: 140\nEvolves from: Eelektrik\nAttack - Crush and Burn [Lightning, Colorless] 30Ã—: Discard as many Energy attached to your PokÃ©mon as you like. This attack does 30 damage times the number of Energy cards you discarded.\nAttack - Thunder Tempest [Lightning, Colorless, Colorless, Colorless] 50Ã—: Flip 4 coins. This attack does 50 damage times the number of heads.\nWeakness: Fighting Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "SELECTED_ENERGY_DISCARD_SCALING",
+        "COIN_FLIP_MULTI"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.crushAndBurn_discardSelected",
+          "EffectsG20Test.crushAndBurn_noSelection_zero",
+          "EffectsG20Test.thunderTempest_4heads_200"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-34",
+      "setId": "bw10",
+      "name": "Drifloon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-34",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-34",
+        "imageUrl": "https://images.pokemontcg.io/bw10/34_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Drifloon\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 70\nAttack - Creepy Wind [Psychic]: Flip a coin. If heads, the Defending PokÃ©mon is now Confused.\nAttack - Wind Blast [Colorless, Colorless, Colorless]: This attack does 40 damage to 1 of your opponent's Benched PokÃ©mon. (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nWeakness: Darkness Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "COIN_FLIP",
+        "EXCLUSIVE_STATUS_CONDITION",
+        "BENCH_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.confuseRay_confusesDefender",
+          "EffectsG1Test.damageSingleBenchTarget_dealsCorrectDamage"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.confusion_signalBeam_defenderConfused"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-35",
+      "setId": "bw10",
+      "name": "Drifblim",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-35",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-35",
+        "imageUrl": "https://images.pokemontcg.io/bw10/35_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Drifblim\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 100\nEvolves from: Drifloon\nAbility - Drifting Balloon (Ability): This PokÃ©mon's attacks cost Colorless less for each of your opponent's Team Plasma PokÃ©mon in play.\nAttack - Derail [Colorless, Colorless, Colorless] 70: Discard a Special Energy attached to the Defending PokÃ©mon.\nWeakness: Darkness Ã—2",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ATTACK_COST_REDUCTION_PASSIVE",
+        "SPECIAL_ENERGY_DISCARD"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.driftingBalloon_discountPerOpponentPlasma",
+          "EffectsG20Test.driftingBalloon_costMatcherDiscount",
+          "EffectsG20Test.derail_discardsSpecial"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-36",
+      "setId": "bw10",
+      "name": "Uxie",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-36",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-36",
+        "imageUrl": "https://images.pokemontcg.io/bw10/36_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Uxie\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Psypower [Psychic]: Put 3 damage counters on your opponent's PokÃ©mon in any way you like.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "DAMAGE_COUNTER_DISTRIBUTION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.psypower_distributes3",
+          "EffectsG20Test.psypower_wrongCount_throws"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-37",
+      "setId": "bw10",
+      "name": "Mesprit",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-37",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-37",
+        "imageUrl": "https://images.pokemontcg.io/bw10/37_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Mesprit\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAbility - Mental Shroud (Ability): If you have Uxie and Azelf in play, each of your PokÃ©mon has no Weakness.\nAttack - Psyshot [Psychic, Colorless, Colorless] 30\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_E",
+        "SUPPRESSES_ALLY_WEAKNESS",
+        "MULTI_POKEMON_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.mentalShroud_uxieAndAzelfPresent_suppressesWeakness",
+          "EffectsG15Test.mentalShroud_uxieMissing_doesNotSuppress"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.mentalShroud_hEWired_weaknessSuppressedInDamageCalc"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-38",
+      "setId": "bw10",
+      "name": "Azelf",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-38",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-38",
+        "imageUrl": "https://images.pokemontcg.io/bw10/38_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Azelf\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Trading Places [Colorless]: Switch this PokÃ©mon with 1 of your Benched PokÃ©mon.\nAttack - Psyjamming [Psychic, Colorless, Colorless]: Move as many Special Energy attached to your opponent's PokÃ©mon to your opponent's other PokÃ©mon in any way you like.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "SELF_SWITCH",
+        "OPPONENT_SPECIAL_ENERGY_REARRANGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.tradingPlaces_switches",
+          "EffectsG20Test.psyjamming_movesSpecial",
+          "EffectsG20Test.psyjamming_basicEnergy_throws"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-39",
+      "setId": "bw10",
+      "name": "Munna",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-39",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-39",
+        "imageUrl": "https://images.pokemontcg.io/bw10/39_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Munna\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Mumble [Colorless] 10\nAttack - Focused Wish [Psychic, Colorless] 10+: Flip a coin. If heads, this attack does 20 more damage.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "COIN_FLIP_BONUS_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.focusedWish39_heads_plus20",
+          "EffectsG10Test.focusedWish39_tails_noBonus"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsBonusDamageRider_addsDamageOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-40",
+      "setId": "bw10",
+      "name": "Musharna",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-40",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-40",
+        "imageUrl": "https://images.pokemontcg.io/bw10/40_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Musharna\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 100\nEvolves from: Munna\nAttack - Precognitive Dream [Psychic]: Draw 3 cards. This PokÃ©mon is now Asleep.\nAttack - Psybeam [Psychic, Colorless, Colorless] 60: The Defending PokÃ©mon is now Confused.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DRAW",
+        "SELF_STATUS",
+        "EXCLUSIVE_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.drawCards_addsCardsToHand"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.sleep_yawn_defenderAsleep"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-41",
+      "setId": "bw10",
+      "name": "Sigilyph",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-41",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-41",
+        "imageUrl": "https://images.pokemontcg.io/bw10/41_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Sigilyph\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 90\nAbility - Toolbox (Ability): This PokÃ©mon may have up to 4 PokÃ©mon Tool cards attached to it. (If this PokÃ©mon loses this Ability, discard PokÃ©mon Tool cards attached to this PokÃ©mon until only 1 PokÃ©mon Tool card remains.)\nAttack - Cutting Wind [Psychic, Colorless, Colorless] 70\nWeakness: Lightning Ã—2\nResistance: Fighting -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "MULTI_TOOL_CAPACITY"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG20Test.toolbox_maxTools4",
+          "DispatcherG20Test.toolbox_capacity4",
+          "DispatcherG20Test.standardPokemon_secondToolRejected"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-42",
+      "setId": "bw10",
+      "name": "Solosis",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-42",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-42",
+        "imageUrl": "https://images.pokemontcg.io/bw10/42_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Solosis\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 30\nAttack - Hide [Psychic]: Flip a coin. If heads, prevent all effects of attacks, including damage, done to this PokÃ©mon during your opponent's next turn.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "COIN_FLIP",
+        "PREVENT_ALL_DAMAGE_NEXT_TURN"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.hide_heads_setsPreventFlag",
+          "EffectsG19Test.hide_tails_noFlag"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-43",
+      "setId": "bw10",
+      "name": "Duosion",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-43",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-43",
+        "imageUrl": "https://images.pokemontcg.io/bw10/43_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Duosion\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 60\nEvolves from: Solosis\nAttack - Focused Wish [Psychic, Colorless] 20+: Flip a coin. If heads, this attack does 20 more damage.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "COIN_FLIP_BONUS_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.focusedWish43_heads_plus20"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsBonusDamageRider_addsDamageOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-44",
+      "setId": "bw10",
+      "name": "Reuniclus",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-44",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-44",
+        "imageUrl": "https://images.pokemontcg.io/bw10/44_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Reuniclus\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 100\nEvolves from: Duosion\nAttack - Barrier Attack [Psychic] 30: During your opponent's next turn, any damage done to this PokÃ©mon by attacks is reduced by 30 (after applying Weakness and Resistance).\nAttack - Telekinesis of Nobility [Psychic, Colorless, Colorless] 70: Switch this PokÃ©mon with 1 of your Benched PokÃ©mon.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DAMAGE_REDUCTION_NEXT_TURN",
+        "SELF_SWITCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.reuniclus_barrierAttack_setsReduction",
+          "EffectsG17Test.reduceDefenderDamageNextTurn_setsFlag"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.reduceDefenderDamageNextTurn_reducesActualDamage"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-45",
+      "setId": "bw10",
+      "name": "Golett",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-45",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-45",
+        "imageUrl": "https://images.pokemontcg.io/bw10/45_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Golett\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 80\nAttack - Beat [Colorless] 10\nAttack - Mega Punch [Psychic, Psychic, Colorless] 50\nWeakness: Darkness Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-45]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-45]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-45]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-46",
+      "setId": "bw10",
+      "name": "Golurk",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-46",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-46",
+        "imageUrl": "https://images.pokemontcg.io/bw10/46_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Golurk\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 130\nEvolves from: Golett\nAttack - Iron Fist of Justice [Colorless, Colorless] 60: If you have any Team Plasma PokÃ©mon in play, this attack does nothing.\nAttack - Shadow Punch [Psychic, Psychic, Colorless, Colorless] 80: This attack's damage isn't affected by Resistance.\nWeakness: Darkness Ã—2\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "CONDITIONAL_DO_NOTHING_OWN_TEAM_PLASMA",
+        "IGNORE_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.ironFist_ownPlasma_zero",
+          "EffectsG19Test.ironFist_noPlasma_noOverride",
+          "EffectsG19Test.shadowPunch_ignoresResistance"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-47",
+      "setId": "bw10",
+      "name": "Machop",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-47",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-47",
+        "imageUrl": "https://images.pokemontcg.io/bw10/47_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Machop\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Low Kick [Fighting, Colorless] 30\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-47]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-47]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-47]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-48",
+      "setId": "bw10",
+      "name": "Machoke",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-48",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-48",
+        "imageUrl": "https://images.pokemontcg.io/bw10/48_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Machoke\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 90\nEvolves from: Machop\nAttack - Last-Chance Chop [Colorless] 20+: If this PokÃ©mon's remaining HP is 10, this attack does 70 more damage.\nAttack - Seismic Toss [Fighting, Fighting, Colorless] 60\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "SELF_HP_CONDITIONAL_BONUS_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.lastChanceChop_hp10_bonus70",
+          "EffectsG19Test.lastChanceChop_hp20_noBonus"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-49",
+      "setId": "bw10",
+      "name": "Machamp",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-49",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-49",
+        "imageUrl": "https://images.pokemontcg.io/bw10/49_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Machamp\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 150\nEvolves from: Machoke\nAbility - Badge of Discipline (Ability): The damage of each of your Fighting PokÃ©mon's attacks isn't affected by Resistance.\nAttack - Close Combat [Fighting, Colorless, Colorless, Colorless] 120: Flip a coin. If tails, during your opponent's next turn, any damage done to this PokÃ©mon by attacks is increased by 30 (after applying Weakness and Resistance).\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_D",
+        "IGNORES_DEFENDER_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.badgeOfDiscipline_ignoresResistance"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.badgeOfDiscipline_hDWired_resistanceIgnoredInDamageCalc"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-50",
+      "setId": "bw10",
+      "name": "Machamp",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-50",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-50",
+        "imageUrl": "https://images.pokemontcg.io/bw10/50_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Machamp\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 140\nEvolves from: Machoke\nAttack - Knock Off [Fighting, Colorless, Colorless] 60: Discard a random card from your opponent's hand.\nAttack - Reinforced Lariat [Fighting, Fighting, Colorless, Colorless] 80+: If this PokÃ©mon has a PokÃ©mon Tool card attached to it, this attack does 40 more damage.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "HAND_DISRUPTION",
+        "TOOL_CONDITIONAL_BONUS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.bonusDamageIfHasTool_hasTool_addsBonus",
+          "EffectsG17Test.bonusDamageIfHasTool_noTool_noBonus"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.bonusDamageIfHasTool_hasTool_addsBonus"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-51",
+      "setId": "bw10",
+      "name": "Throh",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-51",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-51",
+        "imageUrl": "https://images.pokemontcg.io/bw10/51_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Throh\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Freestyle Strike [Fighting, Colorless] 30Ã—: Flip 2 coins. This attack does 30 damage times the number of heads.\nAttack - Shoulder Throw [Fighting, Colorless, Colorless] 80-: Does 80 damage minus 20 damage for each Colorless in the Defending PokÃ©mon's Retreat Cost.\nWeakness: Psychic Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "MULTI_COIN_FLIP_DAMAGE",
+        "DAMAGE_MINUS_PER_DEFENDER_RETREAT_COST"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.freestyleStrike_2heads_60",
+          "EffectsG19Test.freestyleStrike_0heads_0",
+          "EffectsG19Test.shoulderThrow_retreat2_40",
+          "EffectsG19Test.shoulderThrow_retreat0_80",
+          "EffectsG19Test.shoulderThrow_retreat5_floorsAt0"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-52",
+      "setId": "bw10",
+      "name": "Sawk",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-52",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-52",
+        "imageUrl": "https://images.pokemontcg.io/bw10/52_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Sawk\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 90\nAttack - Kick of Righteousness [Colorless] 10+: If the Defending PokÃ©mon is a Team Plasma PokÃ©mon, this attack does 40 more damage.\nAttack - Low Sweep [Fighting, Colorless, Colorless] 60\nWeakness: Psychic Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "TEAM_PLASMA_CONDITIONAL_BONUS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.bonusDamageIfDefendingIsTeamPlasma_addsBonus",
+          "EffectsG17Test.sawk_kickOfRighteousness_bonusVsTeamPlasma"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.bonusDamageIfDefendingIsTeamPlasma_noBonus"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-53",
+      "setId": "bw10",
+      "name": "Archen",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-53",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-53",
+        "imageUrl": "https://images.pokemontcg.io/bw10/53_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Archen\nSupertype: PokÃ©mon\nSubtypes: Restored\nHP: 70\nEvolves from: Plume Fossil\nRule: Put this card onto your Bench only with the effect of Plume Fossil\nAbility - Prehistoric Call (Ability): Once during your turn (before your attack), if this PokÃ©mon is in your discard pile, you may put this PokÃ©mon on the bottom of your deck.\nAttack - Wing Attack [Colorless, Colorless] 20\nWeakness: Grass Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ABILITY_ONCE_PER_TURN",
+        "DISCARD_TO_DECK_BOTTOM"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.prehistoricCall_archen_movesDiscardToDeck"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.prehistoricCall_emptyDiscard_deckUnchanged"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-54",
+      "setId": "bw10",
+      "name": "Archeops",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-54",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-54",
+        "imageUrl": "https://images.pokemontcg.io/bw10/54_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Archeops\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 120\nEvolves from: Archen\nAttack - Acrobatics [Fighting] 20+: Flip 2 coins. This attack does 20 more damage for each heads.\nAttack - Swift Dive [Fighting, Fighting] 100: If this PokÃ©mon's remaining HP is 50 or less, this attack's base damage is 50.\nWeakness: Grass Ã—2",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "MULTI_COIN_FLIP_BONUS_DAMAGE",
+        "SELF_HP_CONDITIONAL_BASE_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.acrobatics_2heads_bonus40",
+          "EffectsG19Test.swiftDive_hp50_base50",
+          "EffectsG19Test.swiftDive_hp60_noOverride"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-55",
+      "setId": "bw10",
+      "name": "Houndour",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-55",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-55",
+        "imageUrl": "https://images.pokemontcg.io/bw10/55_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Houndour\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Roar [Colorless]: Your opponent switches the Defending PokÃ©mon with 1 of his or her Benched PokÃ©mon.\nAttack - Ambush [Darkness, Colorless] 20+: Flip a coin. If heads, this attack does 10 more damage.\nWeakness: Fighting Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "COIN_FLIP_BONUS_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.ambush_heads_plus10",
+          "EffectsG10Test.ambush_tails_noBonus"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsBonusDamageRider_addsDamageOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-56",
+      "setId": "bw10",
+      "name": "Houndoom",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-56",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-56",
+        "imageUrl": "https://images.pokemontcg.io/bw10/56_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Houndoom\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 100\nEvolves from: Houndour\nAttack - Dark Clamp [Darkness, Colorless] 30: The Defending PokÃ©mon can't retreat during your opponent's next turn.\nAttack - Blazing Claws [Darkness, Colorless, Colorless] 60+: If the Defending PokÃ©mon is a Team Plasma PokÃ©mon, this attack does 60 more damage, and the Defending PokÃ©mon is now Burned.\nWeakness: Fighting Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "CANT_RETREAT",
+        "TEAM_PLASMA_CONDITIONAL_BONUS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.bonusDamageIfDefendingIsTeamPlasma_addsBonus",
+          "EffectsG1Test.corner_setsCantRetreatOnDefender"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.bonusDamageIfDefendingIsTeamPlasma_noBonus"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-57",
+      "setId": "bw10",
+      "name": "Aron",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-57",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-57",
+        "imageUrl": "https://images.pokemontcg.io/bw10/57_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Aron\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Iron Head [Metal] 10Ã—: Flip a coin until you get tails. This attack does 10 damage times the number of heads.\nAttack - Headbutt [Metal, Colorless, Colorless] 30\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "MULTI_HIT_COIN_FLIP"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.ironHead57_overridesBaseDamage"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_multiFlipOverrideDamageRider_scalesWithHeadsCount"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-58",
+      "setId": "bw10",
+      "name": "Lairon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-58",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-58",
+        "imageUrl": "https://images.pokemontcg.io/bw10/58_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Lairon\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 90\nEvolves from: Aron\nAttack - Metal Claw [Metal] 20\nAttack - Iron Head [Metal, Colorless, Colorless] 50Ã—: Flip a coin until you get tails. This attack does 50 damage times the number of heads.\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "MULTI_HIT_COIN_FLIP"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.ironHead58_overridesBaseDamage"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_multiFlipOverrideDamageRider_scalesWithHeadsCount"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-59",
+      "setId": "bw10",
+      "name": "Aggron",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-59",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-59",
+        "imageUrl": "https://images.pokemontcg.io/bw10/59_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Aggron\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 140\nEvolves from: Lairon\nAttack - Knock Back [Metal, Colorless] 50: Your opponent switches the Defending PokÃ©mon with 1 of his or her Benched PokÃ©mon.\nAttack - Aura of the Land [Metal, Metal, Colorless, Colorless] 80: Does 20 damage to each Benched PokÃ©mon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FORCED_SWITCH",
+        "BENCH_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.damageEachBothSidesBenched_damagesBothSides"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.poison_poisonPowder_defenderBecomesPoisoned"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-60",
+      "setId": "bw10",
+      "name": "Jirachi-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-60",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-60",
+        "imageUrl": "https://images.pokemontcg.io/bw10/60_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Jirachi-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX\nHP: 90\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Stellar Guidance (Ability): When you play this PokÃ©mon from your hand onto your Bench, you may search your deck for a Supporter card, reveal it, and put it into your hand. Shuffle your deck afterward.\nAttack - Hypnostrike [Metal, Colorless, Colorless] 60: Both this PokÃ©mon and the Defending PokÃ©mon are now Asleep.\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_F",
+        "ON_BENCH_PLAYED",
+        "SEARCH_SUPPORTER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.stellarGuidance_benchPlayed_createsPendingDecision",
+          "EffectsG15Test.stellarGuidance_noSupportersInDeck_noPendingDecision"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.stellarGuidance_hFWired_playBasicActionFires"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-61",
+      "setId": "bw10",
+      "name": "Escavalier",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-61",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-61",
+        "imageUrl": "https://images.pokemontcg.io/bw10/61_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Escavalier\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 100\nEvolves from: Karrablast\nAttack - Steamroll [Metal, Colorless] 40: Does 20 damage to 1 of your opponent's Benched PokÃ©mon. (Don't apply Weakness and Resistance for Benched PokÃ©mon.)\nAttack - Slashing Strike [Metal, Colorless, Colorless] 80: This PokÃ©mon can't use Slashing Strike during your next turn.\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "SELF_LOCKOUT"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG11Test.slashingStrike_setsForbiddenAttack"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.lockoutRider_setsForbiddenAttackNextTurnAfterTheHit"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-62",
+      "setId": "bw10",
+      "name": "Bagon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-62",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-62",
+        "imageUrl": "https://images.pokemontcg.io/bw10/62_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Bagon\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 50\nAttack - Headbutt [Colorless] 10\nAttack - Dragon Claw [Fire, Water] 20\nWeakness: Dragon Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-62]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-62]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-62]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-63",
+      "setId": "bw10",
+      "name": "Shelgon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-63",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-63",
+        "imageUrl": "https://images.pokemontcg.io/bw10/63_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Shelgon\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 80\nEvolves from: Bagon\nAttack - Knock Away [Colorless] 10+: Flip a coin. If heads, this attack does 20 more damage.\nAttack - Rollout [Fire, Water, Colorless] 50\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "COIN_FLIP_BONUS_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.knockAway_heads_plus20",
+          "EffectsG10Test.knockAway_tails_noBonus"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsBonusDamageRider_addsDamageOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-64",
+      "setId": "bw10",
+      "name": "Salamence",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-64",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-64",
+        "imageUrl": "https://images.pokemontcg.io/bw10/64_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Salamence\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 150\nEvolves from: Shelgon\nAbility - Breakwing (Ability): When you play this PokÃ©mon from your hand to evolve 1 of your PokÃ©mon, you may discard all PokÃ©mon Tool cards attached to each of your opponent's PokÃ©mon.\nAttack - Gaia Crush [Fire, Water, Colorless, Colorless] 100: Discard any Stadium card in play.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_G",
+        "ON_EVOLVE_PLAYED",
+        "DISCARD_OPPONENT_TOOLS"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.breakwing_evolvePlayed_removesOpponentTools"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.breakwing_hGWired_evolveActionFires"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-65",
+      "setId": "bw10",
+      "name": "Dialga-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-65",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-65",
+        "imageUrl": "https://images.pokemontcg.io/bw10/65_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Dialga-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 180\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAttack - Reverse Edge [Psychic, Metal, Colorless] 50: Flip a coin. If heads, put a card from your discard pile into your hand.\nAttack - Fast Forward [Colorless, Colorless, Colorless, Colorless] 90: For each Plasma Energy attached to this PokÃ©mon, discard the top card of your opponent's deck.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "STADIUM_LOCK",
+        "SELF_ATTACK_LOCK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.lockOpponentStadiumNextTurn_setsFlag",
+          "EffectsG16Test.chronoWind_stadiumLocked_throwsOnPlay",
+          "EffectsG16Test.lockThisAttackNextTurn_setsForbiddenAttack"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.lockOpponentStadiumNextTurn_setsFlag"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-66",
+      "setId": "bw10",
+      "name": "Palkia-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-66",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-66",
+        "imageUrl": "https://images.pokemontcg.io/bw10/66_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Palkia-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 180\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAttack - Strafe [Colorless, Colorless, Colorless] 50: You may switch this PokÃ©mon with 1 of your Benched PokÃ©mon.\nAttack - Dimension Heal [Grass, Water, Colorless, Colorless] 80: Heal from this PokÃ©mon 20 damage for each Plasma Energy attached to this PokÃ©mon.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FORCED_SWITCH",
+        "RETURN_ENERGY_TO_HAND",
+        "BENCH_TARGETING",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench",
+          "EffectsG16Test.returnEnergiesOfTypeToHand_removesFromAttacherAddsToHand"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-67",
+      "setId": "bw10",
+      "name": "Axew",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-67",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-67",
+        "imageUrl": "https://images.pokemontcg.io/bw10/67_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Axew\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 50\nAttack - Strong Bond [Colorless]: Search your deck for a Supporter card named Iris, reveal it, and put it into your hand. Shuffle your deck afterward.\nAttack - Dragon Claw [Fighting, Metal] 20\nWeakness: Dragon Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "DECK_SEARCH_NAMED_SUPPORTER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.strongBond_irisInDeck_toHand",
+          "EffectsG19Test.strongBond_noIris_noOp"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-68",
+      "setId": "bw10",
+      "name": "Fraxure",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-68",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-68",
+        "imageUrl": "https://images.pokemontcg.io/bw10/68_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Fraxure\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 80\nEvolves from: Axew\nAttack - Paralyzing Gaze [Colorless]: Flip a coin. If heads, the Defending PokÃ©mon is now Paralyzed.\nAttack - Dragon Claw [Fighting, Metal] 40\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "FIXED_DAMAGE_ATTACK",
+        "COIN_FLIP_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.paralyzingGaze_heads_paralyzed",
+          "EffectsG10Test.paralyzingGaze_tails_notParalyzed"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_ifHeadsParalyzeRider_appliesStatusOnHeads"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-69",
+      "setId": "bw10",
+      "name": "Haxorus",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-69",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-69",
+        "imageUrl": "https://images.pokemontcg.io/bw10/69_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Haxorus\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 140\nEvolves from: Fraxure\nAttack - Dragonaxe [Metal] 40Ã—: Does 40 damage times the amount of Metal Energy attached to this PokÃ©mon.\nAttack - Strike of the Champion [Fighting, Metal]: If the Defending PokÃ©mon is a Team Plasma PokÃ©mon, it is Knocked Out. (If the Defending PokÃ©mon is not a Team Plasma PokÃ©mon, this attack does nothing.)\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "DAMAGE_PER_TYPED_ENERGY",
+        "KNOCKOUT_IF_TEAM_PLASMA"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.dragonaxe_2metal_80",
+          "EffectsG19Test.strikeOfChampion_plasmaDefender_ko",
+          "EffectsG19Test.strikeOfChampion_nonPlasma_noOp"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-70",
+      "setId": "bw10",
+      "name": "Druddigon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-70",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-70",
+        "imageUrl": "https://images.pokemontcg.io/bw10/70_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Druddigon\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Big Swing [Fire] 40: Flip 2 coins. If either of them is tails, this attack does nothing.\nAttack - Shred [Water, Colorless, Colorless] 60: This attack's damage isn't affected by any effects on the Defending PokÃ©mon.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ALL_HEADS_OR_NOTHING",
+        "PIERCING_DAMAGE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG19Test.bigSwing_allHeads_noOverride",
+          "EffectsG19Test.bigSwing_anyTails_zero",
+          "EffectsG19Test.shred_setsPiercing"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-71",
+      "setId": "bw10",
+      "name": "Kangaskhan",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-71",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-71",
+        "imageUrl": "https://images.pokemontcg.io/bw10/71_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Kangaskhan\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 100\nAttack - Call for Family [Colorless]: Search your deck for 2 Basic PokÃ©mon and put them onto your Bench. Shuffle your deck afterward.\nAttack - Comet Punch [Colorless, Colorless] 20Ã—: Flip 4 coins. This attack does 20 damage times the number of heads.\nWeakness: Fighting Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DECK_SEARCH",
+        "BENCH_POPULATE",
+        "COIN_FLIP",
+        "DAMAGE_MODIFIER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.searchDeckForNBasicToBench_nullFilter_placeAny"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.searchDeckForNBasicToBench_placesGrassPokemon"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-72",
+      "setId": "bw10",
+      "name": "Porygon",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-72",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-72",
+        "imageUrl": "https://images.pokemontcg.io/bw10/72_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Porygon\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 60\nAttack - Tackle [Colorless] 10\nWeakness: Fighting Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "Batch01CardDataIntegrityTest.pokemonCatalogData_matchesManifestAndPrintedBatchContract[bw10-72]",
+          "Batch01AttackContractTest.attackResolvesAsGenericFixedDamage[bw10-72]"
+        ],
+        "integrationTests": [
+          "Batch01IntegrationTest.pokemon_attachesFullCostAcrossTurns_attacksAndKnocksOutDefender[bw10-72]",
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-73",
+      "setId": "bw10",
+      "name": "Porygon2",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-73",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-73",
+        "imageUrl": "https://images.pokemontcg.io/bw10/73_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Porygon2\nSupertype: PokÃ©mon\nSubtypes: Stage 1\nHP: 80\nEvolves from: Porygon\nAttack - Destructive Beam [Colorless, Colorless] 30: Flip a coin. If heads, discard an Energy attached to the Defending PokÃ©mon.\nWeakness: Fighting Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "OPPONENT_ENERGY_DISCARD"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.destructiveBeam_heads_discards1EnergyFromDefender",
+          "EffectsG10Test.destructiveBeam_tails_defenderEnergyUnchanged"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.gapCoverage_resolvesThroughRealPipelineWithGenuineOutcome[bw10-73]"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-74",
+      "setId": "bw10",
+      "name": "Porygon-Z",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-74",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-74",
+        "imageUrl": "https://images.pokemontcg.io/bw10/74_hires.png",
+        "checkedAt": "2026-06-12",
+        "printedText": "Name: Porygon-Z\nSupertype: PokÃ©mon\nSubtypes: Stage 2, Team Plasma\nHP: 130\nEvolves from: Porygon2\nAbility - Plasma Transfer (Ability): As often as you like during your turn (before your attack), you may move a Plasma Energy attached to 1 of your PokÃ©mon to another of your PokÃ©mon.\nAttack - Tri Attack [Colorless, Colorless, Colorless] 50Ã—: Flip 3 coins. This attack does 50 damage times the number of heads.\nWeakness: Fighting Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "COIN_FLIP_N_HEADS_OVERRIDE_DAMAGE",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "ABILITY_NOT_DISPATCHED:PLASMA_TRANSFER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG26Test#triAttack_threeHeads_150damage",
+          "EffectsG26Test#triAttack_zeroHeads_zeroDamage",
+          "EffectsG26Test#triAttack_twoHeads_100damage",
+          "EffectsG26Test#triAttack_registrationSmoke"
+        ],
+        "integrationTests": [
+          "GameEngineIntegrationTest"
+        ],
+        "interactionTests": []
+      },
+      "certificationNotes": "Plasma Transfer (Plasma Energy movement) ability requires custom energy subtype dispatch — not yet implemented."
+    },
+    {
+      "cardId": "bw10-75",
+      "setId": "bw10",
+      "name": "Teddiursa",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-75",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-75",
+        "imageUrl": "https://images.pokemontcg.io/bw10/75_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Teddiursa\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 70\nAttack - Fury Swipes [Colorless, Colorless] 10Ã—: Flip 3 coins. This attack does 10 damage times the number of heads.\nWeakness: Fighting Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "MULTI_HIT_COIN_FLIP"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG10Test.furySwipes_overridesBaseDamage"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.coinFlip_multiFlipOverrideDamageRider_scalesWithHeadsCount"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-76",
+      "setId": "bw10",
+      "name": "Ursaring",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-76",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-76",
+        "imageUrl": "https://images.pokemontcg.io/bw10/76_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Ursaring\nSupertype: PokÃ©mon\nSubtypes: Stage 1, Team Plasma\nHP: 130\nEvolves from: Teddiursa\nAttack - Adrenalash [Colorless, Colorless, Colorless] 50: During your next turn, each of this PokÃ©mon's attacks does 50 more damage (before applying Weakness and Resistance).\nAttack - Strength [Colorless, Colorless, Colorless, Colorless] 80\nWeakness: Fighting Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "SELF_ATTACK_BOOST_NEXT_TURN"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.selfAttackBoostNextTurn_storesBoost",
+          "EffectsG1Test.selfAttackBoostNextTurn_accumulates"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.poison_poisonPowder_defenderBecomesPoisoned"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-77",
+      "setId": "bw10",
+      "name": "Chatot",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-77",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-77",
+        "imageUrl": "https://images.pokemontcg.io/bw10/77_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Chatot\nSupertype: PokÃ©mon\nSubtypes: Basic, Team Plasma\nHP: 60\nAttack - Misinformation [Colorless]: Discard all PokÃ©mon Tool cards attached to each of your opponent's PokÃ©mon.\nAttack - Tone-Deaf [Colorless, Colorless] 20: The Defending PokÃ©mon is now Confused.\nWeakness: Lightning Ã—2\nResistance: Fighting -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DISCARD_ALL_OPPONENT_TOOLS",
+        "EXCLUSIVE_STATUS_CONDITION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.discardAllToolsFromOpponent_removesAllTools",
+          "EffectsG17Test.chatot_misinformation_removesOpponentTools"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.discardAllToolsFromOpponent_removesAllTools"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-78",
+      "setId": "bw10",
+      "name": "Caitlin",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-78",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-78",
+        "imageUrl": "https://images.pokemontcg.io/bw10/78_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Caitlin\nSupertype: Trainer\nSubtypes: Supporter\nRule: Put as many cards from your hand as you like on the bottom of your deck in any order. Then, draw a card for each card you put on the bottom of your deck.\nRule: You may play only 1 Supporter card during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_SUPPORTER",
+        "HAND_TO_DECK_BOTTOM_THEN_DRAW"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.caitlin_bottomsAndDraws",
+          "TrainerG19Test.caitlin_noSelection_noOp",
+          "TrainerG19Test.caitlin_invalidIndex_throws"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-79",
+      "setId": "bw10",
+      "name": "Cover Fossil",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-79",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-79",
+        "imageUrl": "https://images.pokemontcg.io/bw10/79_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Cover Fossil\nSupertype: Trainer\nSubtypes: Item\nRule: Look at the bottom 7 cards of your deck. You may reveal a Tirtouga you find there and put it onto your Bench. Shuffle the other cards back into your deck.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "DECK_BOTTOM_SEARCH_NAMED_TO_BENCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.coverFossil_benchesTirtouga",
+          "TrainerG19Test.coverFossil_outsideBottom7_notBenched"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-80",
+      "setId": "bw10",
+      "name": "Energy Retrieval",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-80",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-80",
+        "imageUrl": "https://images.pokemontcg.io/bw10/80_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Energy Retrieval\nSupertype: Trainer\nSubtypes: Item\nRule: Put 2 basic Energy cards from your discard pile into your hand.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "DISCARD_TO_HAND_BASIC_ENERGY"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.energyRetrieval_moves2BasicEnergy",
+          "TrainerG19Test.energyRetrieval_skipsNonEnergy"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-81",
+      "setId": "bw10",
+      "name": "Iris",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-81",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-81",
+        "imageUrl": "https://images.pokemontcg.io/bw10/81_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Iris\nSupertype: Trainer\nSubtypes: Supporter\nRule: During this turn, your PokÃ©mon's attacks do 10 more damage to the Active PokÃ©mon for each Prize card your opponent has taken (before applying Weakness and Resistance).\nRule: You may play only 1 Supporter card during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_SUPPORTER",
+        "DAMAGE_BONUS_PER_PRIZE_TAKEN"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.iris_setsBonusDamageFlag",
+          "EffectsG16Test.iris_bonusDamageAppliedInDamageCalc"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.iris_bonusDamageAppliedInDamageCalc"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-82",
+      "setId": "bw10",
+      "name": "Plume Fossil",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-82",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-82",
+        "imageUrl": "https://images.pokemontcg.io/bw10/82_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Plume Fossil\nSupertype: Trainer\nSubtypes: Item\nRule: Look at the bottom 7 cards of your deck. You may reveal an Archen you find there and put it onto your Bench. Shuffle the other cards back into your deck.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "DECK_BOTTOM_SEARCH_NAMED_TO_BENCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.plumeFossil_benchesArchenOnly"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-83",
+      "setId": "bw10",
+      "name": "PokÃ©mon Catcher",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-83",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-83",
+        "imageUrl": "https://images.pokemontcg.io/bw10/83_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: PokÃ©mon Catcher\nSupertype: Trainer\nSubtypes: Item\nRule: Switch your opponent's Active PokÃ©mon with 1 of his or her Benched PokÃ©mon.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_FORCED_SWITCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG10Test.pokemonCatcher_gustsOpponent_unconditionally",
+          "TrainerG10Test.pokemonCatcher_currentPlayerUnaffected"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonCatcherAndProfessorJuniper_resolveThroughRealTrainerPlay"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-84",
+      "setId": "bw10",
+      "name": "Professor Juniper",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-84",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-84",
+        "imageUrl": "https://images.pokemontcg.io/bw10/84_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Professor Juniper\nSupertype: Trainer\nSubtypes: Supporter\nRule: Discard your hand and draw 7 cards.\nRule: You may play only 1 Supporter card during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_DRAW_DISCARD"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG10Test.juniper_discardsHandDraws7",
+          "TrainerG10Test.juniper_smallDeck_drawsAll",
+          "TrainerG10Test.juniper_emptyHand_draws7",
+          "TrainerG10Test.juniper_opponentUnaffected"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonCatcherAndProfessorJuniper_resolveThroughRealTrainerPlay"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-85",
+      "setId": "bw10",
+      "name": "Rare Candy",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-85",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-85",
+        "imageUrl": "https://images.pokemontcg.io/bw10/85_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Rare Candy\nSupertype: Trainer\nSubtypes: Item\nRule: Choose 1 of your Basic PokÃ©mon in play. If you have a Stage 2 card in your hand that evolves from that PokÃ©mon, put that card on the Basic PokÃ©mon. (This counts as evolving that PokÃ©mon.) You can't use this card during your first turn or on a Basic PokÃ©mon that was put into play this turn.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "RARE_CANDY_STAGE_SKIP_EVOLUTION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.rareCandy_evolvesBasicToStage2",
+          "TrainerG19Test.rareCandy_firstTurn_throws",
+          "TrainerG19Test.rareCandy_targetJustPlayed_throws",
+          "TrainerG19Test.rareCandy_notStage2_throws"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-86",
+      "setId": "bw10",
+      "name": "Reversal Trigger",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-86",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-86",
+        "imageUrl": "https://images.pokemontcg.io/bw10/86_hires.png",
+        "checkedAt": "2026-06-08",
+        "printedText": "Name: Reversal Trigger\nSupertype: Trainer\nSubtypes: PokÃ©mon Tool, Team Plasma\nRule: Attach a PokÃ©mon Tool to 1 of your PokÃ©mon that doesn't already have a PokÃ©mon Tool attached to it.\nRule: When the Team Plasma PokÃ©mon this card is attached to is Knocked Out by damage from an opponent's attack, search your deck for a card and put it into your hand. Shuffle your deck afterward.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TOOL_ON_KO_SEARCH",
+        "TEAM_PLASMA_CONDITIONAL"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG8Test.reversalTrigger_teamPlasmaHolder_koByOpponent_triggersSearch",
+          "EffectsG8Test.reversalTrigger_nonTeamPlasmaHolder_koByOpponent_noSearch",
+          "EffectsG8Test.reversalTrigger_teamPlasmaHolder_emptyDeck_noDecision"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonTools_modifyAttackerBonusWiring_addsBonusBeforeWeaknessResistance"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-87",
+      "setId": "bw10",
+      "name": "Root Fossil Lileep",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-87",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-87",
+        "imageUrl": "https://images.pokemontcg.io/bw10/87_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Root Fossil Lileep\nSupertype: Trainer\nSubtypes: Item\nRule: Look at the bottom 7 cards of your deck. You may reveal a Lileep you find there and put it onto your Bench. Shuffle the other cards back into your deck.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "DECK_BOTTOM_SEARCH_NAMED_TO_BENCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.rootFossil_benchFull_noOp"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-88",
+      "setId": "bw10",
+      "name": "Silver Bangle",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-88",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-88",
+        "imageUrl": "https://images.pokemontcg.io/bw10/88_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Silver Bangle\nSupertype: Trainer\nSubtypes: PokÃ©mon Tool\nRule: Attach a PokÃ©mon Tool to 1 of your PokÃ©mon that doesn't already have a PokÃ©mon Tool attached to it.\nRule: The attacks of the PokÃ©mon this card is attached to (excluding PokÃ©mon-EX) do 30 more damage to Active PokÃ©mon-EX (before applying Weakness and Resistance).\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_DAMAGE_MODIFIER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG12Test.silverBangle_vsEX_adds30",
+          "EffectsG12Test.silverBangle_attackerIsEx_noBonusEvenAgainstEX",
+          "EffectsG12Test.silverBangle_vsNonEX_noBonus"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonTools_modifyAttackerBonusWiring_addsBonusBeforeWeaknessResistance"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-89",
+      "setId": "bw10",
+      "name": "Silver Mirror",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-89",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-89",
+        "imageUrl": "https://images.pokemontcg.io/bw10/89_hires.png",
+        "checkedAt": "2026-06-08",
+        "printedText": "Name: Silver Mirror\nSupertype: Trainer\nSubtypes: PokÃ©mon Tool\nRule: Attach a PokÃ©mon Tool to 1 of your PokÃ©mon that doesn't already have a PokÃ©mon Tool attached to it.\nRule: Prevent all effects of attacks, including damage, done to the PokÃ©mon this card is attached to (excluding PokÃ©mon-EX) by your opponent's Team Plasma PokÃ©mon.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TOOL_ATTACK_IMMUNITY",
+        "TEAM_PLASMA_CONDITIONAL"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG8Test.silverMirror_nonExHolder_vsTeamPlasmaAttacker_fullImmunity",
+          "EffectsG8Test.silverMirror_exHolder_vsTeamPlasmaAttacker_noImmunity",
+          "EffectsG8Test.silverMirror_nonExHolder_vsNonPlasmaAttacker_noImmunity"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonTools_modifyAttackerBonusWiring_addsBonusBeforeWeaknessResistance"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-90",
+      "setId": "bw10",
+      "name": "Ultra Ball",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-90",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-90",
+        "imageUrl": "https://images.pokemontcg.io/bw10/90_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Ultra Ball\nSupertype: Trainer\nSubtypes: Item\nRule: Discard 2 cards from your hand. (If you can't discard 2 cards, you can't play this card.) Search your deck for a PokÃ©mon, reveal it, and put it into your hand. Shuffle your deck afterward.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_DECK_SEARCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG7Test.ultraBall_discards2Cards_setsPendingDecision",
+          "TrainerG7Test.ultraBall_revealedOptions_onlyPokemons",
+          "TrainerG7Test.ultraBall_missingDiscardCost_throwsRuleViolation",
+          "TrainerG7Test.resolveSelection_movesPokemonToHand_clearsPending"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.itemSearchAndSelectionGroup_resolvesViaPendingDecision"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-91",
+      "setId": "bw10",
+      "name": "Plasma Energy",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-91",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-91",
+        "imageUrl": "https://images.pokemontcg.io/bw10/91_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Plasma Energy\nSupertype: Energy\nSubtypes: Special, Team Plasma\nRule: This card provides Colorless Energy.",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "SPECIAL_ENERGY",
+        "PROVIDES_COLORLESS",
+        "TEAM_PLASMA_SUBTYPE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EnergyCostMatcherTest.canAfford_plasmaEnergy_satisfiesColorlessOnly"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-92",
+      "setId": "bw10",
+      "name": "G Booster",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-92",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-92",
+        "imageUrl": "https://images.pokemontcg.io/bw10/92_hires.png",
+        "checkedAt": "2026-06-08",
+        "printedText": "Name: G Booster\nSupertype: Trainer\nSubtypes: PokÃ©mon Tool, ACE SPEC, Team Plasma\nRule: Attach a PokÃ©mon Tool to 1 of your PokÃ©mon that doesn't already have a PokÃ©mon Tool attached to it.\nRule: The Genesect-EX this card is attached to can also use the attack on this card. (You still need the necessary Energy to use this attack.)\nRule: You may play as many Item cards as you like during your turn (before your attack).\nRule: You can't have more than 1 ACE SPEC card in your deck.\nAttack - G Booster [Grass, Grass, Colorless] 200: Discard 2 Energy attached to this PokÃ©mon. This attack's damage isn't affected by any effects on the Defending PokÃ©mon.",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TOOL_GRANTS_ATTACK",
+        "PIERCING_DAMAGE",
+        "DISCARD_ENERGY_COST"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG8Test.gBooster_genesectEx_grantsExtraAttack",
+          "EffectsG8Test.gBooster_nonGenesectHolder_grantsNoAttacks",
+          "EffectsG8Test.gBooster_piercing_bypassesDefenderPassive",
+          "EffectsG8Test.gBooster_discards2Energies_afterAttack"
+        ],
+        "integrationTests": [
+          "Batch02IntegrationTest.pokemonTools_modifyAttackerBonusWiring_addsBonusBeforeWeaknessResistance"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-93",
+      "setId": "bw10",
+      "name": "G Scope",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-93",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-93",
+        "imageUrl": "https://images.pokemontcg.io/bw10/93_hires.png",
+        "checkedAt": "2026-06-08",
+        "printedText": "Name: G Scope\nSupertype: Trainer\nSubtypes: PokÃ©mon Tool, ACE SPEC, Team Plasma\nRule: Attach a PokÃ©mon Tool to 1 of your PokÃ©mon that doesn't already have a PokÃ©mon Tool attached to it.\nRule: The Genesect-EX this card is attached to can also use the attack on this card. (You still need the necessary Energy to use this attack.)\nRule: You may play as many Item cards as you like during your turn (before your attack).\nRule: You can't have more than 1 ACE SPEC card in your deck.\nAttack - G Scope [Grass, Grass, Colorless]: This attack does 100 damage to 1 of your opponent's Benched PokÃ©mon. (Don't apply Weakness or Resistance for Benched PokÃ©mon.)",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "BENCH_DAMAGE",
+        "PIERCING"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG1Test.damageSingleBenchTarget_dealsCorrectDamage"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.poison_poisonPowder_defenderBecomesPoisoned"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-94",
+      "setId": "bw10",
+      "name": "Master Ball",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-94",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-94",
+        "imageUrl": "https://images.pokemontcg.io/bw10/94_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Master Ball\nSupertype: Trainer\nSubtypes: Item, ACE SPEC\nRule: Search your deck for a PokÃ©mon, reveal it, and put it into your hand. Shuffle your deck afterward.\nRule: You may play as many Item cards as you like during your turn (before your attack).\nRule: You can't have more than 1 ACE SPEC card in your deck.",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_DECK_SEARCH"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG13Test.masterBall_setsPendingDecision",
+          "TrainerG13Test.masterBall_noDiscardCostRequired"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.sycamore_discardHandAndDrawSeven"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-95",
+      "setId": "bw10",
+      "name": "Scoop Up Cyclone",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-95",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-95",
+        "imageUrl": "https://images.pokemontcg.io/bw10/95_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Scoop Up Cyclone\nSupertype: Trainer\nSubtypes: Item, ACE SPEC\nRule: Put 1 of your PokÃ©mon and all cards attached to it into your hand.\nRule: You may play as many Item cards as you like during your turn (before your attack).\nRule: You can't have more than 1 ACE SPEC card in your deck.",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_RETURN_TO_DECK"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG13Test.scoopUpCyclone_returnsToHand",
+          "TrainerG13Test.scoopUpCyclone_attachedEnergiesReturnedToHand",
+          "TrainerG13Test.scoopUpCyclone_attachedToolReturnedToHand",
+          "TrainerG13Test.scoopUpCyclone_damageCountersRemoved"
+        ],
+        "integrationTests": [
+          "Batch03IntegrationTest.scoopUpCyclone_bouncesWithAttachments"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-96",
+      "setId": "bw10",
+      "name": "Virizion-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-96",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-96",
+        "imageUrl": "https://images.pokemontcg.io/bw10/96_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Virizion-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX\nHP: 170\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Verdant Wind (Ability): Each of your PokÃ©mon that has any Grass Energy attached to it can't be affected by any Special Conditions. (Remove any Special Conditions affecting those PokÃ©mon.)\nAttack - Emerald Slash [Grass, Colorless] 50: You may search your deck for 2 Grass Energy cards and attach them to 1 of your Benched PokÃ©mon. Shuffle your deck afterward.\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_B",
+        "PREVENTS_SPECIAL_CONDITIONS",
+        "GRASS_ENERGY_GATE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.verdantWindFa_bw10_96_sameEffect"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.verdantWind_targetWithGrassEnergy_preventsStatus"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-97",
+      "setId": "bw10",
+      "name": "Genesect-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-97",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-97",
+        "imageUrl": "https://images.pokemontcg.io/bw10/97_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Genesect-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 170\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Red Signal (Ability): When you attach a Plasma Energy from your hand to this PokÃ©mon, you may switch 1 of your opponent's Benched PokÃ©mon with his or her Active PokÃ©mon.\nAttack - Megalo Cannon [Grass, Grass, Colorless] 100: Does 20 damage to 1 of your opponent's Benched PokÃ©mon. (Don't apply Weakness or Resistance for Benched PokÃ©mon.)\nWeakness: Fire Ã—2\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FORCED_SWITCH",
+        "BENCH_TARGETING",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench",
+          "EffectsG16Test.genesectEx_bw10_97_passiveRegistered"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-98",
+      "setId": "bw10",
+      "name": "Jirachi-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-98",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-98",
+        "imageUrl": "https://images.pokemontcg.io/bw10/98_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Jirachi-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX\nHP: 90\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAbility - Stellar Guidance (Ability): When you play this PokÃ©mon from your hand onto your Bench, you may search your deck for a Supporter card, reveal it, and put it into your hand. Shuffle your deck afterward.\nAttack - Hypnostrike [Metal, Colorless, Colorless] 60: Both this PokÃ©mon and the Defending PokÃ©mon are now Asleep.\nWeakness: Fire Ã—2\nResistance: Psychic -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "PASSIVE_ABILITY_H_F",
+        "ON_BENCH_PLAYED",
+        "SEARCH_SUPPORTER"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG15Test.stellarGuidanceFa_bw10_98_sameEffect"
+        ],
+        "integrationTests": [
+          "EffectsG15Test.stellarGuidance_benchPlayed_createsPendingDecision"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-99",
+      "setId": "bw10",
+      "name": "Dialga-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-99",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-99",
+        "imageUrl": "https://images.pokemontcg.io/bw10/99_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Dialga-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 180\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAttack - Reverse Edge [Psychic, Metal, Colorless] 50: Flip a coin. If heads, put a card from your discard pile into your hand.\nAttack - Fast Forward [Colorless, Colorless, Colorless, Colorless] 90: For each Plasma Energy attached to this PokÃ©mon, discard the top card of your opponent's deck.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "STADIUM_LOCK",
+        "SELF_ATTACK_LOCK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.lockOpponentStadiumNextTurn_setsFlag",
+          "EffectsG16Test.chronoWind_stadiumLocked_throwsOnPlay",
+          "EffectsG16Test.lockThisAttackNextTurn_setsForbiddenAttack"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.lockOpponentStadiumNextTurn_setsFlag"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-100",
+      "setId": "bw10",
+      "name": "Palkia-EX",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-100",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-100",
+        "imageUrl": "https://images.pokemontcg.io/bw10/100_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Palkia-EX\nSupertype: PokÃ©mon\nSubtypes: Basic, EX, Team Plasma\nHP: 180\nRule: PokÃ©mon-EX rule: When a PokÃ©mon-EX has been Knocked Out, your opponent takes 2 Prize cards.\nAttack - Strafe [Colorless, Colorless, Colorless] 50: You may switch this PokÃ©mon with 1 of your Benched PokÃ©mon.\nAttack - Dimension Heal [Grass, Water, Colorless, Colorless] 80: Heal from this PokÃ©mon 20 damage for each Plasma Energy attached to this PokÃ©mon.\nWeakness: Dragon Ã—2\nRetreat cost: Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FORCED_SWITCH",
+        "RETURN_ENERGY_TO_HAND",
+        "BENCH_TARGETING",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench",
+          "EffectsG16Test.returnEnergiesOfTypeToHand_removesFromAttacherAddsToHand"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.forceOpponentBenchSwitch_swapsActiveAndBench"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-101",
+      "setId": "bw10",
+      "name": "Iris",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-101",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-101",
+        "imageUrl": "https://images.pokemontcg.io/bw10/101_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Iris\nSupertype: Trainer\nSubtypes: Supporter\nRule: During this turn, your PokÃ©mon's attacks do 10 more damage to the Active PokÃ©mon for each Prize card your opponent has taken (before applying Weakness and Resistance).\nRule: You may play only 1 Supporter card during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_SUPPORTER",
+        "DAMAGE_BONUS_PER_PRIZE_TAKEN"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG16Test.iris_setsBonusDamageFlag",
+          "EffectsG16Test.iris_bonusDamageAppliedInDamageCalc"
+        ],
+        "integrationTests": [
+          "EffectsG16Test.iris_bonusDamageAppliedInDamageCalc"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-102",
+      "setId": "bw10",
+      "name": "Exeggcute",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-102",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-102",
+        "imageUrl": "https://images.pokemontcg.io/bw10/102_hires.png",
+        "checkedAt": "2026-06-12",
+        "printedText": "Name: Exeggcute\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 30\nAbility - Propagation (Ability): Once during your turn (before your attack), if this PokÃ©mon is in your discard pile, you may put this PokÃ©mon into your hand.\nAttack - Seed Bomb [Grass, Colorless] 20\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "FIXED_DAMAGE_ATTACK",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "ABILITY_NOT_DISPATCHED:PROPAGATION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG26Test#tierA_noRegisteredEffect_baseDamageFallthrough"
+        ],
+        "integrationTests": [
+          "GameEngineIntegrationTest"
+        ],
+        "interactionTests": []
+      },
+      "certificationNotes": "Seed Bomb is fixed damage; no effect registration needed. Propagation ability (self-retrieve from discard) requires discard-pile action dispatch — not yet implemented."
+    },
+    {
+      "cardId": "bw10-103",
+      "setId": "bw10",
+      "name": "Virizion",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-103",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-103",
+        "imageUrl": "https://images.pokemontcg.io/bw10/103_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Virizion\nSupertype: PokÃ©mon\nSubtypes: Basic\nHP: 110\nAttack - Double Draw [Colorless]: Draw 2 cards.\nAttack - Leaf Wallop [Grass, Colorless] 40: During your next turn, this PokÃ©mon's Leaf Wallop does 40 more damage (before applying Weakness and Resistance).\nWeakness: Fire Ã—2\nResistance: Water -20\nRetreat cost: Colorless",
+        "authorityUrls": [
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/",
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg"
+        ]
+      },
+      "mechanics": [
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "DRAW",
+        "SELF_ATTACK_BOOST_NEXT_TURN"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG17Test.drawCards_addsCardsToHand",
+          "EffectsG1Test.selfAttackBoostNextTurn_storesBoost"
+        ],
+        "integrationTests": [
+          "EffectsG17Test.drawCards_addsCardsToHand"
+        ],
+        "interactionTests": []
+      }
+    },
+    {
+      "cardId": "bw10-104",
+      "setId": "bw10",
+      "name": "Dusknoir",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-104",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-104",
+        "imageUrl": "https://images.pokemontcg.io/bw10/104_hires.png",
+        "checkedAt": "2026-06-12",
+        "printedText": "Name: Dusknoir\nSupertype: PokÃ©mon\nSubtypes: Stage 2\nHP: 130\nEvolves from: Dusclops\nAbility - Sinister Hand (Ability): As often as you like during your turn (before your attack), you may move 1 damage counter from 1 of your opponent's PokÃ©mon to another of your opponent's PokÃ©mon.\nAttack - Shadow Punch [Psychic, Colorless, Colorless, Colorless] 60: This attack's damage isn't affected by Resistance.\nWeakness: Darkness Ã—2\nRetreat cost: Colorless, Colorless, Colorless",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "IGNORE_RESISTANCE",
+        "ENERGY_COST_MATCHING",
+        "WEAKNESS_RESISTANCE",
+        "ABILITY_NOT_DISPATCHED:SINISTER_HAND"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "EffectsG26Test#shadowPunch_setsIgnoreResistanceFlag",
+          "EffectsG26Test#shadowPunch_registrationSmoke"
+        ],
+        "integrationTests": [
+          "GameEngineIntegrationTest"
+        ],
+        "interactionTests": []
+      },
+      "certificationNotes": "Sinister Hand (move damage counters among opponent Pokémon) requires manual action dispatch — not yet implemented."
+    },
+    {
+      "cardId": "bw10-105",
+      "setId": "bw10",
+      "name": "Rare Candy",
+      "status": "CERTIFIED",
+      "source": {
+        "sourcePrintingId": "bw10-105",
+        "apiUrl": "https://api.pokemontcg.io/v2/cards/bw10-105",
+        "imageUrl": "https://images.pokemontcg.io/bw10/105_hires.png",
+        "checkedAt": "2026-06-07",
+        "printedText": "Name: Rare Candy\nSupertype: Trainer\nSubtypes: Item\nRule: Choose 1 of your Basic PokÃ©mon in play. If you have a Stage 2 card in your hand that evolves from that PokÃ©mon, put that card on the Basic PokÃ©mon. (This counts as evolving that PokÃ©mon.) You can't use this card during your first turn or on a Basic PokÃ©mon that was put into play this turn.\nRule: You may play as many Item cards as you like during your turn (before your attack).",
+        "authorityUrls": [
+          "https://play.pokemon.com/en-us/resources/rules/?category=tcg",
+          "https://play.pokemon.com/en-us/resources/documents/tcg-errata/",
+          "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/"
+        ]
+      },
+      "mechanics": [
+        "TRAINER_ITEM",
+        "RARE_CANDY_STAGE_SKIP_EVOLUTION"
+      ],
+      "evidence": {
+        "textVerified": true,
+        "rulingVerified": true,
+        "currentRulesVerified": true,
+        "contractTests": [
+          "TrainerG19Test.rareCandy_evolvesBasicToStage2",
+          "TrainerG19Test.rareCandy_wrongLine_throws"
+        ],
+        "integrationTests": [
+          "CertifiedOnlyDeckGameStartTest.legalCertifiedOnlyDeck_createsAndStartsGame"
+        ],
+        "interactionTests": []
+      }
+    }
+  ]
+}

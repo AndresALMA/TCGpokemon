@@ -1,0 +1,99 @@
+<div class="deck-style-screen common-section-bg">
+  <div class="deck-style-grid-overlay"></div>
+
+  <header class="deck-style-topbar">
+    <a [routerLink]="backLink()" class="deck-style-back" aria-label="Volver al mazo">
+      <i class="fi fi-rr-arrow-left text-[24px] leading-none"></i>
+    </a>
+
+    <div class="deck-style-title">
+      <span>DECK BUILDER</span>
+      <strong>{{ deck()?.name ?? 'Cargando mazo...' }}</strong>
+    </div>
+
+    <div class="deck-style-counter">
+      <span>ESTILOS</span>
+      <strong>{{ styleOptions.length }}</strong>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="deck-style-alert" aria-live="polite" aria-atomic="true">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="goBack()" aria-label="Volver">
+        <i class="fi fi-rr-cross text-[12px] leading-none"></i>
+      </button>
+    </div>
+  }
+
+  <main class="deck-style-layout">
+    <section class="deck-style-preview-panel" aria-label="Previsualizacion del estilo">
+      <div class="deck-style-preview-head">
+        <span>PREVIEW</span>
+        <strong>{{ selectedStyle().name }}</strong>
+      </div>
+
+      <div class="deck-style-preview-frame">
+        @if (loading()) {
+          <div class="deck-style-preview-skeleton"></div>
+        } @else {
+          <img
+            [ngSrc]="selectedStyle().imageUrl"
+            [alt]="selectedStyle().name"
+            width="960"
+            height="672"
+            priority
+          >
+        }
+      </div>
+
+      <div class="deck-style-preview-foot">
+        <div>
+          <span>BARAJA</span>
+          <strong>{{ deck()?.name ?? 'Sin nombre' }}</strong>
+        </div>
+        <div>
+          <span>ACTIVO</span>
+          <strong>{{ selectedStyle().name }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="deck-style-library" aria-label="Biblioteca de estilos">
+      <header class="deck-style-library-head">
+        <div>
+          <span>GALERIA</span>
+          <h1>Estilo del mazo</h1>
+        </div>
+        <button type="button" class="deck-style-accept" (click)="goBack()" [disabled]="loading()">
+          <i class="fi fi-rr-arrow-right text-[18px] leading-none"></i>
+          VOLVER
+        </button>
+      </header>
+
+      <div class="deck-style-card-grid">
+        @for (style of styleOptions; track style.key) {
+          <button
+            type="button"
+            class="deck-style-card"
+            [class.is-selected]="selectedStyleKey() === style.key"
+            (click)="applyStyle(style.key)"
+            [disabled]="loading()"
+          >
+            <span class="deck-style-card-image">
+              <img
+                [ngSrc]="style.imageUrl"
+                [alt]="style.name"
+                width="360"
+                height="252"
+                loading="lazy"
+              >
+            </span>
+            <strong>{{ style.name }}</strong>
+            <em>@if (selectedStyleKey() === style.key) { APLICADO } @else { SELECCIONAR }</em>
+          </button>
+        }
+      </div>
+    </section>
+  </main>
+</div>

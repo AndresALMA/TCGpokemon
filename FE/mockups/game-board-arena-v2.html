@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup v2 — Arena premium (sin Energy Zone, theming dinámico)</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<style>
+  :root {
+    --frame-blue: #1c3a66;
+    --frame-blue-light: #3f7fd1;
+    --frame-gold: #d9a441;
+    --frame-gold-light: #f8c14a;
+    --bg-deep: #03050b;
+    --panel: rgba(10, 16, 28, 0.92);
+    --panel-border: rgba(120, 170, 255, 0.18);
+    --text-dim: #93a3bd;
+    --frame-metal-1: #cfd9ea;
+    --frame-metal-2: #5c6b85;
+
+    /* Battlefield theme tokens — swapped per type, only affects the playable surface + backdrop glow */
+    --field-a: #0a3a78;
+    --field-b: #f0a93c;
+    --field-glow-a: #4fb4ff;
+    --field-glow-b: #ffd27a;
+  }
+
+  [data-theme="fire"]     { --field-a: #6e0f0f; --field-b: #ff7a1a; --field-glow-a: #ff5a3d; --field-glow-b: #ffb15e; }
+  [data-theme="water"]    { --field-a: #073566; --field-b: #14c2d6; --field-glow-a: #3fc8ff; --field-glow-b: #7fe9ff; }
+  [data-theme="grass"]    { --field-a: #0f4424; --field-b: #58e06a; --field-glow-a: #4be07f; --field-glow-b: #aaffb0; }
+  [data-theme="electric"] { --field-a: #6e5c06; --field-b: #fff45e; --field-glow-a: #ffe65e; --field-glow-b: #fff7b0; }
+  [data-theme="psychic"]  { --field-a: #3d0e63; --field-b: #c46bff; --field-glow-a: #b366ff; --field-glow-b: #ee9bff; }
+  [data-theme="dark"]     { --field-a: #15101f; --field-b: #4a3a6e; --field-glow-a: #8a6eff; --field-glow-b: #b39bff; }
+  [data-theme="metal"]    { --field-a: #2c3340; --field-b: #c7d2e0; --field-glow-a: #9fb0c9; --field-glow-b: #e8eef7; }
+  [data-theme="fighting"] { --field-a: #4a2410; --field-b: #c98a3f; --field-glow-a: #e0a157; --field-glow-b: #ffd9a0; }
+  [data-theme="neutral"]  { --field-a: #0a3a78; --field-b: #f0a93c; --field-glow-a: #4fb4ff; --field-glow-b: #ffd27a; }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #eef6ff;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg-deep);
+  }
+
+  /* ===================== ATMOSPHERIC BACKDROP ===================== */
+  .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+  .backdrop .stars {
+    position: absolute; inset: -10%;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 28% 64%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 44% 12%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 62% 80%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 76% 30%, rgba(255,255,255,0.85), transparent),
+      radial-gradient(1px 1px at 88% 58%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 8% 76%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 52% 46%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.5px 1.5px at 95% 14%, rgba(255,255,255,0.8), transparent);
+    animation: twinkle 6s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.95; } }
+  .backdrop .blob {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
+    transition: background 0.5s ease;
+  }
+  .backdrop .blob.a { width: 560px; height: 560px; top: -16%; left: -8%; background: var(--field-glow-a); }
+  .backdrop .blob.b { width: 520px; height: 520px; bottom: -18%; right: -6%; background: var(--field-glow-b); }
+  .backdrop .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,2,8,0.55) 80%, rgba(0,2,8,0.92) 100%);
+  }
+
+  .note {
+    position: fixed;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px; padding: 6px 18px; font-size: 12px; z-index: 999;
+    color: #cbd5e1; backdrop-filter: blur(6px); display: flex; gap: 10px; align-items: center;
+  }
+  .note select {
+    background: #11192b; color: #eef6ff; border: 1px solid var(--panel-border);
+    border-radius: 6px; padding: 2px 6px; font-size: 11px;
+  }
+
+  /* ===================== EDIT MODE: arrastrar piezas para indicar posición ===================== */
+  .edit-controls {
+    position: fixed; bottom: 8px; left: 8px; z-index: 1000;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .edit-controls button {
+    background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.2);
+    color: #eef6ff; font-size: 11px; padding: 6px 10px; border-radius: 8px;
+    cursor: pointer; backdrop-filter: blur(6px); text-align: left;
+  }
+  .edit-controls button.active { border-color: var(--frame-gold-light); color: var(--frame-gold-light); }
+  .positions-panel {
+    background: rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 8px 10px; font-size: 10px; color: #cdd9ee;
+    white-space: pre; max-width: 320px; max-height: 40vh; overflow: auto; display: none;
+  }
+  .positions-panel.visible { display: block; }
+
+  body.edit-mode .draggable {
+    outline: 1.5px dashed rgba(255, 214, 130, 0.8);
+    outline-offset: 3px;
+    cursor: grab;
+  }
+  body.edit-mode .draggable:active { cursor: grabbing; }
+  body.edit-mode .draggable.dragging { z-index: 200; opacity: 0.92; }
+
+  /* ===================== APP SHELL ===================== */
+  .app {
+    position: relative; z-index: 1;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-right: 64px; /* deja lugar al side-rail fijo */
+  }
+
+  /* ===================== ARENA (left, main) ===================== */
+  .arena {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    padding: 14px 18px 10px 18px;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  /* ---- player info rows (top = opponent, mirrored bottom = player) ----
+     esquema fijo en ambas filas: Banner+Premios en la esquina interna (izquierda),
+     Mazo+Descarte en la esquina externa (derecha, del lado del riel) ---- */
+  .player-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  /* ---- fila del rival: premios + banner lado a lado, agrupados a la izquierda ---- */
+  .row-cluster { display: flex; align-items: flex-start; gap: 14px; }
+
+  .trainer-banner {
+    text-align: center; padding: 6px 14px;
+    border-radius: 8px; min-width: 140px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(8,12,20,0.85));
+    border: 1.5px solid var(--glow);
+    box-shadow: 0 0 8px var(--glow), 0 3px 8px rgba(0,0,0,0.45);
+  }
+  .trainer-banner.rival { --glow: var(--field-glow-a); padding: 8px 20px; min-width: 175px; }
+  .trainer-banner.player { --glow: var(--field-glow-b); padding: 8px 20px; min-width: 182px; }
+  .trainer-banner .name { font-size: 14px; font-weight: 700; letter-spacing: .03em; display: block; }
+  .trainer-banner .sub { font-size: 10px; color: var(--text-dim); letter-spacing: .04em; }
+  .trainer-banner .sub .currency { color: var(--frame-gold-light); }
+  .trainer-banner.rival .name, .trainer-banner.player .name { font-size: 18px; }
+  .trainer-banner.rival .sub, .trainer-banner.player .sub { font-size: 13px; }
+
+  .prize-display-flat { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .prize-display-flat .label { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .prize-display-flat.rival .label, .prize-display-flat.player .label { font-size: 12px; }
+  .prize-row-flat { display: flex; }
+  .prize-card-flat {
+    width: 50px; height: 36px; border-radius: 6px; margin-left: -25px;
+    background: linear-gradient(160deg, #1c3a66, #0c1b33);
+    border: 1.5px solid var(--glow);
+    box-shadow: 0 0 7px var(--glow), 0 2px 7px rgba(0,0,0,.5);
+  }
+  .prize-row-flat.rival .prize-card-flat { --glow: var(--field-glow-a); width: 83px; height: 59px; margin-left: -41px; }
+  .prize-row-flat.player .prize-card-flat { --glow: var(--field-glow-b); width: 90px; height: 65px; margin-left: -45px; }
+  .prize-card-flat:first-child { margin-left: 0 !important; }
+
+  .side-resources { display: flex; gap: 20px; align-items: center; }
+  .resource-stack { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .resource-stack .label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .stack-visual { position: relative; width: 70px; height: 94px; }
+  .stack-visual .layer {
+    position: absolute; inset: 0; border-radius: 8px;
+    background: linear-gradient(160deg, var(--frame-blue-light), var(--frame-blue));
+    border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 4px 10px rgba(0,0,0,.5);
+  }
+  .stack-visual .layer:nth-child(2) { transform: translate(4px, -6px); opacity: .7; }
+  .stack-visual .layer:nth-child(3) { transform: translate(8px, -12px); opacity: .45; }
+  .stack-visual .count {
+    position: absolute; bottom: -8px; right: -8px;
+    background: #0b1322; border: 1px solid var(--frame-gold-light);
+    color: var(--frame-gold-light); font-size: 12px; font-weight: 700;
+    border-radius: 999px; padding: 2px 8px;
+  }
+
+  /* ---- fila del campo: mascota (rival) | tablero | mascota (jugador), laterales mirando al centro ---- */
+  .battlefield-row {
+    display: flex; align-items: center; gap: 16px;
+    height: 100%; min-height: 0;
+  }
+
+  /* ---- mascot platform: pedestal (dais + holo column + contact shadow) ---- */
+  .mascot-dock {
+    position: relative; width: 135px; height: 145px; flex-shrink: 0;
+  }
+  .mascot-dock.rival { --glow: var(--field-glow-a); }
+  .mascot-dock.player { --glow: var(--field-glow-b); }
+
+  .mascot-dock .holo-column {
+    position: absolute; left: 50%; bottom: 38px; width: 70px; height: 98px; transform: translateX(-50%);
+    background: linear-gradient(to top, var(--glow) 0%, transparent 85%);
+    opacity: 0.22; filter: blur(5px);
+    clip-path: polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%);
+    animation: column-pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes column-pulse { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.3; } }
+
+  .mascot-dock .model-stage {
+    position: absolute; left: 50%; bottom: 33px; width: 98px; height: 98px; transform: translateX(-50%); z-index: 2;
+  }
+  .mascot-dock .model-stage model-viewer {
+    width: 100%; height: 100%; --poster-color: transparent;
+    filter: drop-shadow(0 8px 6px rgba(0,0,0,0.55));
+  }
+  .mascot-dock .contact-shadow {
+    position: absolute; left: 50%; bottom: 33px; width: 60px; height: 13px; transform: translateX(-50%);
+    border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.55), transparent 75%); z-index: 2;
+  }
+
+  .mascot-dock .dais { position: absolute; left: 0; right: 0; bottom: 0; height: 53px; }
+  .mascot-dock .dais .disc { position: absolute; left: 0; right: 0; border-radius: 50%; }
+  .mascot-dock .dais .disc.base {
+    bottom: 0; height: 38px;
+    background: linear-gradient(180deg, #2a3346 0%, #11151f 60%, #060810 100%);
+    box-shadow: 0 12px 16px rgba(0,0,0,0.6), inset 0 1px 3px rgba(255,255,255,0.08);
+  }
+  .mascot-dock .dais .disc.rim {
+    bottom: 25px; height: 25px;
+    background: linear-gradient(180deg, var(--frame-metal-1), var(--frame-metal-2) 55%, #2a3346 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+  }
+  .mascot-dock .dais .disc.top {
+    bottom: 31px; height: 18px;
+    background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.12), transparent 70%),
+                linear-gradient(180deg, #161d2c, #0a0e16);
+  }
+  .mascot-dock .dais .glow-ring {
+    position: absolute; bottom: 31px; left: 8%; right: 8%; height: 16px; border-radius: 50%;
+    border: 1.2px solid var(--glow); box-shadow: 0 0 12px var(--glow), inset 0 0 8px var(--glow); opacity: 0.85;
+  }
+  .mascot-dock .dais .glow-ring.outer {
+    bottom: 3px; left: -4%; right: -4%; height: 38px; opacity: 0.32; border-width: 1px;
+  }
+
+  .mascot-dock .emote-bubble {
+    position: absolute; top: 2px; right: -2px; z-index: 3;
+    background: #11192b; border: 1px solid var(--panel-border);
+    border-radius: 999px; padding: 3px 6px; font-size: 12px;
+  }
+
+  /* ---- battlefield: layered metal frame + perspective + real lightning ---- */
+  .battlefield-stage {
+    perspective: 1500px;
+    min-height: 0;
+    height: 100%;
+    flex: 1; min-width: 0;
+  }
+  .battlefield {
+    position: relative; height: 100%;
+    transform: rotateX(9deg);
+    transform-style: preserve-3d;
+    border-radius: 18px;
+  }
+  .frame-outer {
+    position: absolute; inset: 0;
+    border-radius: 18px; padding: 8px;
+    background: linear-gradient(155deg, var(--frame-metal-1) 0%, var(--frame-metal-2) 45%, #1a2030 100%);
+    box-shadow: 0 24px 44px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .frame-inner {
+    position: relative; height: 100%;
+    border-radius: 13px; padding: 5px;
+    background: linear-gradient(155deg, #232b3d, #0a0e16);
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.1), inset 0 -3px 10px rgba(0,0,0,0.65);
+  }
+  .frame-seam {
+    position: absolute; inset: 5px; border-radius: 9px; pointer-events: none;
+    border: 1px solid rgba(255, 214, 130, 0.45);
+    box-shadow: 0 0 10px rgba(255, 214, 130, 0.3), inset 0 0 10px rgba(255, 214, 130, 0.12);
+  }
+  .battlefield-surface {
+    position: relative; height: 100%;
+    border-radius: 9px; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.07), transparent 55%),
+      linear-gradient(90deg, var(--field-a) 0%, #04060c 47%, #04060c 53%, var(--field-b) 100%);
+    transition: background 0.4s ease;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    padding: 12px 56px;
+  }
+  .battlefield-surface::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,0.45) 100%);
+    pointer-events: none;
+  }
+
+  .lightning-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.8; mix-blend-mode: screen; }
+  .lightning-svg .bolt-a { stroke: var(--field-glow-a); }
+  .lightning-svg .bolt-b { stroke: var(--field-glow-b); }
+  .lightning-svg path { fill: none; stroke-width: 1.2; filter: url(#bf-glow); animation: flicker 2.4s ease-in-out infinite; }
+  .lightning-svg path:nth-child(odd) { animation-delay: 0.6s; }
+  @keyframes flicker { 0%, 100% { opacity: 0.3; } 45% { opacity: 0.85; } 55% { opacity: 0.45; } }
+
+  .bench-row { position: relative; display: flex; justify-content: center; gap: 16px; align-self: start; z-index: 1; }
+  .bench-row.bottom { align-self: end; }
+  .bench-slot {
+    width: 64px; height: 86px; border-radius: 8px;
+    border: 1.5px dashed rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.03);
+  }
+  .bench-slot.filled {
+    border-style: solid;
+    background: linear-gradient(160deg, var(--frame-blue-light), var(--frame-blue));
+  }
+
+  /* activos lado a lado: rival siempre a la izquierda, jugador siempre a la derecha */
+  .active-row {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center; gap: 46px;
+  }
+  .active-label {
+    position: absolute; font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    top: -13px;
+  }
+  .active-label.rival { left: calc(50% - 46px/2 - 76px); color: var(--field-glow-a); text-shadow: 0 0 8px var(--field-glow-a); }
+  .active-label.player { left: calc(50% + 46px/2 + 2px); color: var(--field-glow-b); text-shadow: 0 0 8px var(--field-glow-b); }
+  .active-slot {
+    width: 138px; height: 178px; border-radius: 13px;
+    border: 2px solid rgba(255,255,255,0.45);
+    background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(0,0,0,0.32));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text-dim);
+  }
+  .active-slot.rival { box-shadow: 0 0 22px var(--field-glow-a); }
+  .active-slot.player { box-shadow: 0 0 22px var(--field-glow-b); }
+
+  /* ---- hand row: abanico, cartas grandes y legibles ---- */
+  .hand-row {
+    display: flex; justify-content: center; align-items: flex-end; gap: 0;
+    height: 190px; padding-top: 40px;
+  }
+  .hand-card {
+    width: 128px; height: 176px; border-radius: 10px; margin-left: -46px;
+    background: linear-gradient(160deg, #1c3a66, #0c1b33);
+    border: 1.5px solid rgba(255,255,255,0.3); box-shadow: 0 6px 14px rgba(0,0,0,.55);
+    transform-origin: bottom center;
+    transform: rotate(var(--r, 0deg));
+    transition: transform 0.15s ease;
+  }
+  .hand-card:first-child { margin-left: 0; }
+  .hand-card:nth-child(1) { --r: -16deg; }
+  .hand-card:nth-child(2) { --r: -9.5deg; }
+  .hand-card:nth-child(3) { --r: -3deg; }
+  .hand-card:nth-child(4) { --r: 3deg; }
+  .hand-card:nth-child(5) { --r: 9.5deg; }
+  .hand-card:nth-child(6) { --r: 16deg; }
+  .hand-card:hover { transform: rotate(var(--r, 0deg)) translateY(-22px) scale(1.04); z-index: 2; }
+
+  /* ===================== RIGHT SIDE RAIL (siempre visible, angosto) ===================== */
+  .side-rail {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 6;
+    width: 64px;
+    background: var(--panel);
+    border-left: 1px solid var(--panel-border);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 14px 0 16px;
+    gap: 10px;
+  }
+  .rail-icon-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--panel-border);
+    color: #eef6ff; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+  }
+  .rail-icon-btn.active { border-color: var(--frame-gold-light); box-shadow: 0 0 10px rgba(248,193,74,0.4); }
+  .rail-icon-btn .badge {
+    position: absolute; top: -4px; right: -4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #ef4444; font-size: 9px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .rail-spacer { flex: 1; }
+
+  .rail-timer { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .rail-timer .label { font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .rail-timer .value { font-size: 15px; font-weight: 700; color: var(--frame-gold-light); }
+
+  .rail-btn {
+    width: 46px; height: 46px; border-radius: 12px;
+    border: none; cursor: pointer;
+    font-size: 9px; font-weight: 700; letter-spacing: .03em;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .rail-btn.end-turn {
+    background: linear-gradient(160deg, var(--frame-gold-light), var(--frame-gold));
+    color: #1a1206;
+  }
+  .rail-btn.surrender {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(239,68,68,0.45);
+    color: #f3a6a6;
+  }
+
+  /* ===================== SLIDE-OUT DRAWERS (chat / registro) ===================== */
+  .drawer {
+    position: fixed; top: 0; right: 64px; bottom: 0; z-index: 5;
+    width: 300px;
+    background: var(--panel);
+    border-left: 1px solid var(--panel-border);
+    box-shadow: -12px 0 30px rgba(0,0,0,0.45);
+    padding: 16px 14px;
+    display: flex; flex-direction: column; gap: 12px;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer h4 {
+    margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-dim); display: flex; justify-content: space-between; align-items: center;
+  }
+  .drawer h4 .close-x { cursor: pointer; color: var(--text-dim); }
+  .drawer .chat-body { font-size: 12px; color: var(--text-dim); padding: 10px 0; text-align: center; flex: 1; }
+
+  .log-entry { font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: #cdd9ee; }
+  .log-entry .time { color: var(--text-dim); float: right; }
+</style>
+</head>
+<body data-theme="neutral">
+<div class="backdrop">
+  <div class="stars"></div>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="edit-controls">
+  <button id="edit-toggle">🖐️ Modo edición (arrastrar + rueda = tamaño)</button>
+  <button id="show-positions">📋 Mostrar posiciones</button>
+  <button id="reset-positions">↺ Resetear posiciones</button>
+  <pre class="positions-panel" id="positions-output"></pre>
+</div>
+
+<div class="note">
+  Mockup v2 — Arena premium · sin Energy Zone · theme afecta campo + ambiente
+  <select onchange="document.body.setAttribute('data-theme', this.value)">
+    <option value="neutral">Neutral</option>
+    <option value="fire">Fuego</option>
+    <option value="water">Agua</option>
+    <option value="grass">Planta</option>
+    <option value="electric">Eléctrico</option>
+    <option value="psychic">Psíquico</option>
+    <option value="dark">Siniestro</option>
+    <option value="metal">Metálico</option>
+    <option value="fighting">Lucha</option>
+  </select>
+</div>
+
+<div class="app">
+  <!-- ===================== ARENA ===================== -->
+  <div class="arena">
+
+    <!-- Opponent row -->
+    <div class="player-row">
+      <div class="row-cluster">
+        <div class="prize-display-flat rival draggable" data-label="Premios (rival)">
+          <span class="label">Premios · 6</span>
+          <div class="prize-row-flat rival">
+            <div class="prize-card-flat"></div><div class="prize-card-flat"></div><div class="prize-card-flat"></div>
+            <div class="prize-card-flat"></div><div class="prize-card-flat"></div><div class="prize-card-flat"></div>
+          </div>
+        </div>
+        <div class="trainer-banner rival draggable" data-label="Banner entrenador (rival)">
+          <span class="name">Rival</span>
+          <span class="sub">Entrenador · <span class="currency">⛁ 1.250</span></span>
+        </div>
+      </div>
+      <div class="side-resources draggable" data-label="Mazo+Descarte (rival)">
+        <div class="resource-stack">
+          <span class="label">Mazo</span>
+          <div class="stack-visual">
+            <div class="layer"></div><div class="layer"></div><div class="layer"></div>
+            <span class="count">32</span>
+          </div>
+        </div>
+        <div class="resource-stack">
+          <span class="label">Descarte</span>
+          <div class="stack-visual">
+            <div class="layer"></div>
+            <span class="count">7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campo: mascota rival (izq, lado azul) | tablero | mascota jugador (der, lado dorado) -->
+    <div class="battlefield-row">
+      <div class="mascot-dock rival draggable" data-label="Mascota (rival)">
+        <span class="emote-bubble">👍</span>
+        <div class="holo-column"></div>
+        <div class="model-stage">
+          <model-viewer src="../public/assets/ptcgl/pets/charizard.glb" camera-controls="false" auto-rotate disable-zoom></model-viewer>
+        </div>
+        <div class="contact-shadow"></div>
+        <div class="dais">
+          <div class="glow-ring outer"></div>
+          <div class="disc base"></div>
+          <div class="disc rim"></div>
+          <div class="glow-ring"></div>
+          <div class="disc top"></div>
+        </div>
+      </div>
+
+      <div class="battlefield-stage draggable" data-label="Tablero (battlefield)">
+        <div class="battlefield">
+          <div class="frame-outer">
+            <div class="frame-inner">
+              <div class="frame-seam"></div>
+              <div class="battlefield-surface">
+                <svg class="lightning-svg" viewBox="0 0 920 420" preserveAspectRatio="none">
+                  <defs>
+                    <filter id="bf-glow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="2" result="b" />
+                      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                  </defs>
+                  <path class="bolt-a" d="M 30 50 L 140 95 L 115 130 L 230 180 L 195 205 L 330 240" />
+                  <path class="bolt-a" d="M 25 380 L 130 335 L 105 300 L 220 250 L 190 225 L 320 190" />
+                  <path class="bolt-a" d="M 80 215 L 190 205 L 220 230 L 290 205" />
+                  <path class="bolt-b" d="M 890 55 L 780 100 L 805 135 L 690 185 L 725 210 L 590 245" />
+                  <path class="bolt-b" d="M 895 375 L 790 330 L 815 295 L 700 245 L 730 220 L 600 185" />
+                  <path class="bolt-b" d="M 840 215 L 730 205 L 700 230 L 630 205" />
+                </svg>
+
+                <div class="bench-row top">
+                  <div class="bench-slot filled"></div>
+                  <div class="bench-slot"></div>
+                  <div class="bench-slot filled"></div>
+                  <div class="bench-slot"></div>
+                  <div class="bench-slot"></div>
+                </div>
+
+                <div class="active-row">
+                  <span class="active-label rival">Activo rival</span>
+                  <div class="active-slot rival">Pokémon activo rival</div>
+                  <div class="active-slot player">Tu Pokémon activo</div>
+                  <span class="active-label player">Tu activo</span>
+                </div>
+
+                <div class="bench-row bottom">
+                  <div class="bench-slot filled"></div>
+                  <div class="bench-slot"></div>
+                  <div class="bench-slot filled"></div>
+                  <div class="bench-slot filled"></div>
+                  <div class="bench-slot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mascot-dock player draggable" data-label="Mascota (vos)">
+        <span class="emote-bubble">😄</span>
+        <div class="holo-column"></div>
+        <div class="model-stage">
+          <model-viewer src="../public/assets/ptcgl/pets/snorlax.glb" camera-controls="false" auto-rotate disable-zoom></model-viewer>
+        </div>
+        <div class="contact-shadow"></div>
+        <div class="dais">
+          <div class="glow-ring outer"></div>
+          <div class="disc base"></div>
+          <div class="disc rim"></div>
+          <div class="glow-ring"></div>
+          <div class="disc top"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player row: mazo/descarte izquierda, banner centro, premios derecha -->
+    <div class="player-row">
+      <div class="side-resources draggable" data-label="Mazo+Descarte (vos)">
+        <div class="resource-stack">
+          <span class="label">Mazo</span>
+          <div class="stack-visual">
+            <div class="layer"></div><div class="layer"></div><div class="layer"></div>
+            <span class="count">31</span>
+          </div>
+        </div>
+        <div class="resource-stack">
+          <span class="label">Descarte</span>
+          <div class="stack-visual">
+            <div class="layer"></div>
+            <span class="count">6</span>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-banner player draggable" data-label="Banner entrenador (vos)">
+        <span class="name">Vos</span>
+        <span class="sub">Retador · <span class="currency">⛁ 1.375</span></span>
+      </div>
+      <div class="prize-display-flat player draggable" data-label="Premios (vos)">
+        <span class="label">Premios · 6</span>
+        <div class="prize-row-flat player">
+          <div class="prize-card-flat"></div><div class="prize-card-flat"></div><div class="prize-card-flat"></div>
+          <div class="prize-card-flat"></div><div class="prize-card-flat"></div><div class="prize-card-flat"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hand -->
+    <div class="hand-row draggable" data-label="Mano">
+      <div class="hand-card"></div><div class="hand-card"></div><div class="hand-card"></div>
+      <div class="hand-card"></div><div class="hand-card"></div><div class="hand-card"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== SIDE RAIL (siempre visible) ===================== -->
+<div class="side-rail">
+  <button class="rail-icon-btn" title="Chat" onclick="document.getElementById('chat-drawer').classList.toggle('open')">💬</button>
+  <button class="rail-icon-btn" title="Registro" onclick="document.getElementById('log-drawer').classList.toggle('open')">📜</button>
+
+  <div class="rail-spacer"></div>
+
+  <div class="rail-timer">
+    <span class="label">Turno</span>
+    <span class="value">23:45</span>
+  </div>
+
+  <button class="rail-btn end-turn">Pasar<br>turno</button>
+  <button class="rail-btn surrender">Rendirse</button>
+</div>
+
+<!-- ===================== DRAWER: CHAT ===================== -->
+<div class="drawer" id="chat-drawer">
+  <h4>Chat <span class="close-x" onclick="document.getElementById('chat-drawer').classList.remove('open')">✕</span></h4>
+  <div class="chat-body">No hay mensajes todavía.</div>
+</div>
+
+<!-- ===================== DRAWER: REGISTRO ===================== -->
+<div class="drawer" id="log-drawer">
+  <h4>Registro <span class="close-x" onclick="document.getElementById('log-drawer').classList.remove('open')">✕</span></h4>
+  <div class="log-entry">Rival robó una carta <span class="time">12:42</span></div>
+  <div class="log-entry">Rival jugó <b>Oleaje</b> <span class="time">12:43</span></div>
+  <div class="log-entry">Robaste una carta <span class="time">12:43</span></div>
+  <div class="log-entry">Tu turno <span class="time">12:44</span></div>
+</div>
+
+<script>
+(function () {
+  const draggables = Array.from(document.querySelectorAll('.draggable'));
+
+  function applyTransform(el) {
+    const tx = parseFloat(el.dataset.tx) || 0;
+    const ty = parseFloat(el.dataset.ty) || 0;
+    const scale = parseFloat(el.dataset.scale) || 1;
+    el.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }
+
+  draggables.forEach(el => {
+    el.dataset.tx = el.dataset.tx || 0;
+    el.dataset.ty = el.dataset.ty || 0;
+    el.dataset.scale = el.dataset.scale || 1;
+    el.style.position = 'relative';
+
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+    el.addEventListener('pointerdown', e => {
+      if (!document.body.classList.contains('edit-mode')) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(el.dataset.tx); oy = parseFloat(el.dataset.ty);
+      el.classList.add('dragging');
+      el.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const tx = ox + (e.clientX - sx);
+      const ty = oy + (e.clientY - sy);
+      el.dataset.tx = tx; el.dataset.ty = ty;
+      applyTransform(el);
+    });
+    el.addEventListener('pointerup', () => { dragging = false; el.classList.remove('dragging'); });
+
+    /* rueda del mouse = cambiar tamaño (scale), mientras está en modo edición */
+    el.addEventListener('wheel', e => {
+      if (!document.body.classList.contains('edit-mode')) return;
+      e.preventDefault();
+      const current = parseFloat(el.dataset.scale) || 1;
+      const next = Math.min(2.5, Math.max(0.4, current + (e.deltaY < 0 ? 0.05 : -0.05)));
+      el.dataset.scale = next;
+      applyTransform(el);
+    }, { passive: false });
+  });
+
+  document.getElementById('edit-toggle').addEventListener('click', e => {
+    document.body.classList.toggle('edit-mode');
+    e.target.classList.toggle('active');
+  });
+
+  document.getElementById('show-positions').addEventListener('click', () => {
+    const panel = document.getElementById('positions-output');
+    const lines = draggables.map(el => {
+      const tx = Math.round(parseFloat(el.dataset.tx));
+      const ty = Math.round(parseFloat(el.dataset.ty));
+      const scale = (parseFloat(el.dataset.scale) || 1).toFixed(2);
+      return `${el.dataset.label}: x=${tx}px, y=${ty}px, escala=${scale}x`;
+    });
+    const text = lines.join('\n');
+    panel.textContent = text;
+    panel.classList.add('visible');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+
+  document.getElementById('reset-positions').addEventListener('click', () => {
+    draggables.forEach(el => {
+      el.dataset.tx = 0; el.dataset.ty = 0; el.dataset.scale = 1;
+      el.style.transform = '';
+    });
+    document.getElementById('positions-output').classList.remove('visible');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<div class="ptcg-screen learn-screen">
+  <main class="learn-panel">
+  <!-- Header Banner -->
+  <header class="learn-header">
+    <div class="learn-header-content">
+      <span class="learn-badge">ACADEMIA DE ENTRENADORES</span>
+      <h1 class="learn-title">Aprendé a Jugar Pokémon TCG</h1>
+      <p class="learn-subtitle">
+        Domina las reglas del campo de batalla, comprende las mecánicas del juego y convertite en el campeón definitivo de la liga.
+      </p>
+    </div>
+    <div class="learn-header-decoration">
+      <div class="circle circle-orange"></div>
+      <div class="circle circle-cyan"></div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="learn-tabs">
+    <button
+      class="learn-tab"
+      [class.is-active]="activeTab() === 'basic'"
+      (click)="selectTab('basic')"
+    >
+      <span class="learn-tab-icon">🌟</span> Conceptos Básicos
+    </button>
+    <button
+      class="learn-tab"
+      [class.is-active]="activeTab() === 'mechanics'"
+      (click)="selectTab('mechanics')"
+    >
+      <span class="learn-tab-icon">⚔️</span> Mecánicas de Combate
+    </button>
+    <button
+      class="learn-tab"
+      [class.is-active]="activeTab() === 'features'"
+      (click)="selectTab('features')"
+    >
+      <span class="learn-tab-icon">⚡</span> Funcionalidades del Juego
+    </button>
+    <button
+      class="learn-tab"
+      [class.is-active]="activeTab() === 'tips'"
+      (click)="selectTab('tips')"
+    >
+      <span class="learn-tab-icon">💡</span> Tips y Estrategia
+    </button>
+  </nav>
+
+  <!-- Tab Contents -->
+  <div class="learn-content">
+
+    <!-- Tab 1: Conceptos Básicos -->
+    <div *ngIf="activeTab() === 'basic'" class="learn-pane animate-fade-in">
+      <div class="learn-grid">
+        <div class="learn-card glass-panel">
+          <div class="card-icon-header">🎴</div>
+          <h3>Tu Objetivo Principal</h3>
+          <p>
+            Para ganar la partida, debés lograr alguno de los siguientes objetivos antes que tu oponente:
+          </p>
+          <ul class="learn-list">
+            <li><strong>Tomar todos tus Premios:</strong> Empezás con 6 cartas de Premio boca abajo. Cada vez que dejás Fuera de Combate a un Pokémon rival, tomás 1 Premio (¡o 2 si es un Pokémon EX!).</li>
+            <li><strong>Derrotar al Activo sin Banca:</strong> Si dejás Fuera de Combate al Pokémon Activo de tu rival y este no tiene Pokémon en su Banca para reemplazarlo.</li>
+            <li><strong>Deck-out del rival:</strong> Si tu rival no puede robar una carta al comienzo de su turno porque se quedó sin mazo.</li>
+          </ul>
+        </div>
+
+        <div class="learn-card glass-panel">
+          <div class="card-icon-header">🏟️</div>
+          <h3>Zonas del Campo de Juego</h3>
+          <p>
+            El campo se organiza en zonas específicas que debés dominar para jugar de forma fluida:
+          </p>
+          <ul class="learn-list">
+            <li><strong>Puesto Activo:</strong> El Pokémon que está al frente combatiendo. Solo el Pokémon Activo puede declarar ataques.</li>
+            <li><strong>La Banca:</strong> Podés tener hasta 5 Pokémon sentados esperando su turno. Podés uniles energías y evolucionarlos allí de forma segura.</li>
+            <li><strong>Mazo y Pila de Descartes:</strong> Tu biblioteca de recursos y el cementerio donde van las cartas jugadas o derrotadas.</li>
+            <li><strong>Zona de Premios:</strong> 6 cartas reservadas que vas desbloqueando con tus victorias temporales.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Mecánicas de Combate -->
+    <div *ngIf="activeTab() === 'mechanics'" class="learn-pane animate-fade-in">
+      <div class="timeline">
+        <div *ngFor="let step of mechanics()" class="timeline-item glass-panel">
+          <span class="timeline-badge">{{ step.badge }}</span>
+          <div class="timeline-content">
+            <h3>{{ step.title }}</h3>
+            <p class="timeline-desc">{{ step.description }}</p>
+            <ul class="learn-list compact">
+              <li *ngFor="let detail of step.details">{{ detail }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Conditions Section -->
+      <div class="special-conditions-box glass-panel">
+        <h3 class="box-title">⚠️ Condiciones Especiales (Estados Alterados)</h3>
+        <p>Los ataques de ciertos Pokémon pueden aplicar condiciones especiales al Pokémon Activo del rival:</p>
+        <div class="conditions-grid">
+          <div class="condition-chip asleeep">
+            <strong>💤 DORMIDO</strong>
+            <span>El Pokémon no puede atacar ni retirarse. En cada turno se lanza una moneda; si sale cara, despierta.</span>
+          </div>
+          <div class="condition-chip confused">
+            <strong>🌀 CONFUNDIDO</strong>
+            <span>Si intenta atacar, debés lanzar una moneda. Si sale cruz, el ataque falla y el Pokémon se hace 30 puntos de daño a sí mismo.</span>
+          </div>
+          <div class="condition-chip paralyzed">
+            <strong>⚡ PARALIZADO</strong>
+            <span>El Pokémon no puede atacar ni retirarse durante el próximo turno de su dueño. Se cura automáticamente al finalizar ese turno.</span>
+          </div>
+          <div class="condition-chip poisoned">
+            <strong>💀 ENVENENADO</strong>
+            <span>El Pokémon recibe 10 puntos de daño al final de cada turno (entre turnos).</span>
+          </div>
+          <div class="condition-chip burned">
+            <strong>🔥 QUEMADO</strong>
+            <span>Recibe 20 puntos de daño entre turnos. Lanzás una moneda: si sale cara, no recibe daño en ese chequeo; si sale cruz, se mantiene el efecto.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Funcionalidades del Juego -->
+    <div *ngIf="activeTab() === 'features'" class="learn-pane animate-fade-in">
+      <div class="features-grid">
+        <div class="feature-card glass-panel">
+          <span class="feature-icon">🛡️</span>
+          <h4>Creador de Mazos (Deck Builder)</h4>
+          <p>
+            Creá y editá tus mazos con absoluta libertad. Filtrá por tipo de carta, Pokémon básico o evoluciones, y certificá tus mazos para jugar.
+          </p>
+        </div>
+        <div class="feature-card glass-panel">
+          <span class="feature-icon">🔌</span>
+          <h4>Partidas en Tiempo Real</h4>
+          <p>
+            Jugá contra otros entrenadores por emparejamiento automático o invitá amigos a salas privadas usando códigos generados al instante.
+          </p>
+        </div>
+        <div class="feature-card glass-panel">
+          <span class="feature-icon">📈</span>
+          <h4>Pase de Combate</h4>
+          <p>
+            Jugá partidas, ganá experiencia y subí los 100 niveles del Pase de Combate para desbloquear sobres, energías y cartas exclusivas.
+          </p>
+        </div>
+        <div class="feature-card glass-panel">
+          <span class="feature-icon">🛒</span>
+          <h4>Tienda & Puntos de Crafteo</h4>
+          <p>
+            Comprá sobres del set Scarlet & Violet (sv3pt5) y crafteá cartas individuales usando tus créditos, que obtenés al jugar y al reclamar recompensas.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Tips y Estrategia -->
+    <div *ngIf="activeTab() === 'tips'" class="learn-pane animate-fade-in">
+      <div class="tips-masonry">
+        <div *ngFor="let tip of tips()" class="tip-card glass-panel">
+          <div class="tip-card-hdr">
+            <span class="tip-bulb">💡</span>
+            <h4>{{ tip.title }}</h4>
+          </div>
+          <p>{{ tip.text }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Actions -->
+  <footer class="learn-footer">
+    <p>¿Listo para poner a prueba tus conocimientos en la arena?</p>
+    <a routerLink="/lobby" class="btn-learn-back">VOLVER AL LOBBY</a>
+  </footer>
+  </main>
+</div>

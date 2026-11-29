@@ -1,0 +1,2 @@
+ALTER TABLE deck_cards
+    ADD COLUMN IF NOT EXISTS position INTEGER;

@@ -1,0 +1,119 @@
+@if (isOpen()) {
+  <section
+    class="pack-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pack-opening-title"
+    [class.is-opening]="stage() === 'opening'"
+    [class.is-revealed]="stage() === 'revealed'"
+  >
+    <div class="pack-modal-backdrop" aria-hidden="true"></div>
+    <div class="pack-ambient pack-ambient--one" aria-hidden="true"></div>
+    <div class="pack-ambient pack-ambient--two" aria-hidden="true"></div>
+
+    @if (stage() === 'sealed' || stage() === 'requesting' || stage() === 'opening') {
+      <div class="pack-stage">
+        <header class="pack-heading">
+          <span>RECOMPENSA ESPECIAL</span>
+          <h2 id="pack-opening-title">
+            @if (stage() === 'requesting') { PREPARANDO APERTURA } @else { ABRÍ TU SOBRE }
+          </h2>
+        </header>
+
+        <div
+          class="pack-interaction"
+          role="slider"
+          tabindex="0"
+          aria-label="Deslizá horizontalmente para abrir el sobre"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-valuenow]="cutProgress()"
+          (pointerdown)="onPointerDown($event)"
+          (pointermove)="onPointerMove($event)"
+          (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerUp($event)"
+          (keydown.enter)="openWithKeyboard()"
+          (keydown.space)="openWithKeyboard(); $event.preventDefault()"
+        >
+          <div class="pack-glow" aria-hidden="true"></div>
+
+          @if (stage() !== 'opening') {
+            <img class="pack-closed" [src]="packImage()" alt="Sobre cerrado" draggable="false" />
+          } @else {
+            <img class="pack-half pack-half--top" [src]="packImage()" alt="" draggable="false" />
+            <img class="pack-half pack-half--bottom" [src]="packImage()" alt="" draggable="false" />
+          }
+
+          @if (stage() === 'sealed') {
+            <div class="cut-guide" aria-hidden="true">
+              <span class="cut-guide-track"></span>
+              <span class="cut-guide-progress" [style.width.%]="cutProgress()"></span>
+              <span class="cut-handle" [style.left.%]="cutProgress()">✦</span>
+            </div>
+          }
+
+          @if (stage() === 'opening') {
+            <div class="opening-flash" aria-hidden="true"></div>
+            <div class="particles" aria-hidden="true">
+              @for (particle of particles; track particle) {
+                <i [style.--particle-index]="particle"></i>
+              }
+            </div>
+          }
+        </div>
+
+        @if (stage() === 'sealed') {
+          <p class="pack-instruction">DESLIZÁ PARA CORTAR</p>
+          <span class="pack-instruction-detail">Arrastrá de izquierda a derecha</span>
+        } @else if (stage() === 'requesting') {
+          <div class="pack-loading" role="status"><i></i><span>Confirmando recompensa…</span></div>
+        }
+
+        @if (error()) {
+          <div class="pack-error" role="alert">
+            <span>{{ error() }}</span>
+            <button type="button" (click)="retry()">REINTENTAR</button>
+          </div>
+        }
+      </div>
+    }
+
+    @if (stage() === 'revealed') {
+      <div class="reveal-stage">
+        <header class="reveal-heading">
+          <span>SOBRE ABIERTO</span>
+          <h2 id="pack-opening-title">¡TUS CARTAS!</h2>
+        </header>
+
+        <div class="revealed-cards" [style.--card-count]="cards().length">
+          @for (card of cards(); track card.id + '-' + $index) {
+            <article
+              class="revealed-card"
+              [style.--card-index]="$index"
+              [style.--reveal-delay.ms]="$index * 150"
+            >
+              <div class="revealed-card-inner">
+                <div class="revealed-card-back" aria-hidden="true"></div>
+                <div class="revealed-card-front">
+                  <img
+                    [src]="card.imageUrl || '/img/ptcgl/ptcgl/recursos_base/cardBack.png'"
+                    [alt]="card.name"
+                    (error)="cardFallback($event)"
+                  />
+                  <strong>{{ card.name }}</strong>
+                  @if (card.detail) { <span>{{ card.detail }}</span> }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <button class="reveal-complete" type="button" (click)="finish()">CONTINUAR</button>
+      </div>
+    }
+
+    @if (stage() === 'sealed') {
+      <button class="pack-close" type="button" (click)="requestClose()" aria-label="Cerrar apertura">×</button>
+    }
+  </section>
+}

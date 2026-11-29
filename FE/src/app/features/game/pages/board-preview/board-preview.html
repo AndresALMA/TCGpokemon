@@ -1,0 +1,140 @@
+<div class="bp-stage" [style.--diamond]="'url(' + assets.diamondPattern + ')'">
+  <!-- Arena: patrón de rombos oscuro a pantalla completa -->
+  <div class="bp-bg-pattern"></div>
+  <div class="bp-bg-shade"></div>
+
+  <!-- Cintas curvas de la arena (amarillo / cian / rosa / violeta) -->
+  <div class="bp-ribbon bp-ribbon--left"></div>
+  <div class="bp-ribbon bp-ribbon--right"></div>
+
+  <!-- ===== Mano del rival: fila superior recortada por el borde ===== -->
+  <div class="bp-prizes-top">
+    @for (i of range(opponentHandCount); track i) {
+      <img class="bp-back bp-back--topprize bp-back--gold" [src]="assets.cardBack" alt="" />
+    }
+    <span class="bp-prize-badge">{{ opponentHandCount }}</span>
+  </div>
+
+  <!-- ===== Campo central: trapecio en perspectiva, con tema por tipo ===== -->
+  <div class="bp-perspective">
+    <div class="bp-mat" [class]="'bp-mat bp-mat--' + currentBoardTheme">
+      <div class="bp-mat-hex" [style.background-image]="'url(' + assets.hexTiling + ')'"></div>
+      <div class="bp-mat-cracks"></div>
+      <div class="bp-mat-structure"></div>
+      <div class="bp-mat-shade"></div>
+      <div class="bp-mat-oval"></div>
+      <!-- Rieles segmentados: amarillos arriba, oscuros abajo -->
+      <div class="bp-rail bp-rail--top-left"></div>
+      <div class="bp-rail bp-rail--top-right"></div>
+      <div class="bp-rail bp-rail--bottom-left"></div>
+      <div class="bp-rail bp-rail--bottom-right"></div>
+    </div>
+  </div>
+
+  <!-- ===== Bancas (trapecios propios, fuera de la perspectiva del mat) ===== -->
+  <div class="bp-bench bp-bench--opp">
+    <div class="bp-bench-pattern"></div>
+    <div class="bp-bench-cards bp-bench-cards--opp">
+      @for (card of opponentBench; track card; let i = $index) {
+        <img class="bp-bench-card" [src]="card" alt="Carta en banca del rival" [style.--i]="i" />
+      }
+    </div>
+  </div>
+  <div class="bp-bench bp-bench--player">
+    <div class="bp-bench-pattern"></div>
+    <div class="bp-bench-cards bp-bench-cards--player">
+      @for (card of playerBench; track card; let i = $index) {
+        <img class="bp-bench-card" [src]="card" alt="Carta en banca del jugador" [style.--i]="i" />
+      }
+    </div>
+  </div>
+
+  <!-- ===== Cartas activas ===== -->
+  <div class="bp-active bp-active--opp">
+    <img [src]="opponentActive" alt="Carta activa del rival" />
+  </div>
+  <div class="bp-active bp-active--player">
+    <img [src]="playerActive" alt="Carta activa del jugador" />
+  </div>
+
+  <!-- ===== Esquinas: nombre y ajustes ===== -->
+  <span class="bp-playername">Rival</span>
+  <button class="bp-gear" type="button" aria-label="Ajustes">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff">
+      <path d="M19.4 13a7.6 7.6 0 0 0 .1-1 7.6 7.6 0 0 0-.1-1l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.5 7.5 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.5 7.5 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.4a.5.5 0 0 0 .1.7L4.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.7l2 3.4c.1.2.4.3.6.2l2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.7c0 .2.2.4.5.4h4c.2 0 .4-.2.5-.4l.4-2.7a7.5 7.5 0 0 0 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.4a.5.5 0 0 0-.1-.7L19.4 13ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
+    </svg>
+  </button>
+
+  <!-- ===== Premios del rival: bloque compacto (arriba izq.) ===== -->
+  <div class="bp-frame bp-frame--red bp-prizes bp-prizes--opp">
+    <div class="bp-fan">
+      @for (i of range(opponentPrizeCount); track i) {
+        <img class="bp-back bp-back--prize bp-back--gold" [src]="assets.cardBack" alt="" [style.--i]="i" />
+      }
+    </div>
+    <span class="bp-tab bp-tab--red">{{ opponentPrizeCount }}</span>
+  </div>
+
+  <!-- ===== Zona rival: mazo (izq.) + descarte (der.) arriba a la derecha ===== -->
+  <div class="bp-corner bp-corner--opp">
+    <div class="bp-deckunit">
+      <div class="bp-deckstack">
+        <div class="deck-depth-top"></div>
+        <div class="deck-depth-mid"></div>
+        <img class="bp-back bp-back--deck bp-back--gold" [src]="assets.cardBack" alt="Mazo del rival" />
+      </div>
+      <span class="bp-tab bp-tab--red bp-tab--deck">{{ counters.opponentDeck }}</span>
+    </div>
+    <div class="bp-slot bp-slot--red">
+      <img class="bp-slot-card" [src]="opponentDiscard" alt="Descarte del rival" />
+    </div>
+  </div>
+
+  <!-- ===== Premios del jugador: bloque compacto (abajo izq.) ===== -->
+  <div class="bp-frame bp-frame--blue bp-prizes bp-prizes--player">
+    <div class="bp-fan">
+      @for (i of range(playerPrizeCount); track i) {
+        <img class="bp-back bp-back--prize bp-back--teal" [src]="assets.cardBack" alt="" [style.--i]="i" />
+      }
+    </div>
+    <span class="bp-tab bp-tab--blue">{{ playerPrizeCount }}</span>
+  </div>
+
+  <!-- ===== Zona jugador: mazo (izq.) + descarte (der.) abajo a la derecha ===== -->
+  <div class="bp-corner bp-corner--player">
+    <div class="bp-deckunit">
+      <div class="bp-deckstack">
+        <div class="deck-depth-mid"></div>
+        <div class="deck-depth-top"></div>
+        <img class="bp-back bp-back--deck bp-back--teal" [src]="assets.cardBack" alt="Mazo del jugador" />
+      </div>
+      <span class="bp-tab bp-tab--blue bp-tab--deck">{{ counters.playerDeck }}</span>
+    </div>
+    <div class="bp-slot bp-slot--blue">
+      <img class="bp-slot-card" [src]="playerDiscard" alt="Descarte del jugador" />
+    </div>
+  </div>
+
+  <!-- ===== Mano del jugador: fila plana recortada abajo ===== -->
+  <div class="bp-hand">
+    @for (card of playerHand; track card; let i = $index) {
+      <img class="bp-hand-card" [src]="card" alt="Carta en mano" [style.--i]="i" />
+    }
+  </div>
+
+  <!-- ===== HUD lateral derecho ===== -->
+  <aside class="bp-hud">
+    <div class="bp-hud-panel">
+      <span class="bp-hud-arrows">▲▼</span>
+      <span class="bp-hud-time">19:41</span>
+      <span class="bp-hud-badge bp-hud-badge--red">6</span>
+      <span class="bp-hud-badge bp-hud-badge--blue">6</span>
+      <span class="bp-hud-time">20:00</span>
+      <span class="bp-hud-arrows">▲▼</span>
+    </div>
+    <button class="bp-endturn" type="button">TERMINAR<br />TURNO</button>
+    <button class="bp-hud-log" type="button" aria-label="Historial">
+      <img [src]="assets.logIcon" alt="" />
+    </button>
+  </aside>
+</div>

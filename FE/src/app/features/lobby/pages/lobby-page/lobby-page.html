@@ -1,0 +1,429 @@
+<div class="ptcg-screen">
+
+  <!-- ═══ Error alert ═══ -->
+  @if (error()) {
+    <div class="ptcg-alert" role="alert" aria-live="polite">
+      <span>{{ error() }}</span>
+      <button (click)="error.set('')" aria-label="Cerrar">
+        <i class="fi fi-rr-cross text-[10px] leading-none"></i>
+      </button>
+    </div>
+  }
+
+  <!-- ═══ Body: hero + panel ═══ -->
+  <div class="ptcg-body">
+
+    <!-- ─── LEFT COLUMN — Hero ─── -->
+    <div class="left-col">
+      <div class="hero-wrap">
+        <img
+          src="/ptcgl/menu_principal/sprites/lobby_hero_reference.png"
+          alt=""
+          class="hero-img"
+          aria-hidden="true"
+        />
+      </div>
+
+      <!-- Streaks -->
+      <div class="streak streak-orange" aria-hidden="true"></div>
+      <div class="streak streak-cyan"   aria-hidden="true"></div>
+      <div class="streak streak-pink"   aria-hidden="true"></div>
+      <div class="streak streak-blue"   aria-hidden="true"></div>
+    </div>
+
+    <!-- ─── RIGHT COLUMN — Panel ─── -->
+    <aside class="right-col">
+
+      <!-- ─── Modes / pills ─── -->
+      <!-- ──────── VISUAL HEX LAYER (floating, viewport coords) ──────── -->
+
+      <!-- HEX CENTRAL -->
+      <div class="hex-central-wrapper">
+        <img
+          src="/img/topito.png"
+          alt="Topito competitivo"
+          class="rank-image"
+          draggable="false"
+        />
+      </div>
+
+      <!-- Rank score -->
+      <div class="lobby-stats-row">
+        <!-- Rank bar (debajo del hex central) -->
+        <div class="rank-bar" aria-label="Rango de jugador">
+          <div class="rank-score-wrapper">
+            <img
+              src="/img/trofeo.png"
+              alt="Trofeo competitivo"
+              class="rank-score-bg"
+              draggable="false"
+            />
+            <span class="rank-score-value">{{ level() }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUGAR button -->
+      <button
+        class="btn-jugar"
+        type="button"
+        [disabled]="!selectedDeckId() || loading() || matchmaking()"
+        (click)="openModal()"
+      >
+        <span class="btn-jugar-glow" aria-hidden="true"></span>
+        <span class="btn-play-text">JUGAR</span>
+      </button>
+
+      <!-- HEX ROW (Perfil, Barajas, Pokedex) -->
+      <div class="hex-row">
+        <!-- PERFIL -->
+        <a routerLink="/profile" class="hex-item">
+          <img
+            [src]="avatarUrl()"
+            alt=""
+            class="hex-card-icon hex-card-icon-profile"
+            draggable="false"
+            aria-hidden="true"
+          />
+          <span class="hex-label">PERFIL</span>
+        </a>
+
+        <!-- BARAJAS (active deck) -->
+        <a routerLink="/deck-builder" class="hex-item">
+          <img
+            [src]="activeDeckImageUrl() ?? '/img/mazos_personalizados/mega_lucario_ex_cutout.png'"
+            alt=""
+            class="hex-card-icon hex-card-icon-deck"
+            draggable="false"
+            aria-hidden="true"
+          />
+          @if (activeDeckName()) {
+            <span class="hex-deck-name">{{ activeDeckName() }}</span>
+          }
+          <span class="hex-label">BARAJAS</span>
+        </a>
+
+        <!-- POKEDEX -->
+        <a routerLink="/pokedex" class="hex-item">
+          <img
+            src="/img/pokedexL.png"
+            alt=""
+            class="hex-card-icon hex-card-icon-pokedex"
+            draggable="false"
+            aria-hidden="true"
+          />
+          <span class="hex-label">POKEDEX</span>
+        </a>
+
+        <!-- PASE DE BATALLA: flotante sobre POKEDEX -->
+        <a
+          routerLink="/battle-pass"
+          class="battle-pass-card lobby-battle-pass-card"
+          aria-label="Pase de batalla"
+        >
+          <img
+            ngSrc="/img/paseBatallaa.png"
+            width="232"
+            height="155"
+            alt=""
+            class="battle-pass-reference-image"
+          />
+          <span class="battle-pass-reference-level" aria-hidden="true">
+            {{ battlePass.currentLevel() }}
+          </span>
+          <span
+            class="battle-pass-reference-progress"
+            role="progressbar"
+            aria-label="Progreso del pase de batalla"
+            [attr.aria-valuenow]="battlePass.xpProgress()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <span [style.width.%]="battlePass.xpProgress()"></span>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- ──────── FUNCTIONAL CONTENT (scrollable, below visual area) ──────── -->
+      <div class="panel-content">
+
+        <!-- Available rooms -->
+        <div class="ptcg-rooms">
+          <div class="ptcg-rooms-hdr">
+            <span>SALAS DISPONIBLES</span>
+            <strong>{{ games().length }}</strong>
+            <button (click)="loadData()" class="ptcg-rooms-refresh" title="Actualizar">
+              <i class="fi fi-rr-refresh text-[10px] leading-none"></i>
+            </button>
+          </div>
+
+          @if (loading()) {
+            <div class="ptcg-rooms-loading">
+              <span></span><span></span><span></span>
+            </div>
+          } @else if (games().length === 0) {
+            <p class="ptcg-rooms-empty">No hay salas esperando. ¡Creá una!</p>
+          } @else {
+            <div class="ptcg-rooms-list">
+              @for (game of games(); track game.gameId; let gi = $index) {
+                <button
+                  class="ptcg-room-chip"
+                  [class.is-first]="gi === 0"
+                  [disabled]="!selectedDeckId()"
+                  (click)="joinGame(game.gameId)"
+                >
+                  <span class="room-rank">{{ gi + 1 }}</span>
+                  <strong class="room-host">{{ game.player1Username ?? 'Entrenador' }}</strong>
+                  <small class="room-deck">{{ game.deckName ?? '—' }}</small>
+                  <span class="room-wait">{{ waitingTime(game.createdAt) }}</span>
+                  <em class="room-join">Unirse</em>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Active sessions -->
+        @if (activeGames().length > 0) {
+          <div class="ptcg-active-sessions">
+            <div class="ptcg-rooms-hdr">
+              <span>EN CURSO</span>
+              <strong>{{ activeGames().length }}</strong>
+            </div>
+            @for (game of activeGames(); track game.gameId) {
+              <article class="ptcg-active-item">
+                <div>
+                  <strong>{{ game.player1Id }} vs {{ game.player2Id ?? '?' }}</strong>
+                  <span>{{ game.gameId.slice(0, 14) }}…</span>
+                </div>
+                <button (click)="router.navigate(['/game', game.gameId])">Ver</button>
+                <button
+                  (click)="abandonGame(game.gameId)"
+                  [disabled]="abandoningGameId() === game.gameId"
+                  class="danger"
+                >
+                  @if (abandoningGameId() === game.gameId) { … } @else { Salir }
+                </button>
+              </article>
+            }
+          </div>
+        }
+
+        <!-- Deck chips (multi-selection) -->
+        @if (decks().length > 1) {
+          <div class="ptcg-deck-chips">
+            @for (deck of decks(); track deck.id) {
+              <button
+                class="ptcg-deck-chip"
+                [class.is-active]="selectedDeckId() === Number(deck.id)"
+                (click)="selectedDeckId.set(Number(deck.id))"
+              >
+                {{ deck.name }}
+              </button>
+            }
+          </div>
+        }
+
+        <!-- Create random deck + Delete -->
+        <div class="ptcg-deck-actions">
+          @if (decks().length === 0) {
+            <button (click)="createRandomDeck()" [disabled]="creatingDeck()" class="ptcg-deck-create">
+              @if (creatingDeck()) { Creando… } @else { + MAZO RÁPIDO }
+            </button>
+          }
+          @if (selectedDeckId()) {
+            <button
+              (click)="deleteDeck(selectedDeckId()!)"
+              [disabled]="deletingDeckId() === selectedDeckId()"
+              class="ptcg-deck-delete"
+            >
+              @if (deletingDeckId() === selectedDeckId()) { Eliminando… } @else { Eliminar mazo }
+            </button>
+          }
+        </div>
+
+      </div><!-- /.panel-content -->
+
+    </aside><!-- /.right-col -->
+  </div><!-- /.ptcg-body -->
+</div><!-- /.ptcg-screen -->
+
+<!-- ═══ MODAL: ¿Cómo jugar? ═══ -->
+@if (showModal()) {
+  <div class="lobby-modal-backdrop" (click)="closeModal()">
+    <div class="lobby-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Elegí un modo de juego">
+
+      <h2 class="lobby-modal-title">Elegí un modo</h2>
+
+      <!-- Buscar rival -->
+      <button class="lobby-modal-opt auto" (click)="startQuickMatch()">
+        <span class="opt-icon">🎮</span>
+        <div>
+          <strong>Buscar rival</strong>
+          <span>Emparejamiento automático</span>
+        </div>
+      </button>
+
+      <!-- Sala privada -->
+      <button class="lobby-modal-opt private" (click)="createPrivateRoom()">
+        <span class="opt-icon">🔑</span>
+        <div>
+          <strong>Sala privada</strong>
+          <span>Jugá contra un amigo</span>
+        </div>
+      </button>
+
+      <!-- Unirse con código -->
+      <div class="lobby-modal-code-join">
+        <p class="code-join-label">Unirse con código</p>
+        <div class="code-join-row">
+          <input
+            class="code-join-input"
+            type="text"
+            maxlength="6"
+            placeholder="DRAG47"
+            [value]="joinCodeInput()"
+            (input)="joinCodeInput.set($any($event.target).value.toUpperCase())"
+          />
+          <button
+            class="code-join-btn"
+            (click)="joinByCode()"
+            [disabled]="joiningByCode() || !joinCodeInput().trim() || !selectedDeckId()"
+          >
+            @if (joiningByCode()) { … } @else { Entrar }
+          </button>
+        </div>
+        @if (error()) {
+          <p class="code-join-error">{{ error() }}</p>
+        }
+      </div>
+
+      <button class="lobby-modal-cancel" (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+}
+
+<style>
+  /* ── Modal backdrop ── */
+  .lobby-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 24px;
+  }
+
+  .lobby-modal {
+    background: #161920;
+    border: 1px solid #1e2230;
+    border-radius: 16px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .lobby-modal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  /* ── Option buttons ── */
+  .lobby-modal-opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .lobby-modal-opt.auto {
+    background: rgba(129,140,248,.08);
+    border: 1px solid rgba(129,140,248,.3);
+  }
+  .lobby-modal-opt.auto:hover { background: rgba(129,140,248,.15); }
+  .lobby-modal-opt.private {
+    background: rgba(34,211,160,.06);
+    border: 1px solid rgba(34,211,160,.25);
+  }
+  .lobby-modal-opt.private:hover { background: rgba(34,211,160,.12); }
+  .opt-icon { font-size: 22px; flex-shrink: 0; }
+  .lobby-modal-opt div { display: flex; flex-direction: column; gap: 2px; }
+  .lobby-modal-opt strong { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+  .lobby-modal-opt span { font-size: 11px; color: #64748b; }
+
+  /* ── Join by code ── */
+  .lobby-modal-code-join {
+    background: rgba(255,255,255,.03);
+    border: 1px dashed #1e2230;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .code-join-label { font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; }
+  .code-join-row { display: flex; gap: 8px; }
+  .code-join-input {
+    flex: 1;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: monospace;
+    color: #818cf8;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    outline: none;
+  }
+  .code-join-input:focus { border-color: #818cf8; }
+  .code-join-btn {
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+  }
+  .code-join-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .code-join-error { font-size: 11px; color: #f87171; }
+
+  /* ── Cancel ── */
+  .lobby-modal-cancel {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-align: center;
+  }
+  .lobby-modal-cancel:hover { background: rgba(255,255,255,.09); }
+
+  /* ── Room chip updates ── */
+  .room-rank { font-size: 10px; color: #64748b; min-width: 18px; }
+  .room-host { font-size: 12px; color: #e2e8f0; flex: 1; }
+  .room-deck { font-size: 10px; color: #64748b; }
+  .room-wait { font-size: 10px; color: #fbbf24; }
+  .room-join { font-size: 10px; color: #818cf8; font-style: normal; font-weight: 700; }
+</style>

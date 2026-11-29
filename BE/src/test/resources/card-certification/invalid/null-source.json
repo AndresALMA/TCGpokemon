@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "setId": "xy1",
+  "cards": [
+    {
+      "cardId": "xy1-5",
+      "setId": "xy1",
+      "name": "No source fixture",
+      "status": "BLOCKED",
+      "source": null,
+      "mechanics": [],
+      "evidence": {
+        "textVerified": false,
+        "rulingVerified": false,
+        "currentRulesVerified": false,
+        "contractTests": [],
+        "integrationTests": [],
+        "interactionTests": []
+      }
+    }
+  ]
+}

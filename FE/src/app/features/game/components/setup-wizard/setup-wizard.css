@@ -1,0 +1,1481 @@
+.setup-wizard-overlay {
+  position: absolute;
+  z-index: 65;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.setup-wizard-panel {
+  display: flex;
+  box-sizing: border-box;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 22px;
+  background: rgba(2, 6, 23, 0.9);
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+}
+
+.setup-wizard-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+
+.setup-wizard-panel h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.setup-wizard-panel p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.setup-wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.setup-mulligan-actions {
+  max-width: 100%;
+}
+
+.setup-wizard-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+/* ── Coin flip animation ────────────────────────────────── */
+
+.coin-flip-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  perspective: 600px;
+}
+
+.coin-flip-coin {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8c14a, #fde68a 50%, #f8c14a);
+  border: 3px solid #fde68a;
+  box-shadow: 0 0 28px rgba(248, 193, 74, 0.45);
+  animation: coin-flip-spin 1100ms ease-out;
+}
+
+@keyframes coin-flip-spin {
+  0% {
+    transform: rotateY(0deg) translateY(-30px);
+  }
+  100% {
+    transform: rotateY(1440deg) translateY(0);
+  }
+}
+
+/* ── Card option grid ───────────────────────────────────── */
+
+.setup-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 112px));
+  grid-auto-rows: max-content;
+  align-items: start;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 178px;
+  max-height: min(50dvh, 390px);
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+}
+
+.setup-card-option {
+  display: flex;
+  box-sizing: border-box;
+  width: 112px;
+  min-width: 0;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: 14px;
+  background: rgba(14, 116, 144, 0.18);
+  padding: 8px;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease;
+}
+
+.setup-card-option:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  border-color: rgba(94, 234, 212, 0.5);
+}
+
+.setup-card-option img {
+  width: 96px;
+  max-width: 100%;
+  aspect-ratio: 2.5 / 3.5;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.setup-card-name {
+  width: 100%;
+  min-height: 14px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 14px;
+  color: #cffafe;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-card-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  font-size: 12px;
+  color: #fde68a;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .setup-wizard-panel {
+    width: calc(100vw - 16px);
+    padding: 20px 14px;
+    border-radius: 16px;
+  }
+
+  .setup-card-grid {
+    grid-template-columns: repeat(auto-fill, 100px);
+    min-height: 162px;
+    gap: 8px;
+  }
+
+  .setup-card-option {
+    width: 100px;
+    min-height: 154px;
+    padding: 7px;
+  }
+
+  .setup-card-option img {
+    width: 86px;
+  }
+}
+
+/* ── Pokémon TCG Live-inspired initial setup ────────────── */
+
+.setup-wizard-panel--tcgl {
+  position: relative;
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid #aeb8c4;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 2px 2px, rgba(92, 108, 124, 0.08) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(239, 243, 247, 0.98));
+  padding: 94px 40px 32px;
+  color: #292e35;
+  box-shadow:
+    0 28px 70px rgba(15, 23, 42, 0.34),
+    inset 0 1px 0 #fff;
+}
+
+.setup-wizard-panel--tcgl::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  border-bottom: 3px solid rgba(130, 0, 8, 0.28);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 16px, rgba(255, 255, 255, 0.11) 16px 24px, transparent 24px 40px),
+    linear-gradient(110deg, #f0222e, #d70813 54%, #a9020a);
+  box-shadow: 0 5px 12px rgba(91, 6, 13, 0.2);
+  pointer-events: none;
+}
+
+.setup-wizard-panel--tcgl::after {
+  content: '';
+  position: absolute;
+  top: 67px;
+  left: 0;
+  width: 142px;
+  height: 25px;
+  background: linear-gradient(135deg, #c60711 0 72%, transparent 73%);
+  filter: drop-shadow(0 4px 2px rgba(40, 48, 58, 0.18));
+  pointer-events: none;
+}
+
+.setup-step-badge {
+  position: absolute;
+  top: 15px;
+  left: 26px;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 88px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.94);
+  border-radius: 13px 20px 20px 13px;
+  color: #fff;
+  font-family: 'Fira Code', monospace;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(80, 0, 5, 0.36);
+  box-shadow: inset 0 0 0 1px rgba(126, 0, 7, 0.16);
+}
+
+.setup-step-pokeball {
+  position: relative;
+  width: 23px;
+  height: 23px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.setup-step-pokeball::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -3px;
+  width: 23px;
+  border-top: 3px solid #fff;
+}
+
+.setup-step-pokeball::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 7px;
+  height: 7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #df111c;
+}
+
+.setup-wizard-panel--tcgl > .setup-wizard-badge {
+  position: relative;
+  z-index: 1;
+  color: #c90b16;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.setup-wizard-panel--tcgl h2 {
+  color: #292e35;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 0 #fff;
+}
+
+.setup-wizard-panel--tcgl > p {
+  max-width: 620px;
+  color: #4f5965;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.setup-title-divider {
+  display: flex;
+  width: min(560px, 86%);
+  align-items: center;
+  gap: 12px;
+  color: #d70b16;
+}
+
+.setup-title-divider::before,
+.setup-title-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #e51a25;
+}
+
+.setup-title-divider span {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border: 4px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.setup-title-divider span::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -5px;
+  width: 19px;
+  border-top: 3px solid currentColor;
+}
+
+.setup-title-divider span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.setup-wizard-panel--tcgl .setup-card-grid {
+  grid-template-columns: repeat(auto-fill, 180px);
+  min-height: 240px;
+  max-height: min(43dvh, 430px);
+  gap: 22px;
+  margin-top: 4px;
+  padding: 10px;
+}
+
+.setup-wizard-panel--tcgl .setup-card-option {
+  width: 180px;
+  min-height: 0;
+  gap: 0;
+  overflow: hidden;
+  border: 2px solid #c5ccd3;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fff, #f2f4f6);
+  padding: 8px 8px 0;
+  box-shadow: 0 9px 18px rgba(42, 51, 62, 0.22);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:hover {
+  border-color: #e21a25;
+  filter: none;
+  box-shadow:
+    0 13px 24px rgba(42, 51, 62, 0.28),
+    0 0 0 2px rgba(226, 26, 37, 0.12);
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:focus-visible {
+  outline: 3px solid rgba(215, 8, 19, 0.32);
+  outline-offset: 3px;
+}
+
+.setup-wizard-panel--tcgl .setup-card-option img {
+  width: 100%;
+  max-width: none;
+  border-radius: 7px;
+  box-shadow: 0 5px 12px rgba(32, 38, 46, 0.24);
+}
+
+.setup-card-footer {
+  display: flex;
+  width: calc(100% + 16px);
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  margin: 8px -8px 0;
+  padding: 7px 12px;
+  background: linear-gradient(180deg, #4f555c, #34383d);
+  color: #fff;
+  transition: background 160ms ease;
+}
+
+.setup-wizard-panel--tcgl .setup-card-name {
+  min-width: 0;
+  min-height: 0;
+  color: inherit;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: left;
+}
+
+.setup-card-indicator {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border: 2px solid rgba(255, 255, 255, 0.84);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:active {
+  border-color: #d70712;
+  box-shadow:
+    0 10px 22px rgba(98, 7, 14, 0.28),
+    0 0 0 3px rgba(215, 7, 18, 0.2);
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:active .setup-card-footer {
+  background: linear-gradient(180deg, #e51c27, #b6050d);
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:active .setup-card-indicator {
+  border-color: #fff;
+  background: #fff;
+}
+
+.setup-wizard-panel--tcgl .setup-card-option:active .setup-card-indicator::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border-right: 3px solid #d20a15;
+  border-bottom: 3px solid #d20a15;
+  transform: rotate(45deg);
+}
+
+.setup-bench-count {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+.setup-bench-count strong {
+  margin-left: 5px;
+  color: #d30a15;
+  font-size: 22px;
+}
+
+.setup-bench-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 132px));
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin: 8px 0 2px;
+}
+
+.setup-bench-slot {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 132px;
+  min-height: 176px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.setup-bench-slot--empty {
+  flex-direction: column;
+  gap: 8px;
+  border: 2px dashed #bbc2c9;
+  background:
+    radial-gradient(circle at 2px 2px, rgba(80, 92, 104, 0.07) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 0 24px rgba(135, 145, 155, 0.08);
+}
+
+.setup-slot-pokeball {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e1e5e9;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 3px 7px rgba(61, 70, 78, 0.08);
+}
+
+.setup-slot-pokeball::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: -5px;
+  width: 50px;
+  border-top: 5px solid #e1e5e9;
+}
+
+.setup-slot-pokeball::after {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  width: 14px;
+  height: 14px;
+  border: 4px solid #e1e5e9;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.setup-slot-add {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid #c7cdd3;
+  border-radius: 50%;
+  background: #fff;
+  color: #656d75;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 7px rgba(40, 48, 56, 0.15);
+}
+
+.setup-bench-slot--occupied {
+  align-items: stretch;
+  border: 2px solid #9da5ad;
+  background: #e7ebee;
+  padding: 5px;
+  box-shadow: 0 7px 14px rgba(42, 50, 58, 0.2);
+}
+
+.setup-bench-slot--occupied img {
+  width: 100%;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.setup-bench-slot-name {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  left: 5px;
+  overflow: hidden;
+  padding: 5px 7px;
+  border-radius: 0 0 6px 6px;
+  background: rgba(37, 42, 48, 0.88);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-available-label {
+  margin-top: 4px;
+  color: #747d86;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options {
+  min-height: 0;
+  max-height: 220px;
+  margin: 0;
+}
+
+.setup-card-grid--bench-options:empty {
+  display: none;
+}
+
+.setup-ready-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 50px;
+  width: min(520px, 100%);
+  min-height: 104px;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  border: 2px solid #df1520;
+  border-radius: 15px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 12px, rgba(201, 210, 217, 0.13) 12px 14px, transparent 14px 26px),
+    #fff;
+  padding: 14px 18px;
+  color: #30353b;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 9px 18px rgba(54, 62, 70, 0.2);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.setup-ready-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 124px;
+  background:
+    radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.12) 2px, transparent 3px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #ea1c28 0 60%, transparent 60.5%);
+}
+
+.setup-ready-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 24px rgba(75, 28, 32, 0.25);
+}
+
+.setup-ready-card:focus-visible {
+  outline: 3px solid rgba(215, 8, 19, 0.28);
+  outline-offset: 3px;
+}
+
+.setup-ready-icon,
+.setup-ready-copy,
+.setup-ready-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.setup-ready-icon {
+  display: flex;
+  width: 66px;
+  height: 66px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #f8f9fa;
+  padding-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(44, 51, 58, 0.24);
+}
+
+.setup-ready-icon span {
+  width: 8px;
+  height: 12px;
+  border-radius: 5px 5px 2px 2px;
+  background: #cf101a;
+  box-shadow: inset 0 -3px 0 rgba(115, 0, 5, 0.18);
+}
+
+.setup-ready-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.setup-ready-copy strong {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.setup-ready-copy small {
+  color: #606872;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.setup-ready-arrow {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ef2631, #c60711);
+  color: #fff;
+  font-size: 29px;
+  line-height: 1;
+  box-shadow: 0 4px 9px rgba(42, 48, 55, 0.24);
+}
+
+@media (max-width: 720px) {
+  .setup-wizard-panel--tcgl {
+    width: calc(100vw - 16px);
+    padding: 88px 18px 24px;
+    border-radius: 16px;
+  }
+
+  .setup-wizard-panel--tcgl h2 {
+    font-size: 30px;
+  }
+
+  .setup-wizard-panel--tcgl > p {
+    font-size: 14px;
+  }
+
+  .setup-wizard-panel--tcgl .setup-card-grid {
+    grid-template-columns: repeat(auto-fill, 150px);
+    min-height: 208px;
+    gap: 14px;
+  }
+
+  .setup-wizard-panel--tcgl .setup-card-option {
+    width: 150px;
+  }
+
+  .setup-bench-slots {
+    grid-template-columns: repeat(auto-fit, 104px);
+    gap: 8px;
+  }
+
+  .setup-bench-slot {
+    width: 104px;
+    min-height: 142px;
+  }
+
+  .setup-ready-card {
+    grid-template-columns: 58px minmax(0, 1fr) 42px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .setup-ready-card::before {
+    width: 94px;
+  }
+
+  .setup-ready-icon {
+    width: 54px;
+    height: 54px;
+    padding-bottom: 14px;
+  }
+
+  .setup-ready-icon span {
+    width: 6px;
+    height: 10px;
+  }
+
+  .setup-ready-arrow {
+    width: 39px;
+    height: 39px;
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .setup-wizard-panel--tcgl {
+    padding-inline: 12px;
+  }
+
+  .setup-step-badge {
+    left: 16px;
+  }
+
+  .setup-wizard-panel--tcgl .setup-card-grid {
+    grid-template-columns: repeat(auto-fill, 132px);
+  }
+
+  .setup-wizard-panel--tcgl .setup-card-option {
+    width: 132px;
+  }
+
+  .setup-ready-copy small {
+    font-size: 11px;
+  }
+}
+
+/* ── Compact bench setup: everything visible without inner scroll ── */
+
+.setup-wizard-panel--bench {
+  width: min(92vw, 980px);
+  max-height: 90dvh;
+  gap: 6px;
+  overflow: visible;
+  padding: 76px 26px 18px;
+}
+
+.setup-wizard-panel--bench::before {
+  height: 64px;
+  border-radius: 18px 18px 0 0;
+}
+
+.setup-wizard-panel--bench::after {
+  top: 61px;
+  height: 20px;
+}
+
+.setup-wizard-panel--bench .setup-step-badge {
+  top: 13px;
+  left: 22px;
+  min-width: 76px;
+  height: 34px;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.setup-wizard-panel--bench .setup-step-pokeball {
+  width: 19px;
+  height: 19px;
+  border-width: 2px;
+}
+
+.setup-wizard-panel--bench .setup-step-pokeball::before {
+  top: 7px;
+  left: -2px;
+  width: 19px;
+  border-top-width: 2px;
+}
+
+.setup-wizard-panel--bench .setup-step-pokeball::after {
+  top: 4px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-width: 2px;
+}
+
+.setup-wizard-panel--bench > .setup-wizard-badge {
+  font-size: 11px;
+}
+
+.setup-wizard-panel--bench h2 {
+  font-size: clamp(32px, 3.5vw, 38px);
+}
+
+.setup-wizard-panel--bench > p {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.setup-wizard-panel--bench .setup-title-divider {
+  width: min(500px, 72%);
+}
+
+.setup-wizard-panel--bench .setup-title-divider span {
+  width: 14px;
+  height: 14px;
+  border-width: 3px;
+}
+
+.setup-wizard-panel--bench .setup-title-divider span::before {
+  top: 3px;
+  left: -4px;
+  width: 16px;
+  border-top-width: 3px;
+}
+
+.setup-wizard-panel--bench .setup-title-divider span::after {
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-width: 1px;
+}
+
+.setup-wizard-panel--bench .setup-bench-count {
+  font-size: 16px !important;
+  line-height: 1;
+}
+
+.setup-wizard-panel--bench .setup-bench-count strong {
+  font-size: 19px;
+}
+
+.setup-wizard-panel--bench .setup-bench-slots {
+  grid-template-columns: repeat(5, 128px);
+  gap: 12px;
+  margin: 4px 0 0;
+}
+
+.setup-wizard-panel--bench .setup-bench-slot {
+  width: 128px;
+  min-height: 168px;
+  height: 168px;
+  overflow: visible;
+}
+
+.setup-wizard-panel--bench .setup-bench-slot--occupied {
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+}
+
+.setup-wizard-panel--bench .setup-bench-slot--occupied img {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 140px;
+  flex: 1 1 auto;
+  object-fit: contain;
+}
+
+.setup-wizard-panel--bench .setup-bench-slot-name {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 3px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+
+.setup-wizard-panel--bench .setup-slot-pokeball {
+  width: 42px;
+  height: 42px;
+  border-width: 4px;
+}
+
+.setup-wizard-panel--bench .setup-slot-pokeball::before {
+  top: 16px;
+  left: -4px;
+  width: 42px;
+  border-top-width: 4px;
+}
+
+.setup-wizard-panel--bench .setup-slot-pokeball::after {
+  top: 11px;
+  left: 11px;
+  width: 12px;
+  height: 12px;
+  border-width: 3px;
+}
+
+.setup-wizard-panel--bench .setup-available-label {
+  margin-top: 1px;
+  font-size: 9px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  overflow: visible;
+  margin: 0;
+  padding: 3px;
+  scrollbar-gutter: auto;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+  width: 138px;
+  overflow: visible;
+  padding: 6px 6px 0;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-footer {
+  box-sizing: border-box;
+  width: calc(100% + 12px);
+  min-height: 34px;
+  margin: 6px -6px 0;
+  padding: 5px 8px;
+  border-radius: 0 0 10px 10px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-name {
+  font-size: 14px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-indicator {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+}
+
+.setup-wizard-panel--bench .setup-ready-card {
+  grid-template-columns: 54px minmax(0, 1fr) 40px;
+  width: min(620px, 80%);
+  min-height: 82px;
+  height: 82px;
+  gap: 12px;
+  padding: 8px 14px;
+}
+
+.setup-wizard-panel--bench .setup-ready-card::before {
+  width: 104px;
+}
+
+.setup-wizard-panel--bench .setup-ready-icon {
+  width: 50px;
+  height: 50px;
+  border-width: 4px;
+  padding-bottom: 12px;
+}
+
+.setup-wizard-panel--bench .setup-ready-icon span {
+  width: 6px;
+  height: 9px;
+}
+
+.setup-wizard-panel--bench .setup-ready-copy strong {
+  font-size: 22px;
+}
+
+.setup-wizard-panel--bench .setup-ready-copy small {
+  font-size: 12px;
+}
+
+.setup-wizard-panel--bench .setup-ready-arrow {
+  width: 36px;
+  height: 36px;
+  border-width: 4px;
+  font-size: 22px;
+}
+
+@media (max-height: 820px) and (min-width: 721px) {
+  .setup-wizard-panel--bench {
+    max-height: 90dvh;
+    gap: 4px;
+    padding: 66px 22px 12px;
+  }
+
+  .setup-wizard-panel--bench::before {
+    height: 56px;
+  }
+
+  .setup-wizard-panel--bench::after {
+    top: 53px;
+    height: 17px;
+  }
+
+  .setup-wizard-panel--bench .setup-step-badge {
+    top: 10px;
+    height: 31px;
+  }
+
+  .setup-wizard-panel--bench h2 {
+    font-size: 30px;
+  }
+
+  .setup-wizard-panel--bench > p {
+    font-size: 13px;
+  }
+
+  .setup-wizard-panel--bench .setup-title-divider span {
+    width: 11px;
+    height: 11px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-count,
+  .setup-wizard-panel--bench .setup-bench-count strong {
+    font-size: 15px !important;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slots {
+    grid-template-columns: repeat(5, 116px);
+    gap: 9px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slot {
+    width: 116px;
+    min-height: 146px;
+    height: 146px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slot--occupied img {
+    max-height: 119px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options {
+    gap: 9px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+    width: 112px;
+    padding: 5px 5px 0;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-footer {
+    width: calc(100% + 10px);
+    min-height: 29px;
+    margin: 5px -5px 0;
+    padding: 4px 6px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-name {
+    font-size: 12px;
+  }
+
+  .setup-wizard-panel--bench .setup-ready-card {
+    min-height: 70px;
+    height: 70px;
+  }
+
+  .setup-wizard-panel--bench .setup-ready-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .setup-wizard-panel--bench .setup-ready-arrow {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+@media (max-width: 720px) {
+  .setup-wizard-panel--bench {
+    width: calc(100vw - 12px);
+    max-height: 96dvh;
+    gap: 4px;
+    padding: 68px 10px 12px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slots {
+    grid-template-columns: repeat(auto-fit, 92px);
+    gap: 7px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slot {
+    width: 92px;
+    min-height: 124px;
+    height: 124px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-slot--occupied img {
+    max-height: 98px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+    width: 108px;
+  }
+
+  .setup-wizard-panel--bench .setup-ready-card {
+    width: min(560px, 96%);
+    min-height: 68px;
+    height: 68px;
+  }
+}
+
+/* Grouped lower area: available Pokémon at left, final action at right. */
+
+.setup-wizard-panel--bench .setup-bench-bottom {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 420px);
+  width: min(800px, 100%);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 3px;
+}
+
+.setup-wizard-panel--bench .setup-bench-available {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options {
+  display: grid;
+  grid-template-columns: repeat(2, 124px);
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  align-items: start;
+  justify-content: center;
+  gap: 10px;
+  overflow: visible;
+  margin: 0;
+  padding: 3px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+  width: 124px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  align-self: start;
+  overflow: visible;
+  padding: 6px 6px 0;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-footer {
+  box-sizing: border-box;
+  width: calc(100% + 12px);
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 6px -6px 0;
+  padding: 5px 7px;
+  border-radius: 0 0 10px 10px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-name {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  font-size: 13px;
+  line-height: 1.05;
+  text-align: left;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-indicator {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+}
+
+.setup-wizard-panel--bench .setup-bench-bottom .setup-ready-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 420px;
+  min-height: 88px;
+  height: 88px;
+  justify-self: center;
+}
+
+@media (max-height: 820px) and (min-width: 901px) {
+  .setup-wizard-panel--bench .setup-bench-bottom {
+    grid-template-columns: minmax(250px, 1fr) minmax(340px, 390px);
+    width: min(740px, 100%);
+    gap: 22px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options {
+    grid-template-columns: repeat(2, 116px);
+    gap: 8px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+    width: 116px;
+    padding: 5px 5px 0;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-footer {
+    width: calc(100% + 10px);
+    min-height: 32px;
+    margin: 5px -5px 0;
+    padding: 4px 6px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-name {
+    font-size: 12px;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-bottom .setup-ready-card {
+    max-width: 390px;
+    min-height: 74px;
+    height: 74px;
+  }
+}
+
+@media (max-width: 900px) {
+  .setup-wizard-panel--bench .setup-bench-bottom {
+    grid-template-columns: 1fr;
+    width: min(560px, 100%);
+    gap: 10px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options {
+    grid-template-columns: repeat(auto-fit, minmax(108px, 124px));
+    width: 100%;
+  }
+
+  .setup-wizard-panel--bench .setup-bench-bottom .setup-ready-card {
+    width: min(420px, 96%);
+  }
+}
+
+/* Manual one-card carousel for available bench Pokémon. */
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options {
+  display: grid;
+  grid-template-columns: 42px 170px 42px;
+  grid-template-rows: auto 20px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  overflow: visible;
+  padding: 3px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option {
+  grid-column: 2;
+  grid-row: 1;
+  width: 170px;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding: 7px 7px 0;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-footer {
+  width: calc(100% + 14px);
+  min-height: 40px;
+  margin: 7px -7px 0;
+  padding: 6px 9px;
+}
+
+.setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-name {
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.setup-carousel-arrow {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 2px solid #d71924;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #eef1f4);
+  color: #cb101a;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 5px 11px rgba(52, 60, 68, 0.18);
+  transition: transform 150ms ease, background 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.setup-carousel-arrow:first-of-type {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.setup-carousel-arrow:last-of-type {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.setup-carousel-arrow:not(:disabled):hover {
+  transform: translateY(-1px) scale(1.05);
+  background: linear-gradient(180deg, #ed2732, #c60711);
+  color: #fff;
+}
+
+.setup-carousel-arrow:focus-visible {
+  outline: 3px solid rgba(215, 8, 19, 0.25);
+  outline-offset: 3px;
+}
+
+.setup-carousel-arrow:disabled {
+  border-color: #c8cdd2;
+  color: #9ca3aa;
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.setup-carousel-position {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: #646d76;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.setup-carousel-empty {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  width: 170px;
+  min-height: 210px;
+  place-items: center;
+  border: 2px dashed #c5cbd1;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 16px;
+  color: #6d7680;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-height: 820px) and (min-width: 901px) {
+  .setup-wizard-panel--bench .setup-card-grid--bench-options {
+    grid-template-columns: 38px 148px 38px;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option,
+  .setup-carousel-empty {
+    width: 148px;
+  }
+
+  .setup-carousel-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 900px) {
+  .setup-wizard-panel--bench .setup-card-grid--bench-options {
+    grid-template-columns: 38px 150px 38px;
+    width: auto;
+  }
+
+  .setup-wizard-panel--bench .setup-card-grid--bench-options .setup-card-option,
+  .setup-carousel-empty {
+    width: 150px;
+  }
+}

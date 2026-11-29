@@ -1,0 +1,271 @@
+<div class="dcp-root common-section-bg">
+  <div class="dcp-workbench">
+    <section class="dcp-left">
+
+      <div class="dcp-left-bg"></div>
+
+      <a [routerLink]="backLink()" class="deck-back-button dcp-back-btn" aria-label="Volver">
+        <i class="fi fi-rr-arrow-left"></i>
+      </a>
+
+      <div class="dcp-toggle-row">
+        <button
+          type="button"
+          class="dcp-toggle dcp-toggle-preview"
+          [class.is-active]="previewMode() === 'all'"
+          (click)="setPreviewMode('all')"
+        >
+          <span>PREVISUALIZAR</span>
+          <span>TODAS</span>
+        </button>
+        <button
+          type="button"
+          class="dcp-toggle dcp-toggle-centered"
+          [class.is-active]="previewMode() === 'centered'"
+          (click)="setPreviewMode('centered')"
+        >CENTRADAS</button>
+        <button
+          type="button"
+          class="dcp-toggle dcp-toggle-save"
+          (click)="saveCustomization()"
+        >
+          <i class="fi fi-sr-disk text-[14px]" style="margin-right: 6px;"></i>
+          <span>GUARDAR</span>
+        </button>
+      </div>
+
+      <div class="dcp-stage" [class.is-preview-entering]="previewAnimating()">
+
+        <button type="button" class="dcp-arrow dcp-arrow-left" (click)="stepPreview(-1)" aria-label="Anterior">
+          <i class="fi fi-rr-angle-left"></i>
+        </button>
+
+        @if (previewMode() === 'all') {
+          <div class="dcp-floor-shadow"></div>
+
+          <div class="dcp-item dcp-item-deckbox">
+            <img [ngSrc]="selectedDeckBox().imageUrl" [alt]="selectedDeckBox().name" width="400" height="560" priority>
+          </div>
+
+          <div class="dcp-item dcp-item-sleeve">
+            <img [ngSrc]="selectedSleeve().imageUrl" [alt]="selectedSleeve().name" width="300" height="440" priority>
+          </div>
+
+          <div class="dcp-item dcp-item-coin">
+            <img [ngSrc]="selectedCoin().imageUrl" [alt]="selectedCoin().name" width="200" height="200" priority>
+          </div>
+        } @else {
+          <div class="dcp-item dcp-item-single">
+            <img [ngSrc]="activePreviewOption().imageUrl" [alt]="activePreviewOption().name" width="380" height="530" priority>
+          </div>
+        }
+
+        <button type="button" class="dcp-arrow dcp-arrow-right" (click)="stepPreview(1)" aria-label="Siguiente">
+          <i class="fi fi-rr-angle-right"></i>
+        </button>
+
+      </div>
+
+      <div class="dcp-labels">
+        <span class="dcp-labels-heading">MOSTRANDO ACTUALMENTE</span>
+        <span class="dcp-labels-line">Fundas para cartas: {{ selectedSleeve().name }}</span>
+        <span class="dcp-labels-line">Caja para cartas: {{ selectedDeckBox().name }}</span>
+        <span class="dcp-labels-line">Moneda: {{ selectedCoin().name }}</span>
+      </div>
+
+    </section>
+
+    <aside class="dcp-right">
+
+      <div class="dcp-header">
+        <span class="dcp-header-title">PERSONALIZACIÓN DE BARAJAS</span>
+        <div class="dcp-header-actions">
+          <div class="dcp-sort-wrap">
+            <button type="button" class="dcp-sort" (click)="toggleSortMenu()" aria-label="Ordenar catálogo">
+              <span>{{ selectedSortOption().label }}</span>
+              <i class="fi fi-rr-angle-small-down"></i>
+            </button>
+            @if (sortMenuOpen()) {
+              <div class="dcp-sort-menu">
+                @for (option of sortOptions; track option.value) {
+                  <button
+                    type="button"
+                    class="dcp-sort-option"
+                    [class.is-active]="sortMode() === option.value"
+                    (click)="setSortMode(option.value)"
+                  >
+                    {{ option.label }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+          <div class="dcp-info" title="Información">
+            <i class="fi fi-rr-info"></i>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dcp-tabs" aria-label="Categorías">
+        @for (cat of categories; track cat.key) {
+          <button
+            type="button"
+            class="dcp-tab"
+            [class.is-active]="activeCategory() === cat.key"
+            (click)="setCategory(cat.key)"
+          >
+            <img [src]="cat.iconUrl" alt="" width="18" height="18" class="dcp-tab-icon">
+            <span>{{ cat.title }}</span>
+          </button>
+        }
+      </nav>
+
+      @if (error()) {
+        <div class="dcp-error">{{ error() }}</div>
+      }
+
+      <section class="dcp-grid" aria-label="Opciones">
+        @for (option of visibleOptions(); track option.key) {
+          <button
+            type="button"
+            class="dcp-card"
+            [class.is-selected]="isOptionSelected(option)"
+            (click)="selectOption(option)"
+          >
+            <span class="dcp-card-img">
+              <img [ngSrc]="option.imageUrl" [alt]="option.name" width="160" height="224" loading="lazy">
+            </span>
+            @if (isItemOwned(option)) {
+              <span class="dcp-card-owned-badge">Adquirido</span>
+            } @else if (option.cost) {
+              <span class="dcp-card-price">
+                <span>{{ option.cost }}</span>
+                <span class="dcp-currency" aria-hidden="true"></span>
+              </span>
+            }
+          </button>
+        } @empty {
+          <div class="dcp-empty-grid">No hay elementos para mostrar</div>
+        }
+      </section>
+
+    </aside>
+  </div>
+
+</div>
+
+@if (modalOpen()) {
+    <div class="dcp-modal-overlay" (click)="closeModal()" [class.is-leaving]="modalLeaving()">
+      <div
+        class="dcp-modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dcp-unlock-title"
+        (click)="$event.stopPropagation()"
+      >
+        <header class="dcp-modal-header">
+          <h2 id="dcp-unlock-title" class="dcp-modal-kicker">DESBLOQUEAR ARTÍCULO</h2>
+          <button type="button" class="dcp-modal-close" (click)="closeModal()" aria-label="Cerrar modal">
+            <i class="fi fi-rr-cross-small"></i>
+          </button>
+        </header>
+
+        <div class="dcp-modal-body">
+          <section class="dcp-modal-preview-panel" aria-label="Vista previa del artículo">
+            <div class="dcp-modal-preview">
+              <img [src]="purchasingOption()?.imageUrl" [alt]="purchasingOption()?.name ?? ''" class="dcp-modal-preview-img" />
+            </div>
+          </section>
+
+          <section class="dcp-modal-info-panel">
+            <span class="dcp-modal-subtitle">{{ activeCategoryData().previewLabel }}</span>
+            <h3 class="dcp-modal-title">{{ purchasingOption()?.name }}</h3>
+
+            <div class="dcp-modal-ledger">
+              <div class="dcp-modal-ledger-row">
+                <span>Precio</span>
+                <strong>
+                  {{ purchasingOption()?.cost ?? 250 }}
+                  <span class="dcp-currency" aria-hidden="true"></span>
+                </strong>
+              </div>
+              <div class="dcp-modal-ledger-row">
+                <span>Saldo actual</span>
+                <strong>
+                  {{ playerCredits() }}
+                  <span class="dcp-currency" aria-hidden="true"></span>
+                </strong>
+              </div>
+            </div>
+
+            @if (purchaseState() === 'confirm') {
+              <p class="dcp-modal-text">
+                ¿Querés desbloquear este artículo por <strong>{{ purchasingOption()?.cost ?? 250 }}</strong> créditos?
+              </p>
+
+              @if (purchaseError()) {
+                <p class="dcp-modal-alert">
+                  <i class="fi fi-sr-exclamation"></i>
+                  {{ purchaseError() }}
+                </p>
+              }
+
+              <div class="dcp-modal-actions">
+                <button type="button" class="dcp-modal-btn btn-cancel" (click)="closeModal()">
+                  CANCELAR
+                </button>
+                <button
+                  type="button"
+                  class="dcp-modal-btn btn-confirm"
+                  (click)="confirmPurchase()"
+                  [disabled]="playerCredits() < (purchasingOption()?.cost ?? 250)"
+                >
+                  @if (playerCredits() < (purchasingOption()?.cost ?? 250)) {
+                    CRÉDITOS INSUFICIENTES
+                  } @else {
+                    CONFIRMAR
+                  }
+                </button>
+              </div>
+            }
+
+            @if (purchaseState() === 'loading') {
+              <p class="dcp-modal-text">Procesando la transacción con el servidor...</p>
+              <div class="dcp-modal-actions">
+                <button type="button" class="dcp-modal-btn btn-cancel" disabled>
+                  CANCELAR
+                </button>
+                <button type="button" class="dcp-modal-btn btn-confirm is-loading" disabled>
+                  <span class="dcp-loader-spinner" aria-hidden="true"></span>
+                  COMPRANDO...
+                </button>
+              </div>
+            }
+
+            @if (purchaseState() === 'success') {
+              <div class="dcp-modal-result success">
+                <i class="fi fi-sr-checkbox"></i>
+                <span>¡Desbloqueado!</span>
+              </div>
+              <p class="dcp-modal-text">
+                <strong>{{ purchasingOption()?.name }}</strong> se agregó a tu colección.
+              </p>
+            }
+
+            @if (purchaseState() === 'error') {
+              <div class="dcp-modal-result error">
+                <i class="fi fi-sr-exclamation"></i>
+                <span>Error al desbloquear</span>
+              </div>
+              <p class="dcp-modal-alert">{{ purchaseError() }}</p>
+              <div class="dcp-modal-actions">
+                <button type="button" class="dcp-modal-btn btn-close" (click)="closeModal()">
+                  CERRAR
+                </button>
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+    </div>
+}

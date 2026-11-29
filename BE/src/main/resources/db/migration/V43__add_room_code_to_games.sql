@@ -1,0 +1,1 @@
+ALTER TABLE games ADD COLUMN room_code VARCHAR(8) UNIQUE;

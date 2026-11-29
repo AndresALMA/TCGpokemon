@@ -1,0 +1,147 @@
+<nav class="game-top-nav">
+  <div class="game-nav-main">
+    <a routerLink="/" (click)="closeMenu()" class="game-brand-lockup">
+      <img
+        src="/ptcgl/menu_principal/sprites/pokemon_tcg_live_logo_ES.png"
+        alt="Pokemon TCG"
+        class="game-brand-logo"
+      />
+    </a>
+
+    @if (session.currentPlayer()) {
+      <div class="game-nav-tabs">
+        <a routerLink="/lobby" routerLinkActive="is-active" (click)="closeMenu()">
+          INICIO
+        </a>
+        <a routerLink="/deck-builder" routerLinkActive="is-active" (click)="closeMenu()">
+          BARAJAS
+        </a>
+        <a routerLink="/profile" routerLinkActive="is-active" (click)="closeMenu()">
+          PERFIL
+        </a>
+        <a routerLink="/shop" routerLinkActive="is-active" (click)="closeMenu()">
+          TIENDA
+        </a>
+        <a routerLink="/battle-pass" routerLinkActive="is-active" (click)="closeMenu()">
+          PASE DE COMBATE
+        </a>
+        <a routerLink="/pokedex" routerLinkActive="is-active" (click)="closeMenu()">
+          POKEDEX
+        </a>
+      </div>
+    }
+
+    <div class="game-nav-right">
+      @if (session.currentPlayer(); as player) {
+        <div class="header-actions" role="group" aria-label="Cuenta y recursos">
+          <div class="game-resource-strip">
+            <span
+              id="navbar-credits-badge"
+              class="game-resource game-resource-credits credits-pill"
+              title="Créditos"
+            >
+              <img
+                src="/ptcgl/menu_principal/sprites/CurrencyIcon_hc.png"
+                alt=""
+                width="28"
+                height="28"
+                class="credit-icon"
+              />
+              <strong>{{ shopService.credits() }}</strong>
+            </span>
+            <span
+              class="game-resource game-user-resource profile-pill"
+              title="Usuario #{{ player.id }}"
+            >
+              <i class="fi fi-rr-user" aria-hidden="true"></i>
+              <span>{{ player.username }}</span>
+            </span>
+          </div>
+
+          <div class="game-nav-dots user-menu-anchor">
+            <button
+              type="button"
+              class="game-nav-dots-trigger menu-dots-btn"
+              aria-label="Abrir menú de usuario"
+              aria-haspopup="menu"
+              [attr.aria-expanded]="dotsMenuOpen()"
+              (click)="toggleDotsMenu()"
+            >
+              <i class="fi fi-rr-menu-dots-vertical" aria-hidden="true"></i>
+            </button>
+            @if (dotsMenuOpen()) {
+              <div class="game-dots-dropdown user-dropdown" role="menu">
+                <button type="button" role="menuitem" (click)="logout()">
+                  <i class="fi fi-rr-sign-out" aria-hidden="true"></i>
+                  Cerrar sesión
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <a routerLink="/auth/login" class="game-choose-player">
+          Elegir jugador
+        </a>
+      }
+
+      <button (click)="toggleMenu()" aria-label="Menu" class="game-mobile-toggle">
+        @if (menuOpen()) {
+          <i class="fi fi-rr-cross text-base leading-none"></i>
+        } @else {
+          <i class="fi fi-rr-menu-burger text-base leading-none"></i>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (showModeSubbar()) {
+    <nav class="mode-reference-subbar" aria-label="Modos de juego">
+      <div class="mode-reference-links">
+        <span aria-hidden="true"></span>
+        <a
+          routerLink="/lobby"
+          [class.is-active]="!isLearningSubbar()"
+          [attr.aria-current]="!isLearningSubbar() ? 'page' : null"
+        >COMPETITIVO</a>
+
+        <a
+          routerLink="/info/aprender"
+          [class.is-active]="isLearningSubbar()"
+          [attr.aria-current]="isLearningSubbar() ? 'page' : null"
+        >APRENDER</a>
+
+      </div>
+    </nav>
+  }
+
+  @if (menuOpen()) {
+    <div class="game-mobile-panel">
+      @if (session.currentPlayer(); as player) {
+        <div class="game-mobile-player">
+          <span>{{ player.username[0].toUpperCase() }}</span>
+          <div>
+            <strong>{{ player.username }}</strong>
+            <small>Sesion activa</small>
+          </div>
+        </div>
+
+        <div class="game-mobile-links">
+          <a routerLink="/lobby" routerLinkActive="is-active" (click)="closeMenu()">INICIO</a>
+          <a routerLink="/deck-builder" routerLinkActive="is-active" (click)="closeMenu()">BARAJAS</a>
+          <a routerLink="/profile" routerLinkActive="is-active" (click)="closeMenu()">PERFIL</a>
+          <a routerLink="/shop" routerLinkActive="is-active" (click)="closeMenu()">TIENDA</a>
+          <a routerLink="/battle-pass" routerLinkActive="is-active" (click)="closeMenu()">PASE DE COMBATE</a>
+          <a routerLink="/pokedex" routerLinkActive="is-active" (click)="closeMenu()">POKEDEX</a>
+          <button (click)="logout()">Cerrar sesión</button>
+        </div>
+      } @else {
+        <a routerLink="/auth/login" (click)="closeMenu()" class="game-choose-player">
+          Elegir jugador
+        </a>
+      }
+    </div>
+  }
+</nav>
+
+<div class="game-nav-spacer" [class.has-subbar]="showModeSubbar()"></div>
